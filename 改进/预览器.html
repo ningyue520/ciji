@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>词记 · 640dp 全屏预览</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#box{width:360px;height:640px;transform-origin:center center;position:relative}
+#f{width:360px;height:640px;border:0;display:block;background:#0B0C0F}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="box"><iframe id="f" src="../下方中文释义版/源码/词记主程序.html"></iframe></div>
+</div>
+<script>
+function fit(){
+  var box=document.getElementById('box');
+  var s=Math.min(window.innerWidth/360, window.innerHeight/640);
+  box.style.transform='scale('+s+')';
+}
+window.addEventListener('resize', fit);
+fit();
+document.getElementById('f').addEventListener('load', function(){
+  var w=this.contentWindow;
+  var act=(location.search.match(/a=(\w+)/)||[])[1]||"";
+  setTimeout(function(){
+    try{ if(typeof w.startSession==='function') w.startSession(); }catch(e){}
+    fit();
+    setTimeout(function(){
+      try{
+        var d=w.document, card=d.querySelector('.card');
+        if(act==="mean" && card){ card.querySelector('.mean').click(); }
+        if(act==="long" && card){
+          var longw=w.words.slice().sort(function(a,b){return b.word.length-a.word.length;})[0];
+          if(longw){ w.mQueue.unshift(longw); w.mCursor=0; w.renderDeck(); }
+          setTimeout(function(){ var c2=d.querySelector('.card'); if(c2) c2.querySelector('.mean').click(); }, 500);
+        }
+        if(act==="theme" && d.getElementById('mhTheme')){ d.getElementById('mhTheme').click(); }
+        if(act==="hand" && card){ var h=card.querySelector('[data-act="hand"]'); if(h) h.click(); }
+      }catch(e){}
+      setTimeout(paint, act==="long"?1300:600);
+    }, 900);
+  }, 700);
+});
+function paint(){
+  var w=document.getElementById('f').contentWindow;
+  var d=w.document;
+  var card=d.querySelector('.card');
+  var deck=d.getElementById('deckArea');
+  var mean=card&&card.querySelector('.mean');
+  var btns=card&&card.querySelector('.btns');
+  var o=[];
+  o.push('vp='+w.innerWidth+'x'+w.innerHeight);
+  o.push('deckH='+deck.clientHeight);
+  if(card){
+    o.push('card='+card.offsetWidth+'x'+card.offsetHeight+' top='+card.offsetTop);
+    o.push('cardBottom='+(card.offsetTop+card.offsetHeight)+' 余='+(deck.clientHeight-card.offsetTop-card.offsetHeight));
+    o.push('meanH='+mean.offsetHeight);
+    o.push('btnsTop='+btns.offsetTop+'+'+btns.offsetHeight+'='+(btns.offsetTop+btns.offsetHeight));
+    o.push('cardScroll='+card.scrollHeight+'/'+card.clientHeight);
+  }
+  var el=document.createElement('div');
+  el.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#F5C445;color:#000;font:11px/1.4 monospace;padding:4px 6px;z-index:99;white-space:normal';
+  el.textContent=o.join(' | ');
+  document.body.appendChild(el);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡片页改版 · 配色实验室</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#0E1013;color:#DDE2E8;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{display:flex;min-height:100vh;align-items:stretch;}
+
+/* ================= 左：手机预览 ================= */
+.stage{
+  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:24px 20px 32px;background:
+    radial-gradient(1000px 600px at 50% -10%,rgba(245,196,69,.06),transparent 70%),#0E1013;
+}
+.stage-hd{font-size:12px;letter-spacing:2px;color:#5C646F;text-transform:uppercase;}
+.phone{
+  width:324px;height:min(720px,calc(100vh - 190px));min-height:600px;
+  border-radius:30px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 8px #16191E,0 0 0 9px #262A31;
+}
+
+/* —— 变量（全部由面板实时改写） —— */
+.phone{
+  --bg:#0B0C0F; --card:#181B21; --card-line:#252932;
+  --mean-bg:#101318; --mean-line:#242934;
+  --word:#EDEFF3; --phon:#878D9A; --sense:#DCE1E9;
+  --pos-fg:#9FB0C0; --pos-line:#2E3742;
+  --key:#FFB877;
+  --accent:#F5C445; --track-off:#2B3039;
+  --ok-bg:#3FBF9A; --ok-fg:#04241C; --ok-sh:#2A8A6E; --forget-line:#4B4433;
+  --tool-fg:#9AA1AE; --tool-line:#2A2F39; --sub:#878D9A;
+  --shadow:0 12px 30px rgba(0,0,0,.36); --prog:6%;
+}
+
+/* —— 顶栏 —— */
+.hdr{
+  flex:none;height:50px;display:flex;align-items:center;gap:7px;padding:0 10px;
+  border-bottom:1px solid var(--card-line);background:var(--bg);
+}
+.hdr .ib{
+  width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:transparent;border:1px solid var(--tool-line);color:var(--accent);
+}
+.hdr .ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.hdr .ttl{font-size:16px;font-weight:600;color:var(--word);letter-spacing:.2px;flex:none;}
+/* 进度数字放标题右侧即可；原来塞一条进度条，324 宽下被压成一个小方块。
+   改成贴在顶栏下沿的一条 2px 细线（浏览器加载条的思路），不占布局宽度。 */
+.hdr .pg{display:flex;align-items:center;font-size:12px;color:var(--sub);flex:1 1 auto;min-width:0;
+  white-space:nowrap;overflow:hidden;letter-spacing:.2px;}
+.hdr .pg b{color:var(--accent);font-weight:600;}
+.hdr{position:relative;}
+.hdr::after{
+  content:"";position:absolute;left:0;bottom:-1px;height:2px;
+  width:var(--prog,6%);background:var(--accent);border-radius:0 2px 2px 0;opacity:.85;
+}
+.hdr .txt-pill{
+  flex:none;height:32px;padding:0 9px;border-radius:11px;display:grid;place-items:center;
+  background:transparent;border:1px solid var(--tool-line);color:var(--accent);
+  font-size:12px;letter-spacing:.3px;
+}
+
+/* —— 舞台 —— */
+.deck{flex:1 1 auto;min-height:0;display:flex;padding:14px 12px 10px;}
+
+/* —— 卡片 —— */
+.card{
+  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--card-line);border-radius:20px;
+  padding:15px 15px 15px;box-shadow:var(--shadow);
+}
+
+/* ① 见面次数 + 已熟 */
+.chead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;}
+.meet{font-size:13px;color:var(--sub);letter-spacing:.3px;}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;line-height:1;color:var(--sub);letter-spacing:.3px;
+  border:1px solid var(--pos-line);border-radius:99px;padding:4px 9px;
+}
+.tag svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ② 档位条：去掉外框胶囊，7 段细条直接铺开 */
+.track{flex:none;display:flex;align-items:center;gap:4px;padding:0 1px 0 0;}
+.track i{flex:1 1 0;min-width:2px;height:5px;border-radius:99px;background:var(--track-off);}
+.track i.on{background:var(--accent);}
+.track .tnum{flex:none;font-size:11px;color:var(--sub);letter-spacing:.3px;margin-left:7px;white-space:nowrap;}
+
+/* ③ 单词区 */
+.wordbox{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:10px 0 12px;
+}
+.word{
+  font-size:33px;font-weight:700;line-height:1.12;letter-spacing:-.6px;
+  color:var(--word);text-align:center;word-break:break-word;
+}
+.word:active{opacity:.75;}
+.phon{margin-top:6px;font-size:13px;line-height:1.2;color:var(--phon);letter-spacing:.2px;text-align:center;}
+.phon:empty{display:none;}
+
+/* ④ 释义框：高度自适应，内容垂直居中；
+      单义项 → 文字居中；多义项 → 整块居中、块内左对齐（词典体），
+      这样续行不会变成一行孤字浮在中间 */
+.mean{
+  flex:0 1 auto;min-height:104px;max-height:52%;
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  border:1px solid var(--mean-line);background:var(--mean-bg);
+  border-radius:16px;padding:16px 14px;overflow:auto;
+  overscroll-behavior:contain;
+}
+.mean-in{
+  flex:0 0 auto;width:fit-content;max-width:100%;text-align:left;
+  margin-left:auto;margin-right:auto;
+}
+.mean.single .mean-in{text-align:center;}
+.mean::-webkit-scrollbar{width:0;height:0;}
+.sense{
+  font-size:16px;line-height:1.66;color:var(--sense);
+  word-break:keep-all;overflow-wrap:break-word;
+}
+.sense + .sense{margin-top:9px;}
+.mean.single .sense{font-size:22px;line-height:1.55;font-weight:600;}
+.mean .key{color:var(--key);font-weight:600;}
+.pos{
+  display:inline-block;font-size:11px;line-height:1.5;letter-spacing:.5px;
+  padding:0 6px;margin-right:7px;border-radius:6px;vertical-align:2px;
+  color:var(--pos-fg);border:1px solid var(--pos-line);background:transparent;
+}
+.mean.single .pos{font-size:.5em;vertical-align:.35em;}
+.phone[data-align="left"] .mean{align-items:stretch;}
+.phone[data-align="left"] .mean-in{width:auto;margin-left:0;margin-right:0;text-align:left;}
+.phone[data-align="left"] .mean.single .mean-in{text-align:left;}
+
+/* ⑤ 工具行 */
+.tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;}
+.tool{
+  height:42px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;color:var(--tool-fg);background:transparent;
+  border:1px solid var(--tool-line);border-radius:12px;cursor:pointer;
+}
+.tool:active{opacity:.6;}
+.tool svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.tool.on{color:var(--accent);border-color:var(--accent);}
+
+/* ⑥ 主键行 */
+.btns{flex:none;display:flex;gap:9px;margin-top:10px;}
+.btns button{
+  flex:1 1 0;min-width:0;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:16px;font-weight:600;letter-spacing:.5px;
+  font-family:inherit;cursor:pointer;border:1.5px solid transparent;
+}
+.btns svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.b-forget{background:transparent;border-color:var(--forget-line);color:var(--accent);}
+.b-ok{background:var(--ok-bg);color:var(--ok-fg);box-shadow:0 2px 0 var(--ok-sh);}
+.b-ok:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ok-sh);}
+
+/* —— 底栏 —— */
+.tabbar{
+  flex:none;height:52px;display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1px solid var(--card-line);background:var(--bg);
+}
+.tabbar div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10px;color:var(--sub);}
+.tabbar div.on{color:var(--accent);}
+.tabbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+/* —— 样本切换 —— */
+.samples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px;}
+.samples button{
+  font-family:inherit;font-size:12px;padding:7px 12px;border-radius:99px;cursor:pointer;
+  background:#171A1F;border:1px solid #2A2F37;color:#9AA1AC;
+}
+.samples button.on{background:#F5C445;border-color:#F5C445;color:#1A1305;font-weight:600;}
+
+/* ================= 右：配色实验室 ================= */
+.lab{
+  flex:0 0 430px;width:430px;background:#14161A;border-left:1px solid #23262C;
+  padding:20px 20px 60px;overflow-y:auto;height:100vh;position:sticky;top:0;
+  font-size:13px;color:#D5DBE3;
+}
+.lab h2{margin:0 0 4px;font-size:15px;font-weight:600;letter-spacing:.5px;color:#F2F5F8;}
+.lab .hint{margin:0 0 16px;font-size:11.5px;line-height:1.7;color:#767E8A;}
+.lab h3{
+  margin:20px 0 9px;font-size:11px;font-weight:600;letter-spacing:1.6px;
+  color:#6D7683;text-transform:uppercase;
+}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.preset{
+  font-family:inherit;text-align:left;cursor:pointer;
+  background:#1A1D23;border:1px solid #272B33;border-radius:11px;padding:9px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:border-color .15s,background .15s;
+}
+.preset:hover{border-color:#3A4049;}
+.preset.on{background:#232014;border-color:#B99426;}
+.preset .pname{font-size:12.5px;color:#DDE2E8;font-weight:500;line-height:1.2;}
+.preset.on .pname{color:#F5C445;}
+.preset .pdots{display:flex;gap:3px;flex:none;}
+.preset .pdots i{width:9px;height:9px;border-radius:50%;display:block;}
+
+.row{
+  display:flex;align-items:center;gap:9px;padding:5px 0;
+  border-bottom:1px solid #1C1F25;
+}
+.row:last-child{border-bottom:none;}
+.row .rname{flex:1 1 auto;font-size:12.5px;color:#AEB6C0;line-height:1.3;}
+.row .sw{
+  flex:none;width:30px;height:22px;border-radius:6px;border:1px solid #3A4049;
+  padding:0;overflow:hidden;cursor:pointer;background:transparent;display:block;
+}
+.row .sw input[type=color]{
+  display:block;width:100%;height:100%;border:none;padding:0;margin:0;background:none;cursor:pointer;
+}
+.row .sw input[type=color]::-webkit-color-swatch-wrapper{padding:0;}
+.row .sw input[type=color]::-webkit-color-swatch{border:none;border-radius:0;}
+.row .hex{
+  flex:none;width:70px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11px;color:#79828E;text-align:right;letter-spacing:.2px;
+}
+.seg{display:flex;gap:6px;}
+.seg button{
+  flex:1 1 0;font-family:inherit;font-size:12px;padding:7px 0;border-radius:9px;cursor:pointer;
+  background:#1A1D23;border:1px solid #272B33;color:#9AA1AC;
+}
+.seg button.on{background:#2A2410;border-color:#8A6E1C;color:#F5C445;}
+.foot{display:flex;gap:8px;margin-top:22px;}
+.foot button{
+  flex:1 1 0;font-family:inherit;font-size:12.5px;padding:9px 0;border-radius:10px;cursor:pointer;
+  background:#1F2329;border:1px solid #2E343C;color:#C6CDD6;
+}
+.foot button.pri{background:#F5C445;border-color:#F5C445;color:#191305;font-weight:600;}
+.copybox{
+  margin-top:12px;width:100%;height:88px;resize:none;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11px;line-height:1.6;color:#8E98A5;background:#101216;border:1px solid #23272F;
+  border-radius:9px;padding:9px;
+}
+
+/* 纯预览模式（截图 / 分享单页用）：?pure=1 */
+body.pure .lab{display:none;}
+body.pure .phone{width:100%;height:100vh;min-height:0;border-radius:0;border:none;box-shadow:none;}
+body.pure .samples{display:none;}
+body.pure .stage-hd{display:none;}
+body.pure .stage{padding:0;justify-content:center;}
+
+@media(max-width:920px){
+  .shell{flex-direction:column;}
+  .lab{flex:1 1 auto;width:auto;height:auto;position:static;border-left:none;border-top:1px solid #23262C;padding-bottom:40px;}
+  .phone{height:660px;}
+  .presets{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ 手机预览 ============ -->
+  <div class="stage">
+    <div class="stage-hd">卡片页 · 改版草案</div>
+
+    <div class="phone" id="phone" data-align="center">
+      <!-- 顶栏 -->
+      <div class="hdr">
+        <div class="ib"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ttl">今日学习</div>
+        <div class="pg"><span><b>6</b>/<b>97</b> · <b>6%</b></span></div>
+        <div class="ib"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 010 14h-3"/></svg></div>
+        <div class="txt-pill">美音</div>
+        <div class="ib"><svg viewBox="0 0 24 24"><path d="M20.4 12a8.4 8.4 0 11-2.5-6"/><path d="M18.3 3.1l.6 4.3-4.3-.6"/></svg></div>
+      </div>
+
+      <!-- 卡片 -->
+      <div class="deck">
+        <article class="card" id="card">
+          <div class="chead">
+            <span class="meet" id="meet">第 1 次见面</span>
+            <span class="tag"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 6"/></svg>已熟</span>
+          </div>
+
+          <div class="track" id="track"></div>
+
+          <div class="wordbox">
+            <div class="word" id="word">get rid of</div>
+            <div class="phon" id="phon">/ɡet rɪd əv/</div>
+          </div>
+
+          <div class="mean single" id="mean">
+            <div class="mean-in">
+              <div class="sense"><span class="pos">习语</span><span class="key">摆脱</span>；除去</div>
+            </div>
+          </div>
+
+          <div class="tools">
+            <div class="tool"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.62l-5.1 2.68.98-5.68L3.75 9.6l5.7-.83z"/></svg>收藏</div>
+            <div class="tool"><svg viewBox="0 0 24 24"><path d="M16.3 3.7a2.1 2.1 0 013 3L8.4 17.6l-4 1 1-4z"/></svg>手抄</div>
+            <div class="tool"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>详情</div>
+          </div>
+
+          <div class="btns">
+            <button class="b-forget"><svg viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1015.3-4.6"/><path d="M18.4 2.6v4.6h-4.6"/></svg>回炉</button>
+            <button class="b-ok"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg>认识</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 底栏 -->
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>今日</div>
+        <div><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>全部单词</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>生词本</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 20v-5M12 20V8M17.5 20v-8"/></svg>统计</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>设置</div>
+      </div>
+    </div>
+
+    <div class="samples" id="samples">
+      <button data-s="0" class="on">单义项</button>
+      <button data-s="1">双义项</button>
+      <button data-s="2">长单词</button>
+      <button data-s="3">无音标</button>
+      <button data-s="4">多义项溢出</button>
+      <button data-s="5">abandon</button>
+    </div>
+  </div>
+
+  <!-- ============ 配色实验室 ============ -->
+  <aside class="lab">
+    <h2>配色实验室</h2>
+    <p class="hint">先点上面的方案看整体，再用下面的滑杆单独调任意一个组件。<br>调完点「导出这版配色」，把结果发我，我照这个落地。</p>
+
+    <h3>配色方案</h3>
+    <div class="presets" id="presets"></div>
+
+    <h3>释义对齐</h3>
+    <div class="seg" id="alignSeg">
+      <button data-a="center" class="on">居中</button>
+      <button data-a="left">左对齐</button>
+    </div>
+
+    <div id="groups"></div>
+
+    <div class="foot">
+      <button id="btnReset">恢复本方案</button>
+      <button class="pri" id="btnExport">导出这版配色</button>
+    </div>
+    <textarea class="copybox" id="copybox" readonly placeholder="点「导出这版配色」后，这里会是可直接落地的结果"></textarea>
+  </aside>
+</div>
+
+<script>
+/* ============================================================
+   1. 方案表
+   ============================================================ */
+const PRESETS = {
+  orig:{ name:'原版（当前 App）', dots:['#0B0C0F','#3DDC84','#5FD08A'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#252932',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#D8DCE4',
+    '--pos-fg':'#5FD08A','--pos-line':'#1E3A2A','--key':'#FFA657',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#3DDC84','--ok-fg':'#082014','--forget-line':'#3A3F4A',
+    '--ok-sh':'#23A863',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  celadon:{ name:'青瓷 · 低饱和', dots:['#F5C445','#3FBF9A','#101318'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#242934',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#DCE1E9',
+    '--pos-fg':'#9FB0C0','--pos-line':'#2E3742','--key':'#FFB877',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#3FBF9A','--ok-fg':'#04241C','--forget-line':'#4B4433',
+    '--ok-sh':'#2A8A6E',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  salt:{ name:'海盐 · 浅绿', dots:['#F5C445','#8AD9AE','#101318'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#242934',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#DCE1E9',
+    '--pos-fg':'#9EBFAC','--pos-line':'#2C3A33','--key':'#FFC08A',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#8AD9AE','--ok-fg':'#0A2E1C','--forget-line':'#3E4A3C',
+    '--ok-sh':'#5FAE86',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  mist:{ name:'雾蓝 · 冷静', dots:['#F5C445','#6BA3D6','#101318'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#242934',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#DCE1E9',
+    '--pos-fg':'#8FA6BE','--pos-line':'#2B3A4A','--key':'#FFB877',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#6BA3D6','--ok-fg':'#06192B','--forget-line':'#38475A',
+    '--ok-sh':'#47749E',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  clay:{ name:'陶土 · 浅橙', dots:['#F5C445','#EF9A5A','#101318'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#242934',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#DCE1E9',
+    '--pos-fg':'#C0A48C','--pos-line':'#3A3128','--key':'#FFC08A',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#EF9A5A','--ok-fg':'#2B1405','--forget-line':'#4E3B2B',
+    '--ok-sh':'#C0703A',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  gold:{ name:'单金 · 最克制', dots:['#F5C445','#EFC24E','#101318'], vars:{
+    '--bg':'#0B0C0F','--card':'#181B21','--card-line':'#252932',
+    '--mean-bg':'#101318','--mean-line':'#242934',
+    '--word':'#EDEFF3','--phon':'#878D9A','--sense':'#DCE1E9',
+    '--pos-fg':'#9FB0C0','--pos-line':'#2E3742','--key':'#FFC98E',
+    '--accent':'#F5C445','--track-off':'#2B3039',
+    '--ok-bg':'#EFC24E','--ok-fg':'#241A03','--forget-line':'#4B4433',
+    '--ok-sh':'#B08A22',
+    '--tool-fg':'#9AA1AE','--tool-line':'#2A2F39','--sub':'#878D9A',
+    '--shadow':'0 12px 30px rgba(0,0,0,.36)'
+  }},
+
+  paper:{ name:'纸白 · 浅色主题', dots:['#F4F0E6','#6E9F52','#C08A2E'], vars:{
+    '--bg':'#F4F0E6','--card':'#FFFDF7','--card-line':'#E6DCC6',
+    '--mean-bg':'#F5EFE1','--mean-line':'#E6DCC6',
+    '--word':'#23201A','--phon':'#8C8272','--sense':'#4C453A',
+    '--pos-fg':'#8A7F6B','--pos-line':'#DDD1B8','--key':'#B96E22',
+    '--accent':'#C08A2E','--track-off':'#E2D8C0',
+    '--ok-bg':'#6E9F52','--ok-fg':'#FFFFFF','--forget-line':'#DCC9A8',
+    '--ok-sh':'#55803E',
+    '--tool-fg':'#7E7565','--tool-line':'#DCD1B9','--sub':'#8C8272',
+    '--shadow':'0 10px 26px rgba(120,100,60,.13)'
+  }}
+};
+
+/* ============================================================
+   2. 可调项分组
+   ============================================================ */
+const GROUPS = [
+  { t:'底色', items:[
+    ['--bg','页面底'],['--card','卡片底'],['--mean-bg','释义框底']
+  ]},
+  { t:'文字', items:[
+    ['--word','单词'],['--phon','音标'],['--sense','释义正文'],
+    ['--key','关键词高亮'],['--pos-fg','词性标签·字'],['--pos-line','词性标签·框']
+  ]},
+  { t:'强调与动作', items:[
+    ['--accent','主色（档位 / 回炉 / 顶栏）'],['--track-off','档位条未点亮'],
+    ['--forget-line','回炉 · 描边'],
+    ['--ok-bg','认识 · 底色'],['--ok-fg','认识 · 字色'],['--ok-sh','认识 · 底阴影']
+  ]},
+  { t:'结构与次要', items:[
+    ['--card-line','卡片描边'],['--mean-line','释义框描边'],
+    ['--tool-line','工具 / 回炉描边'],['--tool-fg','工具字色'],['--sub','次要文字']
+  ]}
+];
+
+const phone = document.getElementById('phone');
+const groupsEl = document.getElementById('groups');
+const presetsEl = document.getElementById('presets');
+const copybox = document.getElementById('copybox');
+let curPreset = 'celadon';
+let custom = {};
+
+/* —— 渲染方案按钮 —— */
+Object.keys(PRESETS).forEach(k=>{
+  const p = PRESETS[k];
+  const b = document.createElement('button');
+  b.className = 'preset' + (k===curPreset?' on':'');
+  b.dataset.k = k;
+  b.innerHTML = '<span class="pname">'+p.name+'</span>'
+    + '<span class="pdots">'+p.dots.map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>';
+  b.onclick = ()=>applyPreset(k);
+  presetsEl.appendChild(b);
+});
+
+/* —— 渲染调色行 —— */
+GROUPS.forEach(g=>{
+  const h = document.createElement('h3');
+  h.textContent = g.t;
+  groupsEl.appendChild(h);
+  g.items.forEach(([varName,label])=>{
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<span class="rname">'+label+'</span>'
+      + '<span class="sw"><input type="color" data-v="'+varName+'"></span>'
+      + '<span class="hex" data-h="'+varName+'"></span>';
+    groupsEl.appendChild(row);
+  });
+});
+
+function readVar(v){
+  return getComputedStyle(phone).getPropertyValue(v).trim();
+}
+function paintRows(){
+  document.querySelectorAll('input[data-v]').forEach(inp=>{
+    const v = inp.dataset.v;
+    let val = readVar(v);
+    // color input 只接受 #rrggbb；rgba/渐变一律退回黑，避免抛错
+    if(!/^#[0-9a-fA-F]{6}$/.test(val)) val = '#000000';
+    inp.value = val;
+    const hx = document.querySelector('.hex[data-h="'+v+'"]');
+    if(hx) hx.textContent = readVar(v).toUpperCase();
+  });
+}
+function bindRows(){
+  document.querySelectorAll('input[data-v]').forEach(inp=>{
+    inp.oninput = ()=>{
+      const v = inp.dataset.v;
+      phone.style.setProperty(v, inp.value);
+      custom[v] = inp.value;
+      const hx = document.querySelector('.hex[data-h="'+v+'"]');
+      if(hx) hx.textContent = inp.value.toUpperCase();
+    };
+  });
+}
+
+/* —— 应用方案 —— */
+function applyPreset(k){
+  curPreset = k;
+  custom = {};
+  const vars = PRESETS[k].vars;
+  Object.keys(vars).forEach(v=>phone.style.setProperty(v, vars[v]));
+  document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
+  paintRows();
+  copybox.value = '';
+}
+
+/* —— 对齐切换 —— */
+document.getElementById('alignSeg').onclick = e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  phone.dataset.align = b.dataset.a;
+  document.querySelectorAll('#alignSeg button').forEach(x=>x.classList.toggle('on', x===b));
+};
+
+/* —— 恢复 / 导出 —— */
+document.getElementById('btnReset').onclick = ()=>{ applyPreset(curPreset); };
+document.getElementById('btnExport').onclick = ()=>{
+  const keys = Object.keys(PRESETS[curPreset].vars);
+  const lines = keys.map(v=>'  '+v+': '+readVar(v)+';');
+  const txt = '/* ' + PRESETS[curPreset].name + (Object.keys(custom).length?'（含手动微调）':'') + ' */\n'
+    + ':root, body.theme-dark{\n' + lines.join('\n') + '\n}';
+  copybox.value = txt;
+  copybox.select();
+  try{ navigator.clipboard.writeText(txt); }catch(e){}
+};
+
+/* ============================================================
+   3. 档位条 + 样本
+   ============================================================ */
+function drawTrack(stage){
+  const t = document.getElementById('track');
+  let h = '';
+  for(let i=1;i<=7;i++) h += '<i class="'+(i<=stage?'on':'')+'"></i>';
+  h += '<span class="tnum">第'+stage+'关 · '+stage+'/7</span>';
+  t.innerHTML = h;
+}
+drawTrack(1);
+
+const SAMPLES = [
+  { word:'get rid of', phon:'/ɡet rɪd əv/', senses:[['习语','','摆脱','；除去']] },
+  { word:'approach', phon:'/əˈprəʊtʃ/', senses:[['v.','','接近','；着手处理'],['n.','','方法','；途径']] },
+  { word:'agammaglobulinemia', phon:'/ˌeɪɡæməˌɡlɒbjʊlɪˈniːmiə/', senses:[['n.','','无丙种球蛋白血症','']] },
+  { word:'so-called', phon:'', senses:[['a.','','所谓的','']] },
+  { word:'turn', phon:'/tɜːn/', senses:[['v.','','转动','；翻转；转向'],['v.','','变成','；达到'],['n.','','轮次','；机会'],['n.','','转弯','；拐角']] },
+  { word:'abandon', phon:'/əˈbændən/', senses:[['vt.','','放弃','；抛弃；遗弃；使屈从'],['vt.','','沉溺于','；放纵'],['n.','','放任','；无拘束；狂热']] }
+];
+
+document.getElementById('samples').onclick = e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#samples button').forEach(x=>x.classList.toggle('on', x===b));
+  const s = SAMPLES[+b.dataset.s];
+  document.getElementById('word').textContent = s.word;
+  document.getElementById('phon').textContent = s.phon;
+  const mean = document.getElementById('mean');
+  mean.className = 'mean' + (s.senses.length===1?' single':'');
+  mean.innerHTML = '<div class="mean-in">' + s.senses.map(x=>
+    '<div class="sense">'
+      + (x[0]?'<span class="pos">'+x[0]+'</span>':'')
+      + (x[1]?'<span class="pos">'+x[1]+'</span>':'')
+      + (x[2]?'<span class="key">'+x[2]+'</span>':'')
+      + (x[3]||'')
+    + '</div>').join('') + '</div>';
+  // 字号自适应：长单词缩，短单词保持
+  const w = document.getElementById('word');
+  w.style.fontSize = s.word.length > 16 ? '21px' : (s.word.length > 11 ? '27px' : '33px');
+};
+
+/* ============================================================
+   4. 启动
+   ============================================================ */
+bindRows();
+applyPreset('celadon');
+
+if(location.search.indexOf('pure')>=0) document.body.classList.add('pure');
+if(location.search.indexOf('theme=paper')>=0) applyPreset('paper');
+</script>
+</body>
+</html>

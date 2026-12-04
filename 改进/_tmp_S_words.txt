@@ -1,0 +1,860 @@
+state|n.|状态
+support|vt.|支持
+social|adj.|社会的
+special|adj.|特别的
+self|n.|自己
+space|n.|空间
+sex|n.|性别
+shot|n.|射击
+share|vt.|分享
+sense|n.|感觉
+save|vt.|拯救
+step|n.|步骤
+style|n.|风格
+stage|n.|阶段
+sign|n.|迹象
+staff|n.|全体职员
+super|adj.|极好的
+safe|adj.|安全的
+specific|adj.|具体的
+standard|n.|标准
+section|n.|部分
+sort|n.|种类
+speed|n.|速度
+safety|n.|安全
+search|v.|搜寻
+secret|n.|秘密
+senior|adj.|年长的
+skin|n.|皮肤
+spot|n.|地点
+screen|n.|屏幕
+southern|adj.|南方的
+square|n.|广场
+score|n.|得分
+separate|adj.|分开的
+smart|adj.|聪明的
+silver|n.|银
+soul|n.|灵魂
+spread|vt.|传播
+supply|vt.|供应
+stone|n.|石头
+spirit|n.|精神
+shut|vt.|关上
+stick|n.|棍
+shoot|v.|射击
+solid|adj.|固体的
+stress|n.|压力
+shape|n.|形状
+steel|n.|钢
+suit|n.|套装
+supreme|adj.|至高的
+soft|adj.|柔软的
+schedule|n.|时间表
+storm|n.|暴风雨
+strike|n.|罢工
+split|vt.|分开
+secure|adj.|安全的
+signal|n.|信号
+stream|n.|小溪
+struggle|vi.|挣扎
+seek|vt.|寻找
+salt|n.|盐
+switch|n.|开关
+sentence|n.|句子
+suppose|vt.|推想
+shame|n.|羞耻
+sight|n.|视力
+steam|n.|蒸汽
+survive|vi.|幸存
+suspect|vt.|怀疑
+swear|v.|发誓
+shoulder|n.|肩
+shower|n.|淋浴
+sharp|adj.|锋利的
+stable|adj.|稳定的
+shock|n.|震惊
+silence|n.|沉默
+superior|adj.|更好的
+select|v.|选择
+suffer|vi.|受苦
+sand|n.|沙
+shadow|n.|影子
+soil|n.|土壤
+stomach|n.|胃
+suck|vt.|吸
+sheet|n.|床单
+smooth|adj.|平滑的
+spiritual|adj.|精神的
+string|n.|细绳
+sudden|adj.|突然的
+spin|v.|旋转
+seed|n.|种子
+settle|vt.|解决
+spell|vt.|拼写
+summary|n.|摘要
+survival|n.|生存
+salary|n.|薪水
+swing|v.|摇摆
+shake|vt.|摇动
+shore|n.|海岸
+slave|n.|奴隶
+steady|adj.|稳定的
+sauce|n.|调味汁
+seal|n.|印章
+slide|vi.|滑动
+sacrifice|n.|牺牲
+succeed|vi.|成功
+slip|vi.|滑倒
+specialist|n.|专家
+submit|vt.|提交
+shelter|n.|庇护所
+spy|n.|间谍
+snake|n.|蛇
+slight|adj.|轻微的
+sink|vi.|下沉
+soap|n.|肥皂
+spray|vt.|喷洒
+substitute|n.|代替者
+scratch|vt.|抓
+shade|n.|荫
+soup|n.|汤
+southeast|n.|东南
+swift|adj.|迅速的
+scream|v.|尖叫
+sweat|n.|汗
+sandwich|n.|三明治
+ski|vi.|滑雪
+southwest|n.|西南
+statue|n.|雕像
+scan|vt.|扫描
+scare|vt.|使害怕
+shallow|adj.|浅的
+sponsor|vt.|赞助
+strengthen|vt.|加强
+sail|vi.|航行
+slice|n.|薄片
+steep|adj.|陡的
+straw|n.|稻草
+satisfy|vt.|使满意
+sweep|vt.|扫
+sigh|vi.|叹气
+squeeze|vt.|挤压
+sleeve|n.|袖子
+stare|vi.|凝视
+shuttle|n.|班车
+sour|adj.|酸的
+spoon|n.|勺
+surplus|n.|剩余
+swallow|vt.|吞下
+spit|vi.|吐唾沫
+shave|v.|剃
+seize|vt.|抓住
+surround|vt.|包围
+scar|n.|伤疤
+skate|vi.|滑冰
+shrink|vi.|收缩
+sorrow|n.|悲伤
+salute|v.|敬礼
+stove|n.|炉子
+spear|n.|矛
+stain|n.|污点
+squirrel|n.|松鼠
+scarf|n.|围巾
+swell|vi.|膨胀
+seldom|adv.|很少
+sock|n.|短袜
+sideways|adv.|向一侧
+sew|v.|缝
+sow|vt.|播种
+spade|n.|铲
+sob|vi.|啜泣
+sightseeing|n.|观光
+scold|vt.|责骂
+see|vt.|看见, 查看, 参观, 游览, 理解, 知道, 同意
+say|vt.|说, 讲, 念, 说明, 指明
+something|pron.|某事, 某物
+school|n.|学校, 鱼群, 门派, 学派
+show|n.|显示, 表现, 展览, 卖弄, 炫耀, 外观, 演出, 洋相
+sure|a.|确信, 必然的, 必定的
+someone|pron.|有人, 某人
+set|n.|日落, 同伙, 组合, 集合, 装置
+start|n.|惊起, 出发, 开端, 起点, 吃惊, 有利条件
+system|n.|系统, 体系, 制度, 方式, 秩序, 分类原则
+so-called|a.|所谓的, 号称的
+stop|n.|停止, 车站, 逗留, 填塞, 障碍, (风琴的)音栓
+small|a.|小的, 少的, 小型的, 低微的, 小气的, 细微的
+side|n.|旁边, 侧, 方面, 胁, 侧边, 血统
+service|n.|服务, 贡献, 雇佣, 公职, 服役, 功劳, 仪式, 送达, 行政部门
+season|n.|季节, 时节, 当令期, 时期
+story|n.|故事, 小说, 传奇, 描述, 阅历, 经历, 层
+single|a.|单身的, 单程的, 单一的, 个别的, 孤独的, 专一的
+south|n.|南方, 南
+several|a.|几个的, 一些的, 各自的
+saying|n.|叙述, 话, 说, 言论
+series|n.|串联, 序列, 连续, 系列, 丛书, 套, 级数, 组
+saw|n.|锯子, 谚语
+short|a.|短的, 近的, 矮的, 短期的, 简短的, 少量的
+stay|n.|停留, 逗留, 制止, 延缓, 停止, 支柱, 支撑物, 支索
+son|n.|儿子, 女婿, 子孙
+street|n.|街道, 马路, 街区
+song|n.|歌, 曲, 鸣声, 歌唱, 歌曲, 诗歌
+study|n.|学习, 研究, 学科, 论文, 求学, 书房, 试作
+summer|n.|夏季, 全盛时期
+site|n.|位置, 场所, 地点
+strong|a.|强壮的, 坚固的, 坚强的, 强烈的, 有力的, 优良的
+similar|a.|相似的, 类似的
+second-hand|a.|用过的, 旧货的, 旧的, 间接的, 传来的, 第二手的
+security|n.|安全, 安全性, 防护物, 保安, 可靠性, 担保人, 抵押品, 保证金
+star|n.|星, 恒星, 星形物, 运气, 明星
+sorry|a.|难过的, 悲哀的, 遗憾的
+society|n.|社会
+September|n.|九月
+sound|n.|声音, 语音, 吵闹, 声调, 听力范围, 探条, 海峡
+source|n.|来源, 水源, 根源, 原始资料, 源
+stand|n.|站立, 站住, 停顿, 讲台, 看台, 立场, 法院证人席
+stuff|n.|原料, 要素, 东西, 材料, 素质, 织品, 废物, 废话
+size|n.|大小, 尺寸, 规模, 尺码, 能力, 浆料
+science|n.|科学, 学科, 学问, 自然科学
+send|vt.|发送, 使进入, 寄, 派遣, 发射, 使陷于
+serious|a.|严肃的, 认真的, 重要的, 严重的
+situation|n.|情形, 境遇, 位置
+seem|vi.|象是, 似乎
+simple|a.|简单的, 普通的, 朴素的, 单纯的, 绝对的, 初级的, 原始的, 迟钝的
+simply|adv.|简单地, 只是, 简直, 简朴地, 坦白地
+sea|n.|海, 海洋, 海浪, 大量
+sir|n.|先生, 阁下
+success|n.|成功, 成就, 胜利
+sleep|n.|睡眠, 静止, 昏迷, 麻木, 长眠, 冬眠
+straight|n.|直线, 直
+speak|vi.|说, 说话, 演说, 发言
+store|n.|商店, 贮藏, 仓库, 备用品, 存储器
+student|n.|学生, 研究者, 学者
+station|n.|车站, 站, 局, 驻地, 位置, 身分, 地位
+sale|n.|出售, 卖, 拍卖, 销售额, 廉价出售
+sell|vt.|卖, 背叛, 销售, 出卖
+significant|a.|重要的, 有效的, 有含义的, 暗示的, 值得注意的
+scene|n.|场, 情景, 镜头, 发生地点, 道具, 布景, 景色
+spend|vt.|花费, 浪费, 度过, 消耗, 消磨
+statement|n.|陈述, 指令, 声明
+sun|n.|太阳, 日, 日光, 阳光
+subject|n.|科目, 主题, 臣民, 主语, 题目, (事物的)经受者, 学科, 受治疗者, 原因, 理由
+secretary|n.|秘书, 书记, 大臣
+sister|n.|姐妹, 姐, 妹, 护士, 修女
+seriously|adv.|严肃地, 认真地, 严重地
+stupid|a.|愚蠢的, 麻木的
+successful|a.|成功的, 一帆风顺的, 顺利的
+ship|n.|船, 舰
+stock|n.|树干, 祖先, 血统, 原料, 备料, 库存, 牲畜, 股票, 股份, 保留剧目
+spring|n.|春天, 弹簧, 跳跃, 弹性, 活力, 泉, 源泉
+Sunday|n.|星期日
+sweet|n.|甜蜜, 糖果, 情人
+sit|vi.|坐, 就座, 坐落
+shop|n.|商店, 工厂, 车间
+sick|n.|病人
+Saturday|n.|星期六
+status|n.|状态, 情形, 地位, 要人身份
+serve|vt.|可作...用, 服务, 经历, 招待, 供应, 送交, 对待
+slow|a.|慢的, 缓慢的, 迟缓的, 迟钝的, 冷漠的, 落后的
+species|n.|种, 类, 外形
+speech|n.|演讲, 说话, 谈话, 言语, 引语, 民族语言
+sad|a.|忧愁的, 悲哀的
+solution|n.|解决, 解答, 溶液
+structure|n.|结构, 构造, 建筑物
+scale|n.|刻度, 衡量, 比例, 比例尺, 数值范围, 等级, 规模, 天平, 秤, 鳞, 积垢
+surface|n.|面, 表面, 水面, 外表, 平面
+seat|n.|座, 座位, 位子, 席位, 所在地
+sexual|a.|性的, 性别的
+senate|n.|参议院, 立法机构, 评议会
+somebody|n.|了不起的人, 大人物
+strength|n.|力量, 实力, 强度, 浓度, 人数, 抵抗力
+shooting|n.|发射, 猎场, 射击
+setting|n.|环境, 背景, 布景, 镶嵌, 调整, 沉落, 一副餐具
+software|n.|软件
+sitting-room|n.|起居室
+slightly|adv.|些微地, 苗条地
+suggest|vt.|提议, 建议, 促成, 暗示, 启发, 使人想起
+surprise|n.|惊奇, 奇袭, 诧异
+somewhere|adv.|到某处, 在某处
+strategy|n.|战略, 策略
+Spanish|n.|西班牙人, 西班牙语
+sport|n.|运动, 游戏, 娱乐, 消遣, 玩笑
+session|n.|期间, 开庭期, 会议, 学期
+sky|n.|天空, 天色, 天堂
+suddenly|adv.|突然, 意外, 忽然, 迅速, 即席作成, 即刻, 急速
+survey|n.|纵览, 视察, 测量, 俯瞰, 调查
+Scotland|n.|苏格兰
+shopping|n.|买东西, 购物
+sugar|n.|糖, 糖块, 甜言蜜语
+scientific|a.|科学的, 系统的, 符合科学规律的
+smoke|n.|烟, 雾气, 烟熏剂, 抽烟, 烟色
+sector|n.|扇形, 部门, 部分, 函数尺, 象限仪, 段, 区段
+snow|n.|雪, 积雪, 下雪, 雪花形干扰
+studio|n.|工作室, 画室, 演播室, 电影制片厂
+specifically|adv.|特定地, 明确地, 按特性
+smile|n.|微笑, 喜色, 笑容
+strange|a.|奇怪的, 陌生的, 生疏的, 不熟悉的, 不可思议的, 外行的, 外地的, 异乡的
+shirt|n.|衬衫, 内衣, 汗衫
+slowly|adv.|慢慢地, 迟缓地
+stadium|n.|露天大型运动场
+surgery|n.|外科, 手术, 手术室, 换球术
+selection|n.|选择, 选文, 精选品
+suicide|n.|自杀, 自杀者
+solo|n.|独奏, 独唱, 单独表演
+Scottish|a.|苏格兰的, 苏格兰人的
+statistics|n.|统计学, 统计资料
+saving|n.|存款, 挽救, 节约
+senator|n.|参议员, (某些大学的)理事
+scheme|n.|方案, 计划, 组合, 系统, 图解, 诡计, 阴谋
+shift|n.|变化, 移动, 轮班, 手段, 应急办法, 移位
+storage|n.|存储器, 储藏, 保管, 库存, 仓库
+severe|a.|严格的, 尖锐的, 严肃的, 严重的, 严厉的, 朴素的
+somewhat|n.|某物, 几分
+surely|adv.|的确地, 安全地
+sing|vi.|唱, 唱歌, 演唱, 鸣, 啼
+Soviet|n.|代表会议, 苏维埃, 苏联
+sample|n.|样品, 范例, 样本
+secondary|a.|中级的, 中等的, 次要的, 第二的, 从属的, 辅助的
+solar|a.|太阳的, 日光的, 源自太阳的
+somehow|adv.|不知何故
+suffering|n.|苦难, 受苦
+singer|n.|歌手
+smoking|n.|抽烟, 冒烟
+settlement|n.|安顿, 解决, 处理, 结算, 殖民, 殖民地, 沉降
+smell|n.|味道, 气味, 嗅觉, 嗅, 臭味, 气息
+speaker|n.|说话人, 讲演者, 发言人, 喇叭, 扬声器
+surrounding|n.|环境
+soccer|n.|英式足球
+shortly|adv.|不久, 简短, 唐突地
+strongly|adv.|强有力地, 坚强地, 激烈地
+sensitive|a.|敏感的, 易感的, 灵敏的, 感光的
+soldier|n.|军人, 士兵, 兵蚁
+silent|a.|沉默的, 安静的, 无声的, 静止的
+spoken|a.|口头讲的, 口语的
+successfully|adv.|成功, 结果良好, 有成就
+scores|n.|大量, 众多; 二十( score的名词复数 ); （游戏或比赛中的）得分; 大量; 百分数
+strategic|a.|战略的, 战略上的
+swimming|n.|游泳, 眩晕
+skill|n.|技术, 技巧, 技能, 熟练, 熟练工人
+solve|vt.|解决, 付给, 溶解
+Saint|n.|圣徒, 圣人
+steal|vt.|剽窃
+sake|n.|目的, 缘故, 理由
+shell|n.|贝壳, 壳, 外形, 炮弹
+silly|a.|愚蠢的, 糊涂的
+subsequent|a.|后来的, 接下去的
+sixth|num.|第六, 六分之一
+suitable|a.|适当的, 相配的
+sin|n.|罪, 犯罪, 过失, 失礼
+sword|n.|刀, 剑, 战争, 武力, 剑状物
+script|n.|手迹, 手稿, 正本, 手写体
+strip|n.|长条, 条状, 带, 脱衣舞
+sequence|n.|序列, 续发事件, 顺序, 连续
+stretch|n.|伸展, 张开, 连绵, 一段路, 一段时间
+sum|n.|总数, 总和, 金额, 概要, 顶点
+satellite|n.|人造卫星
+substantial|n.|重要材料(或事物), 有实际价值的东西
+sufficient|a.|充分的, 足够的
+stability|n.|安定, 稳定性, 坚实, 巩固
+symbol|n.|符号, 象征, 代号, 信条
+shield|n.|盾, 防卫物, 保护者, 屏蔽
+similarly|adv.|相像地, 类似于
+stem|n.|茎, 干, 柄, 船首, 血统, 堵塞物
+summit|n.|顶点, 最高阶层, 最高级会议
+sole|n.|脚掌, 鞋底, 底部
+spare|n.|剩余, 备用品, 备件, 备用零件, 备用轮胎
+stranger|n.|陌生人, 门外汉
+surprising|a.|令人惊讶的
+stroke|n.|笔划, 打, 中风, 抚, 摩, 冲程
+stunning|a.|打昏迷的, 弄得人昏头昏脑的, 令人震惊的
+scope|n.|范围, 机会, 广度, 眼界, 观察仪器, 导弹射程
+segment|n.|片段, 部分, 分节, 段
+spectrum|n.|光谱, 范围, 系列
+screw|n.|螺旋, 螺杆, 螺钉, 螺旋桨, 吝啬鬼
+seventh|num.|第七, 七分之一
+signature|n.|签字, 识别标志, 调号
+spider|n.|蜘蛛, 设圈套者
+sacred|a.|神圣的, 献给上帝的, 庄严的, 祭祀的
+shoe|n.|鞋, 靴, 外胎
+suspension|n.|悬挂, 暂停, 中止
+serial|n.|分期连载作品, 连载小说
+shed|n.|车棚, 小屋, 脱落之物, 分水岭
+strict|a.|严厉的, 绝对的, 详尽的, 严格的, 精确的
+subsequently|adv.|后来, 随后
+substance|n.|物质, 实质, 主旨, 资产, 本质, 牢固
+suggestion|n.|提议, 意见
+Switzerland|n.|瑞士
+syndrome|n.|并发症状, 综合征, 同时存在的事物
+safely|adv.|安全地, 确实地
+socialist|n.|社会主义者, 社会党党员
+sue|vt.|控告, 起诉, 请求
+scientist|n.|科学家
+skip|n.|跳跃, 跳读
+slavery|n.|奴隶的身分, 奴隶状态, 奴隶制度
+snap|vt.|使突然中断, 猛咬, 争夺, 拉断, 使有啪啪声, 厉声说, 突然射击, 用快照拍摄
+swim|n.|游泳, 漂浮, 潮流, 眩晕
+Swiss|n.|瑞士人, 瑞士腔调
+solely|adv.|仅仅, 单独地
+striking|a.|醒目的, 惊人的, 打击的, 罢工的
+sandy|a.|沙的, 沙地的, 多沙的
+sheep|n.|羊, 胆小者
+situated|a.|位于...的, 坐落在...的, 处于某种境地的
+sadly|adv.|悲痛地, 悲惨地, 悲伤地, 说来遗憾
+significance|n.|重要性, 意义, 意味
+structural|a.|结构的, 建筑的
+suite|n.|随员, 套房, (一)组, (一)套, 组曲, 继之而来的事
+scandal|n.|丑闻, 中伤, 耻辱, 反感, 流言蜚语
+shine|n.|光泽, 阳光
+simultaneously|adv.|同时发生, 一齐, 同时, 同时存在
+satisfaction|n.|满足, 满意, 快事, 赔偿, 赎罪, 报仇的机会
+sheriff|n.|郡治安官, 县治安官
+shy|n.|惊跳, 惊避
+sometime|a.|以前的, 某一时间的
+strictly|adv.|严格地, 确实地
+sunshine|n.|阳光, 光明, 晴天
+salad|n.|色拉
+scholarship|n.|学问, 学术成就, 奖学金
+stake|n.|桩, 炮烙刑, 木柱, 赌注, 奖金
+strain|n.|紧张, 拉紧, 张力, 过劳, 扭伤, 血缘, 种, 族, 气质, 曲调, 旋律, 口吻
+statistical|a.|统计的, 统计上的, 统计学的
+separation|n.|分离, 分居, 缺口, 退职
+skilled|a.|熟练的
+surgeon|n.|外科医生, 军医, 船医
+selfish|a.|自私的, 利己主义的, 自我中心的
+silk|n.|丝, 绸, 绸锻类, 丝织品
+stamp|n.|印, 邮票, 打印器, 戳子, 图章, 印花税票, 标志, 特征, 类型, 跺脚
+seemingly|adv.|看来似乎, 表面上看来
+severely|adv.|严格, 尖锐, 严肃, 严重, 严厉, 朴素
+shark|n.|鲨鱼, 骗子
+servant|n.|仆人, 有用物, 公务员, 雇员
+skull|n.|头盖骨, 头脑, 好学生
+slot|n.|水沟, 细长孔, 硬币投币口, 缝, 狭槽, 狭通道, 位置, 一档(广播节目等)
+smash|n.|打碎, 粉碎, 打碎时哗啦声, 猛击, 扣球, 杀球, 经营失败, 破产, 硬币, 假硬币
+surprisingly|adv.|使人惊奇, 出人意外, 惊人, 令人惊讶
+surrender|vt.|交出, 放弃, 使投降, 让与
+suspicious|a.|可疑的, 多疑的, 怀疑的
+separately|adv.|[表]分开, 不相连, 分隔, 分离, 不同, 单独, 独立, 各自, 各别, 脱离肉体, 灵魂
+subtle|a.|敏锐的, 精细的, 狡猾的, 稀薄的, 灵巧的, 微妙的
+shorts|n.|短裤, (美)男人的短衬裤
+span|n.|指距, 全长, 跨距, 一段时间, 小范围
+sunny|a.|阳光充足的, 乐观的, 快乐的, 像太阳的
+shout|n.|呼喊, 喊声
+spectacular|a.|公开展示的, 惊人的, 壮观的
+subscription|n.|捐献, 订金, 订阅, 签署, 同意
+savage|a.|未开化的, 野蛮的, 无礼的, 残酷的, 原始的, 粗鲁的, 未开发的
+slim|a.|瘦的, 苗条的, 微小的, 稀少的, 微薄的
+sophisticated|a.|复杂的, 久经世故的
+stack|n.|堆叠, 堆, 大量, 书库, 枪架, 烟囱, 堆积, 存贮栈
+static|n.|静电, 静电干扰
+subway|n.|地铁, 地道
+Shanghai|n.|上海, 浦东鸡
+sketch|n.|素描, 草图, 小品
+soda|n.|苏打, 碳酸水
+spite|n.|恶意, 怨恨, 使人烦恼的事物
+sunset|n.|日落, 晚年
+semester|n.|学期
+sentiment|n.|感情, 感伤, 情操, 情绪, 感想, 意见
+supplement|n.|补充物, 增刊, 补充, 补遗, 补编, 附录, 补角
+shelf|n.|架子, 搁板
+slam|n.|砰然声, 猛然, 猛烈的抨击
+subscribe|vt.|捐献, 签署
+superman|n.|具有超人能力的人, 超人
+salmon|n.|鲑鱼, 大麻哈鱼
+seller|n.|销售者
+sheer|a.|绝对的, 全然的, 纯粹的, 透明的, 峻峭的
+specially|adv.|特别地, 专门地
+sympathy|n.|同情, 赞同, 怜悯, 慰问, 吊唁
+silicon|n.|硅
+spelling|n.|拼, 拼字, 拼法
+sailing|n.|航行, 航海术, 启航
+sneak|vi.|鬼鬼祟祟做事
+sore|a.|悲伤的, 痛的, 引起痛苦的
+spark|n.|火花, 火星, 闪光, 无线电报务员, 瞬间放电, 活力, 朝气, 花花公子, 情郎
+successor|n.|继承者, 接任者
+sensible|a.|有感觉的, 敏感的, 明智的
+scout|n.|守候, 侦察, 搜索, 侦察员, 侦察机
+slap|n.|掴, 掌击, 侮辱, 拍击声
+steak|n.|牛排, 鱼排, 肉排
+succession|n.|连续, 继承权, 继位, 演替, 地层次序
+suspicion|n.|怀疑, 觉察, 嫌疑
+scholar|n.|学者, 奖学金获得者, 有文化者, 学习者
+skirt|n.|裙子, 下摆, 边缘, 郊区
+stir|n.|骚动, 轰动, 搅动, 监狱
+substantially|adv.|实质上, 本质上, 大体上
+superb|a.|极度的, 华丽的, 极好的
+salvation|n.|拯救, 救助, 救世
+secular|n.|修道院外的教士
+sensitivity|n.|敏感, 灵敏度
+sixteen|num.|十六, 十六个
+sovereign|n.|元首, 独立国
+spouse|n.|配偶
+synthetic|n.|合成物质
+sober|a.|未醉的, 稳重的, 节制的, 严肃的, 不夸大的, 合理的, 朴素的
+spice|n.|香料, 药料, 香气, 调味品, 情趣, 少许
+supervision|n.|监督, 管理
+swap|n.|以货易货
+siege|n.|包围, 围攻, 再三的努力
+sixty|num.|六十, 六十个
+spine|n.|背骨, 脊柱, 尖刺
+sustain|vt.|承受, 支持, 供养, 继续, 忍受, 蒙受, 证实, 准许
+sculpture|n.|雕刻, 雕塑
+sensor|n.|传感器
+subsidiary|n.|子公司, 附件, 辅助者
+sack|n.|麻布袋, 洗劫
+shortage|n.|不足, 缺乏
+sphere|n.|球, 球面, 球体, 天体, 地球仪, 范围
+scrap|n.|碎片, 残余物, 些微, 片断, 铁屑, 吵架
+sensation|n.|感觉, 轰动
+shaft|n.|轴, 箭杆, 矛, 矿井
+shepherd|n.|牧羊人, 牧羊犬, 牧师, 保护者
+slope|n.|倾斜, 斜坡, 斜率, 扛枪姿势
+snack|n.|小吃, 点心, 快餐
+stern|n.|尾部, 船尾, 臀
+stiff|a.|坚硬的, 严厉的, 呆板的, 生硬的, 刚强的, 强烈的, 粘的, 稠的, 艰难的
+sharply|adv.|锐利地, 严厉地, 厉害地
+sincerely|adv.|真诚地
+solidarity|n.|团结, 团结一致, 共同一致
+sadness|n.|悲哀, 悲伤
+socialism|n.|社会主义, 社会主义运动
+seventeen|num.|十七, 十七个
+sodium|n.|钠
+systematic|a.|有系统的, 分类上的, 体系的
+sunlight|n.|日光
+secondly|adv.|第二, 其次
+spinal|a.|针的, 尖刺的, 尖刺状突起的, 脊骨的
+spiral|n.|螺旋形之物, 螺线
+splash|n.|飞溅, 污点, 一点儿, 溅泼声, 色斑
+successive|a.|继承的, 连续的
+sincere|a.|诚实的, 正直的, 真挚的, 纯净的
+slaughter|n.|残杀, 屠杀, 杀戮
+spill|n.|溢出, 溅出, 摔下, 溢出量, 木片, 小塞子
+steadily|adv.|稳定地, 无变化地, 有规则地
+swamp|n.|沼泽, 进退两难的困境
+swan|n.|天鹅, 天鹅星座, 有才华的诗人
+synthesis|n.|综合, 组织, 综合体
+sickness|n.|疾病, 不健康, 呕吐
+statute|n.|法令, 成文法律, 法规, 章程, 条例
+straightforward|a.|笔直的, 率直的, 明确的, 简单的, 直接的
+scent|n.|气味, 香味, 香水, 踪迹, 痕迹, 线索, 嗅觉
+stimulus|n.|刺激, 激励, 刺激品
+sunrise|n.|日出, 黎明, 拂晓
+surge|n.|巨涌, 汹涌, 澎湃
+sofa|n.|沙发
+spoil|n.|战利品, 赃物, 奖品, 变质, 次品
+submarine|n.|潜水艇, 海底生物
+suburb|n.|市郊住宅区, 郊区, 边缘
+sympathetic|a.|有同情心的, 合意的, 赞成的
+sausage|n.|香肠, 腊肠
+skeleton|n.|骨骼, 骨瘦如柴的人, 梗概, 骨干, 残骸
+spicy|a.|香的, 多香料的, 辛辣的, 下流的
+sticky|a.|粘的, 有粘性的, 顽固的
+sting|n.|叮, 刺痛, 刺激, 讽刺
+sufficiently|adv.|足够, 充分
+shrimp|n.|虾, 小虾, 矮子
+spokesman|n.|发言人, 代言者
+stall|n.|厩, 停车处, 牧师职位, 货摊, 托辞, 拖延
+strap|n.|带, 皮带
+subjective|a.|主观的, 个人的
+surroundings|n.|环境, 周围的事物
+sailor|n.|水手, 船员, 海员
+seventy|num.|七十, 七十个
+sociology|n.|社会学
+specify|vt.|详列, 指定, 说明
+stab|n.|刺, 戳, 剧痛, 尝试, 努力
+supermarket|n.|超级市场
+sweater|n.|毛衣, 毛线衫, 运动衫, 出汗者
+scripture|n.|圣经, 圣经的一节, 圣经的一句, 铭文
+seminar|n.|研究班, 专题讨论会
+simplicity|n.|单纯, 简朴, 朴素, 坦率, 天真
+softly|adv.|柔和地, 静静地, 温柔地
+stereo|n.|铅版, 立体照片
+symphony|n.|交响乐, 交响曲
+shipment|n.|装船, 出货
+spatial|a.|空间的, 受空间条件限制的, 占地位的
+stainless|a.|无瑕疵的, 不锈的
+stubborn|a.|顽固的, 不听话的, 执拗的, 棘手的
+spacecraft|n.|航天飞船
+specification|n.|规格, 详述, 详细说明书
+splendid|a.|光亮的, 了不起的, 灿烂的, 壮丽的, 显著的, 杰出的
+salty|a.|有盐分的, 咸味浓的, 海洋的, 辛辣的, 有经验的
+scrutiny|n.|细看, 仔细检查, 监视, 选票检查
+singular|n.|单数
+stray|n.|走失的家畜, 浪子
+supper|n.|晚餐
+saddle|n.|鞍, 马鞍, 车座, 鞍状物
+shrine|n.|圣地, 神龛, 庙
+solitary|n.|独居者
+slogan|n.|呐喊声, 标语, 口号
+specimen|n.|样品, 标本, 试料
+steer|vt.|引导, 驾驶, 航行, 控制
+strawberry|n.|草莓
+strive|vi.|努力, 奋斗, 斗争
+sunglasses|n.|太阳镜, 墨镜, 太阳眼镜
+shady|a.|荫凉的, 成荫的, 阴暗的, 隐蔽的
+slack|n.|松弛, 松懈, 淡季, 闲散, 家常裤
+spontaneous|a.|自然的, 自发的, 未经琢磨的
+scrub|n.|用力擦洗, 矮树, 矮人, 渺小之物
+sophomore|n.|(大学)二年级生
+scenery|n.|风景, 景色, 舞台布景
+skeptical|a.|怀疑论的, 怀疑的, 不可知论的
+sleepy|a.|困乏的, 欲睡的
+smoothly|adv.|平滑地, 流畅地, 流利地
+staple|n.|主要产物, 常用品, 主要要素, 原料, 订书钉, 钩环
+suspend|vt.|悬, 吊, 使悬浮, 暂停, 中止, 推迟
+sane|a.|神智健全的, 稳健的, 没病的, 合理的
+sip|n.|啜饮, 小口喝, 抿
+snail|n.|蜗牛, 行动迟缓的人, 脑筋迟钝的人, 蜗形凸轮
+stimulate|vt.|刺激, 激励, 鼓舞
+susceptible|a.|易受影响的, 易感动的, 容许...的
+shove|n.|推, 挤
+softball|n.|垒球运动, 垒球
+spur|n.|马刺, 刺激物, 鼓舞
+suppress|vt.|镇压, 使止住, 禁止, 抑制, 查禁
+satire|n.|讽刺文学, 讽刺
+standpoint|n.|立场, 观点
+sway|n.|摇摆, 影响力, 支配
+salesman|n.|售货员, 推销员
+scarlet|n.|猩红色, 绯红色, 红衣
+stitch|n.|一针, 疼痛, 针法, 碎布条, 针脚
+symptom|n.|症状, 征候, 征兆
+soy|n.|酱油, 大豆
+squash|n.|挤压, 压碎的东西, 南瓜属植物, 拥挤的人群
+stationary|a.|不动的, 静止的, 不变的, 固定的, 停留的
+sarcasm|n.|挖苦, 讽刺, 讽刺话, 讽刺性
+scarce|a.|难得的, 稀罕的, 缺乏的
+slippery|a.|滑的, 光滑的, 靠不住的, 圆滑的, 不稳固的
+soak|n.|浸, 湿透, 大雨
+spectacle|n.|引人羡慕的东西, 景象, 眼镜, 场面, 公开展示
+storey|n.|楼, 楼层, 层楼
+symposium|n.|讨论会, 座谈会, 专题报告会, 专题论文集
+sarcastic|a.|讽刺的, 讥讽的
+strait|n.|海峡, 困境
+sermon|n.|说教, 启示, 布道
+slender|a.|苗条的, 纤弱的, 微少的, 微薄的
+sponge|n.|海绵, 海绵状的东西
+superiority|n.|优越, 高傲
+scissors|pl.|剪刀
+seaside|a.|海边的, 海滨的
+shampoo|n.|洗头, 洗发剂
+similarity|n.|类似, 类似处
+staircase|n.|楼梯, 梯子, 楼梯部分
+satisfactory|a.|满意的, 赎罪的
+shameful|a.|可耻的, 丢脸的, 不道德的, 淫猥的, 猥亵的, 不体面的
+skipping|v.|跳过, 略过 (skip 的现在分词)
+subsidy|n.|补助金, 津贴
+superficial|n.|表面, 外表
+safeguard|n.|保卫, 保护措施, 防护设施
+slang|n.|俚语
+suitcase|n.|手提箱
+summon|vt.|召唤, 召集, 号召, 振奋, 唤起, 鼓起
+Saturn|n.|土星
+stroll|n.|闲逛, 漫步
+semiconductor|n.|半导体
+sentimental|a.|感伤的, 感情用事的
+simultaneous|a.|同时的, 同时发生的
+snatch|n.|抢夺, 攫取, 片断
+socket|n.|窝, 穴, 插座, 眼窝
+starvation|n.|饥饿, 饿死
+starve|v.|(使)饿死, (使)挨饿
+stool|n.|凳子, 大便, 粪便, 厕所
+systematically|adv.|有系统地, 有组织地, 有条理地
+spectator|n.|观众, 目击者, 旁观者
+stripe|n.|斑纹, 条纹
+symmetry|n.|对称, 匀称
+shovel|n.|铲, 铁铲
+staggering|a.|蹒跚的, 巨大的, 惊人的
+surname|n.|姓, 别号, 绰号
+stocking|n.|长袜
+shutter|n.|百叶窗, 关闭物, 照相机快门, 关闭者
+sparrow|n.|麻雀
+speculate|vi.|深思, 推测, 投机
+squat|n.|蹲, 窝
+stew|n.|炖, 烦恼, 热浴, 妓院, 鱼塘
+sweetness|n.|甜蜜, 芳香, 美妙
+slit|n.|裂缝, 投币口, 狭长裂口
+serpent|n.|巨蛇座, 蛇, 蛇形管, 狡猾的人
+simplify|vt.|单一化, 简单化
+siren|n.|女海妖, 妖女, 警报器, 汽笛, 迷人的美女
+snowy|a.|多雪的, 雪的, 被雪所覆盖着的, 下雪的
+stabilize|vt.|使安定, 使稳固
+stalk|n.|茎, 追踪, 高视阔步
+statesman|n.|政治家
+stormy|a.|暴风雨的, 粗暴的, 激烈的
+suffice|vi.|足够, 有能力
+shaky|a.|震动的, 摇晃的, 动摇的
+sham|n.|假, 赝品, 骗子, 哄骗
+steward|n.|管理人, 招待员, 管家, 乘务员
+stout|a.|结实的
+subordinate|n.|属下, 附属物
+seam|n.|缝合线, 衔接口, 接缝, 线缝, 伤疤
+simulate|vt.|模拟, 假装, 模仿
+sniff|n.|以鼻吸气, 嗅, 气息
+soaring|a.|高飞的, 翱翔的, 高耸入云的, 崇高的, 高涨的
+soluble|a.|溶解的, 可溶解的, 可以解决的
+squid|n.|枪乌贼, 鱿鱼, 反潜水雷发射装置
+sturdy|a.|强健的, 健全的
+swarm|n.|群, 大群, 蜂群, 分蜂群
+sanction|n.|核准, 制裁, 处罚, 约束力
+stale|n.|尿
+stereotype|n.|铅版, 陈规, 老套
+stride|n.|大步, 步幅, 步态, 进步
+sulfur|n.|硫, 硫磺
+solitude|n.|孤独, 单独, 孤寂
+stumble|n.|绊倒, 蹒跚而行, 失足
+solemn|a.|严肃的, 郑重的, 庄严的
+spacious|a.|广大的, 宽广的
+scrape|n.|刮, 擦, 挖, 擦痕, 刮擦声, 困境
+shear|n.|修剪, 剪下的东西, 大剪刀, 切变, 剪切机, 切
+sly|a.|狡猾的, 诡密的, 俏皮的, 偷偷摸摸的
+strife|n.|争吵, 竞争, 冲突
+scatter|n.|消散, 分散, 散播, 散射, 散布, 酒馆
+scramble|n.|攀缘, 爬行, 抢夺, 混乱, 紧急起飞
+soar|n.|高扬, 翱翔
+spherical|a.|球的, 球面的, 球状的, 天体的
+sprinkle|vt.|洒, 散置, 撒, 点缀
+shorten|vt.|弄短, 缩短, 减少
+sixteenth|num.|第十六, 十六分之一
+sparkle|n.|闪耀, 火花, 活力, 发泡
+saturation|n.|饱和, 渗透, 浸透, 色饱和度
+scarcity|n.|缺乏, 不足, 缺少
+setback|n.|挫折, 退步, 逆流
+smoker|n.|吸烟者, 吸烟的人, 吸烟车厢, (美)(非正式)蒸汽火车头
+stun|vt.|使昏迷, 使震惊, 打昏
+surpass|vt.|超越, 凌驾, 胜过
+soften|v.|(使)变柔软, (使)变柔和
+souvenir|n.|纪念品
+spaceship|n.|宇宙飞船
+steamer|n.|汽船, 蒸汽机
+supplementary|a.|补足的, 补充的, 追加的
+saliva|n.|唾液, 唾沫, 涎
+senseless|a.|无感觉的, 无意识的, 不省人事的
+shortcut|n.|捷径, 最短路线
+sincerity|n.|诚实, 真实, 诚心诚意
+slander|n.|中伤, 诽谤
+scarcely|adv.|简直不, 一定不, 仅仅
+shipbuilding|n.|造船
+supervise|v.|监督, 管理, 指导
+shrug|n.|耸肩
+stony|a.|多石的, 无情的
+smelly|a.|发臭的, 有臭味的
+stationery|n.|文具, 信纸
+shabby|a.|衣衫褴褛的, 低劣的, 破旧的, 吝啬的, 卑鄙的
+specialize|vt.|使特殊化, 列举, 特别指明, 限定...的范围
+symmetrical|a.|对称的, 匀称的
+straighten|vt.|弄直, 整顿, 清理, 使改正
+stair|n.|梯级, 楼梯, 阶梯
+slum|n.|贫民窟
+shadowy|a.|有影的, 暗黑的, 朦胧的, 虚幻的
+summarize|v.|概述, 总结
+seaweed|n.|海草, 海藻
+shatter|n.|碎片, 粉碎, 落叶, 喷洒
+signify|vt.|象征, 预示
+skateboard|n.|溜冰板
+superstition|n.|迷信
+seaman|n.|船员, 海员, 水兵
+skyscraper|n.|摩天楼, 三角形天帆
+slumber|n.|睡眠, 麻木状态
+stiffness|n.|坚硬, 呆板, 刻板
+shrub|n.|矮树, 灌木, 果汁甜酒
+sneeze|n.|喷嚏
+snowball|n.|雪球, 果味冰霜卷, 滚雪球式的募捐法
+souvenirs|n.|纪念品( souvenir的名词复数 )
+streamline|n.|流线, 流线型
+sulphur|n.|硫, 硫磺
+shilling|n.|先令
+skim|vt.|撇取浮沫, 略读, 掠过
+shorthand|n.|速记
+snowman|n.|雪人
+sportsman|n.|运动员, 冒险家
+settler|n.|移民者, 解决者, 结算员
+sharpen|vt.|使尖锐, 使敏捷, 加重, 削尖
+stairway|n.|楼梯, 阶梯
+supersonic|a.|超声波的
+sedentary|a.|久坐的, 坐惯的, 定栖的
+speciality|n.|专长, 擅长, 特种技能, 详细说明, 特性, 特产, 专业
+stoop|n.|佝偻, 屈从, 弯腰
+superstitious|a.|迷信的
+scorn|n.|轻蔑, 藐视, 嘲笑, 被嘲弄的人
+skillful|a.|熟练的, 巧妙的
+strenuous|a.|奋发的, 费劲的, 艰苦的
+shipwreck|n.|遇难船, 海难
+shrewd|a.|精明的, 锐利的, 剧烈的, 机灵的, 厉害的
+smuggle|vt.|偷运, 走私, 私运
+sprout|n.|芽, 萌芽
+subtract|vt.|减去, 扣掉, 减少
+sceptical|a.|怀疑论的, 怀疑的
+slipper|n.|拖鞋, 制轮器
+saucer|n.|茶碟, 茶托
+subdue|vt.|使服从, 压制, 减弱, 抑制, 克制
+sympathize|vi.|同情, 怜悯, 同意, 体谅
+secondhand|a.|间接获得的, 旧的, 二手的, 做旧货买卖的
+shiver|vi.|颤抖, 哆嗦, 被打碎
+smog|n.|烟雾
+springtime|n.|春天, 春季, 初期
+stuffy|a.|闷热的, 窒息的, 乏味的, 固步自封的, 自以为是的
+sufficiency|n.|充足, 充分的数量, 自负
+seagull|n.|鸥
+shortfall|n.|不足, 不足量
+sift|vt.|筛, 过滤, 撒, 详查
+sneaker|n.|鬼鬼祟祟做事的人, 卑鄙者, 帆布胶底运动鞋
+superfluous|a.|多余的, 过剩的
+softness|n.|柔和, 温柔
+solidify|v.|(使)凝固, (使)团结, 巩固
+stillness|n.|静止, 沉静
+sociable|a.|好交际的, 社交的, 过社会生活的
+snob|n.|势利的人, 假内行
+synthesize|v.|综合, 合成
+subsidize|vt.|补助, 资助, 贿赂
+seaport|n.|海港, 港口城市
+subtraction|n.|减少
+superficially|adv.|表面, 表面性, 浅层, 不深, 表皮, (贬)肤浅, 一知半解, 浅薄, 平方, 浮面
+skeptic|n.|怀疑者, 怀疑论者, 不可知论者
+snowstorm|n.|暴风雪
+shopkeeper|n.|零售商, 店主, 老板
+shrill|n.|尖声
+spoonful|n.|一匙
+skillfully|adv.|巧妙地
+satisfactorily|adv.|令人满意地
+stagger|n.|蹒跚, 踌躇
+shaver|n.|修面的人, 电动剃刀, 刨刀, 杀价买进期票的人, 善于讨价还价的人
+stereotyped|a.|用铅版印的, 老一套的, 套用老调的, 千篇一律的, 已成陈规的
+scoff|n.|嘲笑, 愚弄, 笑柄, 食品
+sweeten|vt.|使变甜, 加糖于, 使悦耳, 使温和, 减轻
+scrutinize|vt.|vi. 细看, 仔细检查, 审查, 细阅
+shriek|n.|尖锐的响声
+snore|n.|鼾声, 打鼾
+scorch|n.|烧焦, 枯萎
+standardize|vt.|使标准化, 使合于标准, 用标准检验
+sullen|a.|愠怒的, 沉闷的, 阴沉的
+synchronize|vt.|使同步, 使合拍
+sneer|n.|冷笑, 嘲笑
+sorrowful|a.|悲伤的
+startle|n.|惊愕, 惊恐
+segregate|a.|分离的, 被隔离的
+sardine|n.|沙丁鱼
+stewardess|n.|空中小姐, 女管理人, 女管家
+stockholder|n.|股东
+submerge|vt.|使浸水, 使陷入, 淹没
+stopwatch|n.|计时表, 码表
+solvable|a.|可以解的, 可以解决的
+southwards|adv.|在南方
+saturate|vt.|使渗透, 浸透, 使充满, 使饱和
+shortcoming|n.|缺点, 短处
+sharpener|n.|研磨者, 卷笔刀, 研磨工具
+snobbish|a.|自命不凡的, 势利的
+stammer|v.|口吃, 结结巴巴地说
+stiffen|vt.|使变硬, 使僵硬, 使顽强, 使严厉
+strangler|n.|扼杀者, 压制者, (英)阻气门, 阻塞门
+seashell|n.|海贝壳
+sunburnt|a.|晒黑的, 有晒斑的, 日炙的
+schoolmate|n.|同窗, 同学
+saleswoman|n.|女售货员, 女店员
+semicircle|n.|半圆形
+subdivide|vt.|vi. (把...)再分, (把...)细分
+subscript|a.|下标的, 写在底下的
+stomachache|n.|胃痛, 肚子痛
+sophisticate|n.|久经世故的人, 精于...之道的人
+schoolbag|n.|书包
+salesgirl|n.|女店员
+sideway|n.|小路, 人行道, 旁路
+systematical|a.|有系统的, 成体系的, 有秩序的, 有组织的, 分类学的, 故意的, 彻底的
+seminate|vt.|播种于, 传播,散布

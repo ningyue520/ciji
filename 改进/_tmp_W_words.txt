@@ -1,0 +1,204 @@
+war|n.|战争
+whole|adj.|全部的
+win|vt.|赢得
+wonder|vt.|想知道
+worst|adj.|最坏的
+worse|adj.|更坏的
+waste|vt.|浪费
+wild|adj.|野生的
+wood|n.|木材
+wine|n.|葡萄酒
+whenever|conj.|每当
+wave|n.|波浪
+wing|n.|翅膀
+weekly|adj.|每周的
+witness|n.|目击者
+wise|adj.|明智的
+wheel|n.|轮子
+wage|n.|工资
+welfare|n.|福利
+wire|n.|电线
+wolf|n.|狼
+worthy|adj.|值得的
+weed|n.|杂草
+wound|n.|伤口
+withdraw|vt.|撤回
+wipe|vt.|擦
+weigh|vt.|称…的重量
+whale|n.|鲸
+wax|n.|蜡
+whistle|n.|口哨
+worm|n.|虫
+whisper|v.|低声说
+wander|vi.|漫步
+weep|vi.|哭泣
+want|n.|需要的东西, 缺乏, 贫困, 需要
+way|n.|路, 路线, 路途, 方法, 道路, 情形, 规模, 习惯, 行业, 方面
+work|n.|工作, 劳动, 职业, 行为, 功, 作品, 成果, 产品, 工程
+world|n.|世界, 地球, 宇宙, 万物, 世人, 人间, 领域, 世事, 世故, 社会生活, 大量
+week|n.|星期, 周
+water|n.|水, 雨水, 海水, 水位, 水面, 流水
+white|n.|白色, 洁白, 眼白, 白种人, 蛋白
+wrong|a.|错误的, 不正当的, 失常的
+wait|n.|等待, 等候
+woman|n.|女人, 妇女, 女仆
+watch|n.|观察, 手表, 看守, 守护, 监视, 值班人
+well-known|a.|众所周知的, 有名的
+west|n.|西方, 西部
+works|n.|工程, 工厂, 工事, 活动部件, 机件, 著作, 作品, 善行, 德行
+word|n.|话, 消息, 词, 诺言, 命令
+wife|n.|妻子, 太太, 夫人
+wish|n.|希望, 愿望, 祝愿, 命令, 请求
+worth|n.|价值, 财产
+whatever|pron.|无论什么
+website|n.|网站（全球资讯网的主机站）
+walk|n.|走, 散步, 步行, 行走的路程, 竞走, 散步场所
+writing|n.|书写, 著作, 笔迹, 作品
+wall|n.|墙, 墙壁, 垣, 内壁, 分界物, 屏障
+write|vt.|书写, 著述, 写, 写满, 写信给
+weight|n.|重, 重量, 体重, 砝码, 重大, 影响, 力量
+western|n.|西方人, 西部片, 西部小说
+welcome|n.|欢迎, 欢迎词
+wide|a.|宽的, 广阔的, 普遍的, 宽阔的, 广泛的, 一般的
+weekend|n.|周末, 周末休假
+wear|n.|穿着, 戴, 使用, 耗损, 服装, 耐久性
+world-wide|a.|遍及全世界的
+winter|n.|冬季, 萧条期, 衰退期
+weather|n.|天气, 气象, 处境
+wonderful|a.|令人惊奇的, 奇妙的, 极好的
+wind|n.|风, 气息, 气味, 呼吸, 风声, 趋势, 空谈, 卷绕, 弯曲
+worry|n.|担心, 烦恼, 忧虑, 苦恼, 撕咬
+wedding|n.|婚礼, 结婚, 结婚周年纪念日, 结合
+weird|a.|怪异的, 超自然的, 不可思议的
+window|n.|窗户, 窗子, 窗口
+winner|n.|胜利者, 优胜者
+wake|vt.|叫醒, 激发
+web|n.|网, 蛛丝, 蹼, 织物, 圈套, 卷筒纸
+willing|a.|乐意的, 自愿的, 甘愿的
+warm|a.|暖和的, 暖的, 温暖的, 热烈的, 兴奋的, 激烈的, 多情的, 色情的
+writer|n.|作家, 撰稿者, 抄写员
+weak|a.|不牢固的, 弱的, 虚弱的, 软弱的, 无力的, 无权力的, (论据等)不充分的
+worried|a.|担心的, 闷闷不乐的
+warning|n.|警告, 预告, 预兆, 通知
+Wednesday|n.|星期三
+weapon|n.|武器, 兵器
+wet|n.|湿气, 潮湿, 水分, 雨天
+widely|adv.|广泛地
+worldwide|a.|全世界的
+wealth|n.|财富, 资源, 财产, 丰富, 富裕, 大量
+wash|n.|洗, 洗涤, 冲洗, 洗的衣服, 冲积物, 洼地
+worker|n.|工人, 劳动者
+whoever|pron.|任何人, 无论谁
+whereas|conj.|然而, 鉴于
+whilst|conj.|当...的时候, 和...同时, 虽然, 只要, 然而, 而, 尽管
+ward|n.|病房, 守卫, 保卫, 保护, 监护, 牢房, 行政区, 锁孔内的榫舌
+wildlife|n.|野生动植物
+wooden|a.|木制的, 呆笨的, 木然的
+wounded|a.|受伤的
+wisdom|n.|智慧, 明智行为, 学识, 名言, 贤人
+worship|n.|崇拜, 礼拜, 尊敬
+wherever|adv.|无论哪里
+worn|a.|用旧的, 穿旧的
+warrant|n.|授权, 正当理由, 根据, 证明, 批准, 凭证, 令状, 委任状
+wealthy|a.|富有的, 丰裕的, 充分的
+wireless|n.|无线电
+wrap|n.|外套, 围巾, 包裹物, 限制, 约束, 秘密, 换行
+weakness|n.|虚弱, 薄弱, 弱点
+widespread|a.|充分伸展的, 广布的, 普及的, 流传广的
+wallet|n.|皮夹
+workshop|n.|工场, 车间, 研讨会
+witch|n.|巫婆, 女巫
+warehouse|n.|仓库, 货栈, 大商店
+widow|n.|寡妇, 孀妇
+warfare|n.|战争, 战斗, 交战, 斗争, 竞争
+workplace|n.|工作场所, 工厂, 车间
+warn|vt.|警告, 提醒, 通知
+width|n.|宽度, 宽广, 广博
+wheat|n.|小麦
+whip|n.|鞭子, 抽打, 车夫, 搅拌器
+wrist|n.|手腕, 腕关节
+whatsoever|pron.|无论什么
+wicked|a.|坏的, 邪恶的, 缺德的, 刻毒的, 恶劣的, 淘气的
+wade|vi.|跋涉
+waist|n.|腰部, 腰
+wit|n.|机智, 智力, 头脑, 理智, 妙语, 机智的人
+wreck|n.|失事, 残骸, 破坏
+workforce|n.|劳动力
+wool|n.|羊毛, 毛织物, 毛线, 绒线
+wagon|n.|四轮马车, 货车
+woo|vt.|追求, 向...求爱, 恳求
+wholly|adv.|完全地, 整个, 统统, 全部
+willingness|n.|乐意, 心甘情愿, 愿意
+worthless|a.|无价值的, 无益的, 无足轻重的
+wardrobe|n.|衣橱, 衣室, 全部衣服
+warmth|n.|温暖, 温情, 暖和, 激动, 生气
+whereby|adv.|靠什么, 如何, 为何, 靠那个, 因此, 由此
+worthwhile|a.|值得花时间的, 值得做的, 有真实价值的
+winding|n.|绕, 卷, 弯曲, 线圈
+whichever|pron.|无论那一个, 任何一个
+wrath|n.|愤怒, 激怒, 愤怒的举动, (自然现象等)严酷
+watt|n.|瓦(特)
+willow|n.|柳树, 柳木制品
+withstand|vt.|抵住, 顶住, 经得起
+whisky|n.|威士忌酒, 轻便马车
+wedge|n.|楔子, 楔形物, 起因, 导致分裂的东西
+waiter|n.|侍者
+weary|a.|疲倦的, 萎靡的, 厌倦的, 厌烦的
+weaver|n.|织布者, 织工
+willingly|adv.|自动地, 欣然地
+windy|a.|多风的, 风强的, 腹胀的, 吹牛的
+waitress|n.|女侍者, 女服务员
+walnut|n.|胡桃
+witty|a.|富于机智的, 诙谐的
+ware|n.|物品, 器具, 货物, 商品, 陶器
+waterproof|n.|防水材料
+waterfall|n.|瀑布
+weave|n.|编法, 织法, 编织式样
+wholesome|a.|有益健康的, 合乎卫生的, 健全的, 有益的, 有生气的, 审慎的
+wink|n.|眨眼, 使眼色, 瞬间
+weaken|vt.|削弱, 减弱, 使虚弱
+wharf|n.|码头
+wrestle|n.|摔跤, 角力, 扭斗
+wavelength|n.|波长
+wrench|n.|扳钳, 扳手, 扭伤, 歪曲, 痛苦
+wretched|a.|可怜的, 不幸的, 卑鄙的
+wreath|n.|花圈, 花环, 圈状物
+wasp|n.|黄蜂, 胡蜂, 易怒的人, 刻毒的人
+watermelon|n.|西瓜
+westward|n.|朝西的方向
+weld|n.|焊接处, 焊接
+weekday|n.|周日, 平日
+woe|n.|悲哀, 悲痛, 苦痛
+wreckage|n.|残骸, 失事, 破坏
+withhold|vt.|使停止, 扣留, 保留, 拒给
+wasteful|a.|浪费的, 不经济的
+widen|vt.|弄宽, 加宽, 扩大
+wield|vt.|挥舞, 运用
+watery|a.|水的, 湿的, 平淡的, 稀薄的, 水淋淋的
+windmill|n.|风车
+wrinkle|n.|皱纹, 妙计, 方法, 技巧
+watchful|a.|注意的, 警戒的, 警醒的, (时间)醒着换过的
+wag|vt.|摇摆, 摇动, 饶舌
+wither|vt.|使凋谢, 使消亡, 使畏缩
+wayside|n.|路旁
+whirl|n.|回旋, 旋转, 急走, 眩晕
+workman|n.|工人, 工匠, 男工
+workday|n.|工作日, (一天的)工作时数
+woodpecker|n.|啄木鸟
+whitewash|n.|白色涂料, 粉饰, 得零分的惨败
+washroom|n.|盥洗室
+watertight|a.|不透水的, 不漏水的, 无懈可击的
+wilful|a.|任性的, 固执的, 故意的, 存心的
+waver|n.|动摇, 踌躇, 挥动者
+wring|n.|扭绞, 拧, 挤
+woollen|n.|毛织品
+weatherman|n.|气象员
+walkman|n.|随身听（商标名称）
+workpiece|n.|工件
+westerner|n.|西方人, 西洋人
+whisker|n.|腮须, 胡须, 一丝儿
+westwards|adv.|向西
+waken|vt.|唤醒, 使觉醒, 激发
+windbreaker|n.|防风林, 防风茄克衫, 风衣
+waggon|n.|运货车, 四轮运货马车, (英)铁路货车, 流动服务车, 小型客车, 囚车, 童车
+workmate|n.|共同工作者, 同事

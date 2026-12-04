@@ -1,0 +1,34 @@
+# 屈折变化排除表
+# 格式：词头<TAB>块名     块名 ∈ verb(动词三态) / pl(名词复数) / comp(比较级) / all(全部)
+# 恢复：删掉对应行，重跑 _gen_inflect.py
+#
+# 判据：该词在该词性下根本不该出这张表（不可数名词没有复数、专有名词无复数、
+#       小写词形其实是普通词而非专有名词、标「仅用复数」却明明有单数形式）。
+#
+# ---- 第 1 轮：逐条复核 176 条不规则动词 + 303 个名词块（2026-10-25）----
+# 专有名词误标：小写词形是普通词，不该按「专有名词无复数」处理
+august	pl
+march	pl
+mercury	pl
+# 抽象名词被误判成专有名词（capitalism/communism/socialism 是不可数，不是专有）
+capitalism	pl
+communism	pl
+socialism	pl
+# 缩写不是专有名词
+no.	pl
+# 词形本身已是复数 / 不可数，不该再挂一整块复数表
+beddings	pl
+hydrogen	pl
+nitrogen	pl
+oxygen	pl
+# 「仅用复数」误标：这些词明明有单数形式（chip / grant / souvenir / score / repair）
+chips	pl
+grants	pl
+souvenirs	pl
+scores	pl
+repairs	pl
+regards	pl
+refreshments	pl
+grandparents	pl
+credentials	pl
+chopsticks	pl

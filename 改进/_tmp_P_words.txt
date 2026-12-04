@@ -1,0 +1,595 @@
+public|adj.|公共的
+point|n.|要点
+pretty|adj.|漂亮的
+process|n.|过程
+project|n.|项目
+period|n.|时期
+position|n.|位置
+private|adj.|私人的
+press|v.|按
+provide|vt.|提供
+pain|n.|疼痛
+potential|adj.|潜在的
+pressure|n.|压力
+particular|adj.|特定的
+physical|adj.|身体的
+primary|adj.|主要的
+purpose|n.|目的
+partner|n.|伙伴
+prison|n.|监狱
+produce|vt.|生产
+progress|n.|进步
+patient|n.|病人
+prove|vt.|证明
+port|n.|港口
+plenty|n.|充足
+proper|adj.|适当的
+promise|n.|诺言
+purchase|vt.|购买
+profit|n.|利润
+pool|n.|水池
+perform|vt.|表演
+prize|n.|奖品
+plot|n.|情节
+permanent|adj.|永久的
+pattern|n.|模式
+premier|n.|总理
+prepare|v.|准备
+pilot|n.|飞行员
+plastic|n.|塑料
+pride|n.|自豪
+pocket|n.|口袋
+package|n.|包裹
+pet|n.|宠物
+plain|adj.|简单的
+participate|vi.|参加
+pot|n.|锅
+pan|n.|平底锅
+pace|n.|速度
+pound|n.|磅
+purple|adj.|紫色的
+praise|vt.|称赞
+phrase|n.|短语
+Polish|adj.|波兰的
+pin|n.|别针
+pump|n.|泵
+parallel|adj.|平行的
+pipe|n.|管子
+powder|n.|粉末
+Pole|n.|杆
+pension|n.|养老金
+permit|vt.|允许
+privilege|n.|特权
+preserve|vt.|保护
+pile|n.|堆
+plug|n.|插头
+pine|n.|松树
+pour|vt.|倒
+publish|vt.|出版
+pale|adj.|苍白的
+poison|n.|毒药
+pulse|n.|脉搏
+paragraph|n.|段落
+pill|n.|药丸
+pause|vi.|暂停
+pond|n.|池塘
+pillow|n.|枕头
+puzzle|n.|谜
+punish|vt.|惩罚
+purse|n.|钱包
+persuade|vt.|说服
+primitive|adj.|原始的
+prejudice|n.|偏见
+probable|adj.|很可能的
+packet|n.|小包
+peach|n.|桃子
+perfume|n.|香水
+parcel|n.|包裹
+postpone|vt.|推迟
+people|n.|人, 人民, 民族, 平民
+part|n.|部分, 局部, 零件, 要素, 等分, 职责, 角色, 部位
+place|n.|地方, 地点, 位置, 住所, 座位, 地位, 处境, 特权, 空间, 余地, 职务, 位
+put|vt.|放, 摆, 安置, 移动, 发射, 投掷, 写上, 表达, 使从事, 使受到, 驱使, 赋予
+play|n.|游戏, 游玩, 玩笑, 运动, 比赛, 赌博, 跳动, 表演, 剧本
+person|n.|人, 人身, 人称
+power|n.|力, 体力, 力量, 势力, 动力, 权力, 强国, 乘方, 强度, 幂, 功率
+party|n.|宴会, 党, 政党, 团体, 当事人, 聚会
+president|n.|总统, 总裁, 董事长, (学院)院长, (大学)校长, 主管人, 主持人
+post|n.|柱, 杆, 准星, 邮件, 邮政, 标竿, 职位, 岗位, 哨所, 兵营
+pay|n.|薪资, 付款, 补偿
+problem|n.|问题, 难题
+probably|adv.|大概, 或许
+possible|a.|可能的, 潜在的, 合适的
+police|n.|警察, 警察当局, 治安
+phone|n.|电话, 受话器, 耳机
+plan|n.|计划, 方案, 策略, 方法, 进度表, 程序表, 平面图, 设计图, 轮廓, 示意图
+political|a.|政治的, 政治上的, 政党的, 从事政治的
+program|n.|节目, 节目单, 程序, 纲要, 大纲, 计划
+price|n.|价格, 代价, 价值
+perfect|n.|完成时
+personal|a.|私人的, 涉及隐私的, 有人性的, 人称的, 亲自的, 身体的
+player|n.|竞赛者, 上场队员, 游戏者, 演员
+present|n.|现在, 礼品, 瞄准
+policy|n.|政策, 方针, 策略, 保险单
+park|n.|公园, 停车处
+performance|n.|施行, 工作情况, 成绩, 行为, 表现, 演出
+production|n.|制造, 生产, 产物
+picture|n.|图画, 照片, 景色, 美丽如画的人(或物), 化身, 生动的描述, 想像, 形象思维
+page|n.|页, 记录, 事件, 专栏, 男侍
+property|n.|财产, 所有权, 性质, 属性
+perhaps|adv.|也许, 大概
+poor|a.|贫穷的, 贫乏的, 不幸的, 可怜的, 拙劣的, 卑鄙的
+pick|n.|精选, 选择, 掘, 精华, 牙签, 鹤嘴锄
+paper|n.|纸, 文件, 文章, 报纸, 证券, 证件
+popular|a.|通俗的, 流行的, 受欢迎的, 大众的, 人民的, 普及的
+practice|n.|实践, 练习, 实行, 惯例, 习惯, 开业
+pass|n.|经过, 要隘, 途径, 通行, 护照, 及格
+professional|n.|专业人才
+percent|n.|百分比, 百分数, 部分
+piece|n.|块, 片, 篇, 碎片, 部分, 部件, 标准量
+peace|n.|和平, 和约, 治安, 和睦, 安宁, 静寂
+provided|conj.|倘若, 以...为条件
+population|n.|人口, 人口数
+previous|a.|早先的, 前面的, 过急的
+positive|a.|肯定的, 积极的, 有把握的
+particularly|adv.|特别, 格外, 尤其, 详细地, 细致地
+plus|prep.|加上, 加, 外加
+product|n.|产品, 结果, 乘积
+protect|vt.|防卫, 保护, 警戒
+professor|n.|教授
+plant|n.|植物, 作物, 工厂, 树枝, 生长, 设施, 成套设备
+politics|n.|政治, 政治学, 政见, 政治活动
+pop|n.|砰然声, 枪击, 含气饮料, 流行音乐, 通俗艺术
+powerful|a.|有力的, 有权力的, 强大的
+prior|a.|更重要的, 较早的, 在先的
+protection|n.|保护, 防卫, 贸易保护制度
+previously|adv.|先, 先前, 以前, 前, (非正式)过早, 过急, 在前, 在...以前, 在先
+Paris|n.|巴黎
+profile|n.|侧面, 轮廓, 传略
+pull|vt.|拉, 拖, 拔, 牵, 撕开, 吸引
+push|n.|推, 推动, 奋斗, 攻击, 进取心
+prime|n.|最佳部分, 初期, 全盛期
+prevent|v.|预防, 防止, 阻止, 妨碍
+proud|a.|骄傲的, 自大的, 自豪的, 辉煌的, 壮丽的
+possibly|adv.|可能, 也许
+parliament|n.|国会, 议会
+presence|n.|出席, 面前, 存在, 仪态, 风度
+pair|n.|一双, 一对, 一副
+plane|n.|平面, 扁平物, 机翼, 飞机, 水准, 地位
+prince|n.|王子, 亲王, 国君, 贵族, 诸侯, 有权势的大人物
+path|n.|路径, 小路, 道路, 途径, 路线, 轨道
+proof|n.|证据, 证明, 试验, 检验, 考验
+planet|n.|行星, 命运星辰, 杰出的人, 重大影响的事
+platform|n.|站台, 月台, 讲台, 论坛, 平台
+pack|n.|包裹, 一伙, 一副, 背包, 包装
+payment|n.|付款, 支付的款项(或实物), 偿还, 报应, 惩罚
+phase|n.|时期, 局面, 方面, 位相, 相, 阶段
+properly|adv.|适当地, 相当地
+pure|a.|纯的, 纯净的, 纯洁的, 清白的, 完美的, 无瑕的, 抽象的
+perfectly|adv.|完全地, 无瑕疵地, 完整地
+painting|n.|画, 绘画, 油漆
+pacific|n.|太平洋
+possibility|n.|可能性, 可能的事
+parent|n.|父母, 父母亲, 根源
+personally|adv.|亲自地, 个别地, 当面, 就本人而言, 针对个人地
+pleasure|n.|快乐, 愉快, 令人高兴的事, 娱乐, 希望
+prefer|vt.|宁可, 较喜欢, 提出
+programme|n.|节目, 节目单, 程序, 纲要, 大纲, 计划
+personnel|n.|人员, 人事部门, 人事科(处)
+perspective|n.|远景, 透视感, (观察问题的)视角, 透视法, 看法, 透视图
+pregnant|a.|怀孕的, 充满的, 思想丰富的, 成果丰硕的
+promote|vt.|促进, 晋升, 创办, 推销
+panel|n.|嵌板, 仪表板, 专题讨论小组, 全体陪审员
+personality|n.|个性, 人格, (团体、地方、国家)特有特性, 名人
+plate|n.|碟, 盘子, 盆中物, 金属板, 图版, 金银餐具, 印版, 金属牌(照)
+print|n.|打印, 版, 印刷物, 痕迹, 印刷业, 印刷字体, 图片, 印花布, 印章
+peak|n.|山峰, 巅, 山顶, 顶点, 尖峰, 帽舌
+portion|n.|部分, 一份, 命运, 嫁妆
+princess|n.|公主, 王妃, 女巨头
+protein|n.|蛋白质
+paint|n.|油漆, 颜料, 绘画作品, 涂漆
+pink|n.|粉红色, 石竹花, 化身, 典范, 头面人物, 极度
+principal|n.|校长, 首长, 本金, 主犯, 资本, 委托人
+permission|n.|许可, 允许
+philosophy|n.|哲学, 人生观, 哲学思想, 哲理, 基本原理, 见解, 达观, 沉着
+pants|n.|裤子, 长裤, 短衬裤, 女式运动短裤
+percentage|n.|百分比, 比率, 部分, 可能性
+practical|a.|实际的, 现实的, 实用性的
+primarily|adv.|主要地, 首先地
+parking|n.|停车
+proposal|n.|提议, 计划, 求婚
+province|n.|省, 地方, 职权, 领域
+poverty|n.|贫穷, 贫困, 缺乏
+palace|n.|宫, 宫殿, 华丽大厦
+penalty|n.|处罚, 刑罚, 罚款, 罚球, 报应, 不利结果, 妨碍
+photography|n.|摄影, 摄影术
+protest|n.|抗议, 反对, 抗议书, 断言
+publication|n.|出版物, 出版, 公布
+passion|n.|激情, 酷爱, 热爱, 强烈感情, 耶稣受难(故事)
+pleased|a.|高兴的, 喜欢的, 满足的
+procedure|n.|程序, 过程, 手续
+producer|n.|生产者, 制作者, 制作人
+pitch|n.|程度, 坡度, 顶点, 前倾, 倾斜, 投掷, 音高, 螺距, 节距, 摊位, 树脂, 沥青
+prayer|n.|祈祷, 恳求, 祷辞, 祈祷者
+priority|n.|优先权, 优先
+promotion|n.|晋级, 创建, 增进
+poetry|n.|诗, 韵文, 诗歌艺术
+pray|v.|祈祷, 恳求, 请
+physics|n.|物理学, 物理过程, 物理现象
+passenger|n.|乘客, 旅客
+pen|n.|钢笔, 笔, 笔调, 笔杆子, 作家, 围栏, 栅栏, 禽畜
+pope|n.|罗马教皇, 主教
+possession|n.|拥有, 占有, 所有, 财产, 领土, 领地, 自制, 着迷
+privacy|n.|隐私, 隐居, 秘密
+poll|n.|投票, 民意测验, 选举投票, 投票数, 一组人中的一个, 头颈和后脑部, 鹦鹉
+principle|n.|原则, 原理, 主义
+progressive|n.|改革论者, 进步论者
+punishment|n.|处罚, 刑罚, 惩罚
+precious|a.|宝贵的, 珍贵的, 过于精致的, 珍爱的
+pregnancy|n.|怀孕
+premium|n.|额外补贴, 奖金, 奖赏, 保险费
+pretend|v.|假装, 伪称, 自命, 自称
+priest|n.|祭司, 牧师, 神父, 神质人员, 僧侣, 泰斗
+prominent|a.|卓越的, 显著的, 突出的, 凸出的
+painful|a.|痛苦的, 困难的, 令人烦恼的
+preparation|n.|准备, 预备, 预习
+punch|n.|打洞器, 钻孔机, 冲压机, 冲床, 潘趣酒
+piano|n.|钢琴
+presentation|n.|赠与, 描述, 介绍
+psychology|n.|心理学, 心理状态
+partly|adv.|部分地, 在一定程度上
+petition|n.|请愿, 诉状, 陈情书, 申请, 祈求, 祷文
+physically|adv.|按自然规律, 完全地, 实际上, 真正地, 身体上地
+peaceful|a.|平静的, 和平的, 和平时期的, 爱好和平的, 喜爱安静的
+photographer|n.|摄影师, 摄影者
+prevention|n.|阻止, 妨碍, 预防
+printing|n.|印刷, 印刷术, 印花
+publicly|adv.|公然地, 以公众名义
+passage|n.|通道, 通过, 移居, 航行, 一段, 走廊
+pit|n.|深坑, 矿井, 果核, 地窖, 深渊, 绝境, 陷阱
+psychological|a.|心理学的, 精神上的, 心灵的
+panic|n.|恐慌, 惊慌
+pursue|vt.|追赶, 追踪, 追随, 追求, 实行, 继续, 从事
+poem|n.|诗, 诗般美的事物
+pat|n.|轻拍
+popularity|n.|名声, 受大众欢迎, 流行
+palm|n.|手掌, 棕榈, 胜利
+photograph|n.|相片, 照片, 逼真的描绘
+pub|n.|酒馆, 客栈
+pleasant|a.|愉快的, 可爱的, 活泼的, 亲切的
+portrait|n.|肖像, 人像, 半身像, 描写, 竖排格式
+productive|a.|能生产的, 有生产价值的, 多产的
+poet|n.|诗人
+patch|n.|片, 补缀, 碎片, 斑, 傻瓜
+patience|n.|耐性, 忍耐
+pollution|n.|污染, 玷污
+prisoner|n.|囚犯, 犯人, 战俘
+partially|adv.|部分地, 一部分地, 不公平地
+pie|n.|馅饼, 财富, 总额, 贪污受贿, 杂乱, 喜鹊
+poster|n.|海报, 招贴, 驿马
+practically|adv.|几乎, 差不多, 事实上
+patent|n.|专利权, 许可证, 执照, 专利品, 素质
+perception|n.|知觉, 感觉, 领悟力, 获取
+physician|n.|医师, 内科医师, 解除痛苦者
+proceed|vi.|继续进行, 进行, 开始, 发出, 起诉
+partial|a.|部分的, 偏袒的, 偏爱的
+propaganda|n.|宣传, 宣传活动
+parade|n.|游行, 炫耀, 阅兵
+paradise|n.|天堂, 乐园, 伊甸园
+politician|n.|政客, 政治家, 从事党派政治的人
+preliminary|n.|初步做法, 初步措施, 预试, 预选赛
+presidency|n.|总统职权, 总裁职位
+productivity|n.|生产力
+patrol|n.|巡逻, 巡逻员, 侦察队
+pearl|n.|珍珠, 珠灰色, 杰出者, 珍贵之物
+peer|n.|同等的人, 匹敌, 贵族
+pepper|n.|胡椒粉, 胡椒, 辣椒
+pig|n.|猪, 猪肉, 贪婪的人, 猪一样的人
+provision|n.|(政府提供的)钱和设备, 准备, 供应品, 规定, 条款
+phenomenon|n.|现象, 迹象, 表现, 奇迹, 奇才
+precise|a.|精确的, 严谨的, 明确的
+profession|n.|职业, 表白, 声明
+prospect|n.|景色, 展望
+protective|a.|给予保护的, 保护的
+pursuit|n.|追踪, 追求, 追赶, 娱乐, 职业
+pathetic|a.|悲哀的, 可怜的, 感伤的, 差劲的
+potato|n.|马铃薯
+preference|n.|偏爱, 优先, 喜爱物
+promising|a.|有希望的, 前途有望的
+proportion|n.|比例, 比率, 均衡, 部分, 面积
+pose|n.|姿势, 姿态, 装模作样, 伪装
+purely|adv.|纯粹地, 清白地, 贞洁地
+permanently|adv.|永久, 不变, 持久
+predict|v.|预知, 预言, 预报
+penny|n.|便士, 一分, 小钱, 点滴
+petty|a.|琐碎的, 小规模的, 小气的, 委琐的
+presumably|adv.|推测上, 大概
+passport|n.|护照, 手段, 通行证
+pipeline|n.|管道, 传递途径
+passive|a.|消极的, 被动的, 冷漠的, 顺从的, 无源的
+peninsula|n.|半岛, 突出的地方, 伊比利亚半岛
+pork|n.|猪肉
+Portuguese|n.|葡萄牙人, 葡萄牙语
+profitable|a.|有利润的, 有利益的, 赚钱的
+possess|vt.|持有, 占有, 拥有, 克制, 支配, 迷住
+probability|n.|可能性, 或然率, 几率, 概率
+pad|n.|填补, 衬垫, 印色盒, 路
+precision|n.|精密, 精确, 精确度, 精度
+preservation|n.|保存, 保藏, 保护
+pledge|n.|诺言, 保证, 誓言, 抵押, 信物, 保人, 祝愿
+prescription|n.|处方, 命令, 指定
+publicity|n.|名声, 宣传, 公开场合
+puppy|n.|小狗, 小动物, 自负的年轻人
+pal|n.|朋友, 伙伴, 同志, 同谋
+perfection|n.|完美, 完成, 极端
+probe|n.|探索, 调查, 探针, 探测器
+propose|vt.|计划, 打算, 建议, 提议, 求(婚)
+pity|n.|遗憾, 同情, 怜悯, 憾事, 可惜
+porter|n.|大楼管理员, 门房, 搬运工人, 侍者, 服务员
+prey|n.|被掠食者, 牺牲者
+prophet|n.|预言者, 先知, 提倡者
+portable|a.|可携带的, 可搬运的, 可移动的
+pirate|n.|海盗, 盗印者, 侵犯专利权者
+polar|a.|两极的, 极地的, 正好相反的, 极性的
+prediction|n.|预言, 预报
+preview|n.|事先查看, 预览
+pencil|n.|铅笔, 色笔, 眉笔, 画笔, 光线束
+plea|n.|恳求, 辩解, 抗辩, 诉讼, 请愿, 托词
+postal|a.|邮政的, 邮局的
+profound|a.|极深的, 深厚的, 深刻的, 渊博的
+prosecutor|n.|实行者, 告发者, 公诉人
+painter|n.|画家, 油漆匠
+pierce|vt.|刺穿, 穿透, 打眼于, 洞悉, (声音)响彻, (亮光)照进, 深深地打动
+pistol|n.|手枪, 信号枪
+printer|n.|印刷工, 打印机
+prone|a.|俯伏的, 面向下的, 有...倾向的
+polite|a.|有礼貌的, 文雅的, 客气的, 有教养的
+paste|n.|面团, 面食, 浆糊, 糊状物, 粘贴, 用拳重击
+pioneer|n.|先锋, 拓荒者, 创始人
+prosperity|n.|繁荣, 茂盛, 成功
+particle|n.|颗粒, 粒子, 质点, 极小量
+peanut|n.|花生, 小人物, 极小的数额
+persistent|a.|固执的, 坚持的, 持续的, 作用持久的
+petroleum|n.|石油
+plague|n.|瘟疫, 天罚, 麻烦, 灾祸
+positively|adv.|明确地, 肯定地, 无疑地, (非正式)确实地, 真正地
+proximity|n.|接近, 亲近
+pharmacy|n.|药房, 配药学, 制药业
+prospective|a.|预期的, 将来的
+pickup|n.|拾起, 加速, 刺激, 猎物的收集, 好转, 恢复健康, 搭车者, 兴奋剂, 电视摄像
+prestigious|a.|享有声望的
+prompt|n.|激励, 提示, 提醒物, 提词, 付款期限
+porch|n.|门廊, 走廊
+proposition|n.|建议, 命题, 主张
+paperwork|n.|文书工作
+promptly|adv.|敏捷地, 迅速地
+prototype|n.|原型
+pumpkin|n.|南瓜
+pardon|n.|原谅, 赦免
+pier|n.|码头, 桥墩, 支框, 防波堤
+predecessor|n.|前任, 先辈, 前身
+premise|n.|前提, 房屋连地基, 上述各项
+pupil|n.|学生, 门生, 未成年人, 瞳孔
+peel|n.|皮, 外壳
+performer|n.|表演者, 执行者, 完成者
+picnic|n.|野餐, 远足, 愉快的经历
+predominantly|adv.|主要地, 显著地, 大多数地, 突出地
+puppet|n.|傀儡, 木偶
+patriotic|a.|爱国的, 有爱国心的
+playground|n.|运动场, 操场, 度假胜地, 活动场所
+participant|n.|参加者, 参与者
+precedent|n.|先例, 前例
+prevalent|a.|普遍的, 流行的
+prohibition|n.|禁令, 禁止
+photographic|a.|照相的, 摄影用的, 详细记录的, 逼真的, 酷似的
+pinch|n.|捏, 拧, 撮, 少量, 收缩, 挤压, 夹痛, 苦恼, 逮捕, 指控, 匮乏, 紧急关头
+prestige|n.|声望, 威望, 威信
+pyramid|n.|角锥, 金字塔
+pneumonia|n.|肺炎
+policeman|n.|警察
+preceding|a.|在前的, 前面的
+pact|n.|契约, 协定, 条约
+patriot|n.|爱国者, 爱国主义者
+patron|n.|赞助人, 顾客, 保护人
+popcorn|n.|爆米花
+perceive|v.|感觉; 认识, 理解; 察觉到, 意识到, 注意到
+petrol|n.|汽油
+philosopher|n.|哲学家, 哲人, 思想开创人, 达观的人
+plantation|n.|种植园, 大农场, 植树造林, 新开垦地
+presently|adv.|目前, 不久
+prose|n.|散文
+pedestrian|n.|行人, 步行者
+penetration|n.|穿透, 渗透, 侵入, 识穿, 洞察(力)
+prophecy|n.|预言, 预言能力
+prairie|n.|大草原, 草甸
+premature|a.|早产的, 过早的, 不成熟的
+preach|v.|传道, 讲道, 说教, 宣讲, 鼓吹
+purity|n.|纯净, 纯正, 纯粹
+perimeter|n.|周长, 周界, 边缘
+partition|n.|分割, 隔离物, 隔墙, 财产分割
+peculiar|a.|奇特的, 罕见的, 特殊的, 特别的
+peripheral|a.|周边的, 周围的, 圆周的, 无关紧要的, 肤浅的
+pint|n.|品脱(干量或液量的单位)
+prevalence|n.|普遍, 流行, 广泛
+proceeding|n.|进行, 程序, 行动, 诉讼程序, 事项
+pronounce|v.|发音, 宣告, 断言
+panda|n.|大熊猫, 小熊猫
+panther|n.|豹, 黑豹, 美洲豹
+posture|n.|姿势, 态度, 情形, 形势
+pedal|n.|踏板, 脚蹬子
+pest|n.|令人讨厌之物, 有害之物, 害虫, 瘟疫
+pillar|n.|柱子, 栋梁, 台柱, 重要的支持者
+plausible|a.|貌似真实的, 貌似合理的, 说得煞有其事的
+polymer|n.|聚合物, 聚合体
+paradox|n.|似非而是的论点, 自相矛盾的话, 悖论, 怪人怪事
+periodic|a.|周期的, 定期的, 间歇(性)的, 循环的, 用完整句的, 高碘的
+plead|vi.|辩护, 恳求
+portray|vt.|描绘, 描写, 描绘...的肖像
+practitioner|n.|从业者, 开业者
+paperback|n.|平装本, 纸面本
+peasant|n.|农夫, 乡下人
+presume|vt.|假定, 推测, 擅自, 意味着
+paradigm|n.|范例, 式样, 词形变化表, 纵聚合关系语言项
+pavement|n.|路面, 人行道, 铺面路, 铺路材料
+perpetual|a.|永久的, 不断的, 无期限的, 没完没了的, 四季开花的
+pigeon|n.|鸽子, 易上当受骗的人, 年轻女子
+plateau|n.|高地, 高原, (上升后的)稳定水平
+pudding|n.|布丁
+poke|n.|刺, 戳, 袋子
+prick|vt.|刺, 戳, 刺痛, 使竖起
+proportional|a.|比例的, 相称的
+prosperous|a.|成功的, 繁盛的, 幸运的
+pineapple|n.|凤梨, 菠萝, 失业救济金
+projecting|a.|突出的, 伸出的
+parameter|n.|参变数, 参变量, 参数, 参量
+poisonous|a.|有毒的, 恶毒的, 讨厌的
+procession|n.|队伍, 连续, 列队行进, 涌出
+porcelain|n.|瓷器, 瓷
+psychiatry|n.|精神病学, 精神病治疗
+penetrate|vt.|穿透, 刺穿, 渗透, 看穿, 洞察, 了解, 使充溢
+plural|n.|复数
+prevail|vi.|获胜, 流行, 盛行
+prevailing|a.|盛行很广的, 优势的, 主要的, 普遍的
+puff|n.|一阵喷烟, 肿块, 喘息
+pea|n.|豌豆, 似豌豆的东西
+physiological|a.|生理学的, 生理学上的, 生理机能的
+poultry|n.|家禽
+prominence|n.|突起, 突出, 显著, 突出物, 凸出
+prosecute|vt.|告发, 起诉, 彻底进行, 执行, 从事
+persist|vi.|坚持, 固执, 持续, 坚称
+plaster|n.|石膏, 灰泥, 安慰(缓解)用品, 膏药
+practise|v.|实践, 实行, 练习, 实习, 从事(职业)
+parachute|n.|降落伞
+parasite|n.|寄生生物, 寄生虫, 食客
+persistence|n.|固执, 坚持不懈, 持续(性), 存留(状态)
+postage|n.|邮资
+prohibit|vt.|禁止, 阻止
+pronunciation|n.|发音, 读法
+provoke|vt.|激怒, 惹起, 诱导
+paddle|n.|桨, 划桨, 明轮翼
+parrot|n.|鹦鹉, 应声虫
+plunge|n.|钻进, 跳进, 跳水, 跳水池, 猛跌, 落下, 投入, 开始从事, 盲目投资
+paralysis|n.|麻痹, 停顿, 瘫痪
+paw|n.|爪
+pianist|n.|钢琴家, 钢琴演奏者
+pear|n.|梨子, 梨树, 梨木
+piston|n.|活塞, 活塞阀键
+peck|n.|配克(英美干量单位), 啄痕, 啄食, 许多
+plight|n.|困境, 窘境
+propulsion|n.|推进, 推进力
+prosper|vi.|繁荣, 兴隆, 成功
+peacock|n.|孔雀, 好炫耀的人
+postcard|n.|明信片
+preferable|a.|更可取的, 更好的, 更合意的
+prism|n.|棱镜, 棱柱
+provocative|a.|激发感情的, 挑拨的, 刺激的
+proficiency|n.|精通, 熟练, 精练
+physicist|n.|物理学家, 机械唯物论者, 自然科学家
+proton|n.|质子
+projector|n.|计划人, 发起人, 规划人, 放映机, 映画器, 幻灯机, 幻灯, 探照灯, 发射器
+prudent|a.|审慎的, 三思而后行的, 精明的, 节俭的
+peril|n.|危险, 冒...之险, 险境, 险因
+precaution|n.|预防, 留心, 警戒
+principally|adv.|主要地, 大部分
+panorama|n.|全景, 全貌, 概论, 范围
+peep|n.|一瞥, 偷看, 不完全的景象, 初现, 吱吱声, 嘀咕抱怨声, 汽车喇叭声
+pickle|n.|盐卤, 腌汁, 泡菜, 困境, 讨厌鬼
+preface|n.|序, 绪言, 前言
+prescribe|v.|规定, 指定, 嘱咐, 开处方
+pilgrim|n.|旅行者, 朝圣者, 香客
+pasture|n.|牧场, 草地, 牧草
+pertinent|a.|相关的, 中肯的, 切题的
+plentiful|a.|许多的, 丰富的, 丰饶的
+plumber|n.|水管工人
+pancake|n.|薄烤饼, 薄煎饼, 烙饼
+ponder|v.|沉思, 考虑
+parlor|n.|客厅, 会客室, 小店
+pebble|n.|小圆石, 小鹅卵石, 水晶透镜, 碎石花纹
+perseverance|n.|毅力, 忍耐, 锲而不舍, 不屈不挠
+propagation|n.|增殖, 繁殖, 宣传
+persuasion|n.|说服, 信念, 派别, 说服力
+propeller|n.|螺旋桨, 推进器
+pamphlet|n.|小册子, 活页文选
+perish|vi.|毁灭, 丧生, 凋谢, 颓丧, 死亡, 腐烂
+philanthropy|n.|慈善, 仁慈, 博爱, 慈善事业, 慈善机构(团体)
+pious|a.|虔诚的, 敬神的, 尽责的, 可嘉的, 不可能实现的
+perch|n.|栖木, 高位, 杆, 河鲈
+perpendicular|n.|垂直线, 垂直的位置, 直立(姿势), 刚正, 垂规
+proficient|n.|高手, 专家
+punctuation|n.|标点, 标点符号
+pore|n.|毛孔, 小孔, 气孔
+predominant|a.|占主导地位的, 卓越的
+puzzled|a.|困惑的, 迷惑的
+pendulum|n.|钟摆, 摇锤, 摇摆不定的事态(或局面)
+pretext|n.|借口, 托词
+proclaim|vt.|宣布, 公告, 宣言, 表明, 赞扬
+paternal|a.|父亲的, 父系的, 似父亲的, 得自父亲的, 家长式统治的
+payoff|n.|发工资, 分赃, 贿赂, 盈利, 报酬, 报应, 结果, 高潮, 决定因素
+pessimistic|a.|悲观的, 厌世的, 悲观主义的
+prerequisite|a.|先决条件的, 必要的
+pantry|n.|餐具室, 食品室
+pave|vt.|铺设, 安排, 铺满, 为...铺路
+philanthropic|a.|慈善(事业)的, 博爱的, 乐善好施的
+prolong|vt.|延长, 拖延, 拖长
+permissible|a.|可允许的, 可容许程度的
+philharmonic|a.|爱好音乐的, 交响乐团的, 爱乐团体的
+plump|a.|圆胖的, 丰满的, 直接下落的, 直率的
+provocation|n.|激怒, 刺激, 挑拨
+pant|n.|喘息, 悸动
+pronoun|n.|代词
+propel|vt.|推进, 驱使
+provost|n.|教务长, 监督员, 牧师
+periodical|n.|期刊
+primate|n.|大主教, 灵长目动物
+proverb|n.|谚语, 格言, 箴言
+pluck|n.|勇气, 猛拉, 动物内脏
+pneumatic|a.|充气的, 空气的, 有气胎的, 气动的, 灵魂的
+porridge|n.|粥, 糊
+pastime|n.|消遣, 娱乐, 游戏
+plunder|n.|抢夺, 掠夺品, 战利品
+postman|n.|邮递员
+pane|n.|窗玻璃, 方框, 方格, 窗格
+plough|n.|犁, 犁过的地
+propagate|vt.|繁殖, 传播, 传送
+prudence|n.|审慎, 慎重, 精明, 节俭
+polarity|n.|极性, 截然相反
+purify|vi.|变纯净
+preclude|vt.|预先排除, 预防, 阻止, 妨碍
+postcode|n.|邮政编码
+preside|vi.|统辖, 当主人, 主持
+persevere|vi.|坚持, 孜孜不倦, 不屈不挠, (辩论中)固执己见
+pyjamas|n.|睡衣裤, 宽松裤
+paradoxically|adv.|反论, 荒谬, 自相矛盾, 似非而可能是
+preset|vt.|事先调整
+perceptual|a.|知觉的, 有知觉的
+pulley|n.|滑车, 滑轮
+paradoxical|a.|似非而是的, 矛盾的, 诡论的
+preoccupation|n.|抢先占据, 先人之见, 入神
+pollute|vt.|污染, 弄脏, 玷污
+precede|vt.|在...之前, 优于, 较...优先
+publicize|vt.|宣传
+practicable|a.|可实行的, 可做的, 可用的
+punctual|a.|准时的, 守时的, 点状的, 中肯的
+playmate|n.|玩伴, 游伴
+pail|n.|桶, 提桶
+persecute|vt.|迫害, 虐待, 困扰, 同...捣乱
+precipitate|n.|沉淀物, 凝结物, 结果
+perspiration|n.|汗, 流汗, 努力
+paralyze|vt.|使瘫痪, 使麻痹
+permeate|vt.|弥漫, 渗透, 充满, 影响, 感染
+preposition|n.|前置词, 介词
+postulate|n.|假定, 基本条件
+predominate|vt.|掌握, 控制, 支配
+passerby|n.|过路人, 行人
+playroom|n.|游戏室, 娱乐室
+peculiarity|n.|特质, 特性, 怪癖
+punctuate|vt.|vi. 给文章加标点, 加标点符号
+photoelectric|a.|光电的, 灯光摄影装置的
+polarize|v.|(使)偏振, (使)极化, (使)两极分化
+paralyse|vt.|使麻痹, 使瘫痪, 使无力, 使气馁, 终止
+postbox|n.|邮筒
+pedlar|n.|沿街叫卖的小贩, (流言)传播者
+perplex|vt.|使困惑, 使复杂化, 使为难
+plutocrat|n.|富豪, 财阀
+predestine|vt.|预定, 注定
+protend|v.|(使)伸出, (使)伸展

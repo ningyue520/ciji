@@ -1,0 +1,358 @@
+major|adj/n/v|主要的
+main|adj/n|主要的
+medical|adj/n|医学的
+minister|n|部长
+message|n/v|消息
+material|n/adj|材料
+master|n/v|主人
+mass|n/adj|大量
+murder|n/v|谋杀
+mobile|adj/n|移动的
+mental|adj|精神的
+metal|n/adj|金属
+magic|n/adj|魔术
+mad|adj|疯狂的
+minimum|adj/n|最小的
+measure|v/n|测量
+medium|n/adj|媒介
+maximum|adj/n|最大的
+mess|n/v|混乱
+manage|v|管理
+motor|n/adj/v|发动机
+musical|adj/n|音乐的
+meanwhile|adv/n|同时
+mirror|n/v|镜子
+moral|adj/n|道德的
+memorial|n/adj|纪念碑
+minority|n|少数
+medal|n/v|奖牌
+monitor|n/v|监视器
+mask|n/v|面具
+mouse|n/v|老鼠
+mature|adj/v|成熟的
+missile|n|导弹
+mud|n/v|泥
+merchant|n/adj|商人
+minus|prep/adj/n|减
+marble|n|大理石
+mat|n/adj|垫子
+mist|n/v|薄雾
+mushroom|n/v|蘑菇
+make|v/n|制造, 安排, 创造, 构成
+man|n/v|男人, 人类, 人
+Mr.|n|先生 (Mister 的缩写
+money|n|金钱, 一笔款, 财富, 货
+mean|adj/v/n|低劣的, 卑贱的, 简陋的,
+music|n|音乐, 乐曲
+maybe|adv/n|也许, 大概
+means|n|方法, 手段, 工具, 财产
+mind|n/v|思想, 愿望, 智力, 记忆
+matter|n/v|事件, 物质, 原因, 素材
+move|n/v|移动, 迁居, 步骤
+million|n/num|百万, 无数
+morning|n|早晨, 早上, 初期
+myself|pron|我自己, 我亲自, 我独自
+media|n|媒体
+market|n/v|市场, 交易, 集市, 推销
+meet|n/adj/v|会, 集会
+march|n/v|三月, 进行, 行军, 步伐
+month|n|月
+moment|n|片刻, 瞬间, 重要, 阶段
+mother|n/v|母亲, 修女院长
+miss|n/v|失误, 避免, 失败, 小姐
+military|n/adj|军队
+member|n|成员, 会员
+middle|n/adj|中央, 中间, 腰部
+movie|n|电影
+meeting|n|会议, 会面
+management|n|经营, 支配, 管理
+match|n/v|比赛, 火柴, 对手
+model|n/adj/v|模型, 模范, 模特儿
+modern|n/adj|现代人, 有思想的人
+mark|n/v|标志, 分数, 马克, 痕迹
+missing|adj|不见的, 缺少的
+married|adj|已婚的, 婚姻的
+minute|n/v/adj|分, 分钟, 片刻, 备忘录
+manager|n|经理, 管理员, 管理器
+movement|n|运动, 动作, 运转, 移动
+majority|n|多数, 大半
+multiple|n/adj|倍数, 并联
+marriage|n|婚姻, 结婚, 婚礼, 合并
+machine|n/v|机器, 机械装置, 机构, 
+male|n/adj|男人, 雄性动物
+meaning|n/adj|意义, 含义, 目的, 意图
+mission|n/v|任务, 代表团, 使命, 传
+mostly|adv|大概, 大部分, 主要
+mouth|n/v|嘴, 口, 口腔, 口状物
+memory|n|记忆, 记忆力, 回忆, 纪
+method|n|方法, 办法, 条理, 秩序
+Monday|n|星期一
+map|n/v|地图, 天体图, 映像
+Mexico|n|墨西哥
+magazine|n|杂志, 仓库, 弹盒, 胶卷
+medicine|n/v|药, 医学, 内科
+mention|n/v|提到, 言及, 陈述
+mountain|n|山, 山脉, 大堆
+mail|n/v|邮件, 邮政, 邮递, 盔甲
+massive|adj|大而重的, 宽大的, 宏伟的
+mix|n/v|混合物, 混乱, 糊涂
+museum|n|博物馆
+moon|n/v|月亮, 月球, 月光
+mistake|n/v|错误, 误会
+Ms.|n|女士 (用于婚姻状况不明的女
+milk|n/v|奶, 乳状物
+maintain|v|维持, 维修, 保持, 坚持
+mm|abbr|毫米 (millimeter
+meat|n|肉, 餐, 食物
+ministry|n|部, 内阁, 服务
+mode|n|模态, 调式, 样式, 文体
+mayor|n|市长
+minor|n/adj/v|未成年人, 副修科目
+mainly|adv|主要地, 大抵
+mile|n|英里, 很大距离
+motion|n/v|移动, 手势, 动作, 意向
+maintenance|n|维护, 保持, 维修, 生活
+manner|n|样子, 礼貌, 风格
+mate|n/v|配偶, 对手, 助手, (象
+marine|n/adj|舰队, 水兵, 海景画
+monthly|n/adj|月刊
+monster|n|怪物, 恶人, 巨物
+meal|n/v|一餐, 膳食, 粗粉
+membership|n|会员的资格, 全体会员, 会
+mount|n/v|乘骑用马, 框, 衬纸, 山
+mystery|n|秘密, 神秘, 奥秘
+mood|n|心情, 气氛, 生气, 基调
+muscle|n|肌肉, 臂力
+Moscow|n|莫斯科
+Mexican|n/adj|墨西哥人, 墨西哥语
+marry|v|与...结婚, 娶, 嫁
+makeup|n|组成, 性格, 化妆品, 化
+mortgage|n/v|抵押, 约束性义务, 抵押借
+mill|n/v|压榨机, 磨坊, 制造厂
+merely|adv|只
+mechanical|adj|机械的, 机械性的, 力学的
+manual|n/adj|手册, 指南
+midnight|n/adj|午夜, 子夜, 半夜
+mall|n|林荫路
+margin|n/v|页边的空白, 边缘, 界限,
+Mars|n|火星, 战神
+mechanism|n|机械, 机构, 结构, 机理
+moderate|adj/v|适度的, 稳健的, 中等的,
+menu|n|菜单, (功能)选择单
+mutual|adj|相互的, 共有的
+mercy|n|仁慈, 宽恕, 慈悲, 怜悯
+municipal|adj|市政的, 自治区的, 内政的
+motivation|n|动机, 刺激, 推动
+manufacturer|n|制造业者, 厂商
+mentally|adv|心理上, 精神上, 智力上
+metropolitan|n/adj|大都市居民, 都主教, 宗主
+mixture|n|混合, 混淆, 混合物
+magnetic|adj|有磁性的, 有吸引力的, 催
+mysterious|adj|神秘的, 难解的, 不可思议
+marathon|n|马拉松, 耐力的考验
+marvel|n/v|奇异事物, 罕见例子
+moreover|adv|而且, 此外
+mathematics|n|数学
+meaningful|adj|意味深长的
+mechanics|n|机械学, 结构, 力学
+mere|n/adj|小湖, 池塘
+miracle|n|奇迹, 奇事
+mild|adj|温和的, 温柔的, 淡味的,
+minimal|adj|最小的, 极微的, 最小限度
+molecular|adj|分子的, 由分子组成的
+mighty|n/adj/adv|有势力的人
+monetary|adj|货币的, 金钱的
+merit|n/v|优点, 功绩, 价值, 功过
+myth|n|神话, 虚构的事, 虚构的人
+miserable|adj|悲惨的
+momentum|n|动力, 动量
+monkey|n/v|猴子, 猿, 打桩锤
+motorcycle|n|摩托车
+majesty|n|最高权威, 威严, 王权, 
+measurement|n|尺寸, 度量, 度量单位
+medieval|adj|中古的, 中世纪的
+mobility|n|可动性, 流动性, 机动性
+magnificent|adj|华丽的, 高尚的, 宏伟的
+mathematical|adj|数学的, 精确的
+meantime|n/adv|间隔时间, 其时
+mineral|n/adj|矿物, 无机物, 苏打水
+mob|n/v|暴民, 民众, 暴徒
+modest|adj|谦逊的, 羞怯的, 端庄的,
+machinery|n|机器, 机械装置, 机构
+mansion|n|大厦, 宅邸
+mercury|n|水银, 汞, 使者
+musician|n|音乐家, 乐师, 作曲家
+magnitude|n|巨大, 重大, 重要, 大小
+Mediterranean|n/adj|地中海, 地中海民族
+manufacture|n/v|产品, 制造
+mistaken|adj|犯错的, 错误的
+merger|n|合并, 归并
+maritime|adj|海的, 海上的, 海事的, 
+melt|n/v|熔化, 熔化物, 溶解
+mainland|n|大陆, 本土
+meditation|n|沉思, 冥想
+messenger|n|报信者, 使者
+motive|n/adj|动机, 目的, 主题, 基调
+merchandise|n/v|商品, 货物
+monk|n|修道士, 僧侣, 和尚
+manuscript|n/adj|手稿, 原稿, 底稿
+mint|n/v|薄荷, 造币厂, 巨额
+massacre|n/v|大屠杀
+moisture|n|湿气, 水分, 降雨
+monument|n|纪念碑, 纪念物, 石碑
+mortality|n|必死的命运, 死亡数目, 死
+midst|n/prep|中间
+misery|n|痛苦, 悲惨, 不幸, 穷困
+module|n|组件, 模数
+mosque|n|清真寺
+moss|n/v|苔藓, 泥沼
+mankind|n|人类, 男性
+metric|adj|公尺的, 公制的, 计量的
+marsh|n/adj|沼泽, 湿地
+marshal|n/v|元帅, 陆空军高级将官, 典
+maturity|n|成熟, 完备, 到期
+messy|adj|散乱的, 污秽的, 麻烦的
+maid|n|少女, 未婚女子, 女仆
+maple|n|枫, 枫木, 淡棕色
+mistress|n|主妇, 女主人, 情妇
+morality|n|道德, 教训, 品行
+mortal|n/adj|生物, 人类
+mock|n/adj/adv/v|嘲笑, 戏弄, 模仿
+monopoly|n|垄断, 专卖权, 独占事业
+merry|adj|快乐的, 愉快的, 嬉戏作乐
+missionary|n/adj|传教士, 负有任务者, 工作
+maiden|n/adj|年轻未婚女子, 少女, 处女
+metallic|adj|金属的, 含金属的, 产生金
+murderer|n|凶手, 杀人者, 谋害者
+masterpiece|n|杰作, 名著
+melody|n|曲子, 美妙音乐, 曲调
+memo|n|备忘录
+madame|n|夫人, 小姐, 太太, 女士
+microwave|n|微波
+minimize|v|将...减到最少
+mechanic|n/adj|机械工, 技工
+modify|v|修正, 变更, 修饰, 缓和
+modification|n|修正, 修饰, 修改
+metre|n|公尺, 格律, 韵律
+maths|n|数学
+merge|v|使合并, 使消失, 吞没
+mesh|n/v|网孔, 网丝, 网眼, 网状
+migrant|n|候鸟, 移居者
+magnet|n|磁铁, 有吸引力之人, 有吸
+metaphor|n|隐喻
+millionaire|n|百万富翁, 大富豪
+microphone|n|扩音器, 麦克风
+miniature|n/adj|缩图, 小画像
+motto|n|箴言, 座右铭, 警句
+magistrate|n|长官, 法官, 推事
+marginal|adj|边缘的, 最低限度的, 有旁
+masculine|n/adj|阳性, 男性
+mug|n/v|有柄大杯, 脸, 苦读者
+manipulate|v|操纵, 利用, 操作, 巧妙
+moist|adj|潮湿的, 多雨的, 感伤的,
+monarch|n|帝王, 统治者, 元首
+mustard|n|芥末, 芥菜, 强烈的兴趣
+manifest|n/adj/v|载货单, 运货单, 旅客名单
+malicious|adj|怀恶意的, 恶毒的
+molecule|n|分子, 些微
+muscular|adj|强壮的, 肌肉发达的, 有力
+manly|adj|象男人的, 强壮的, 适于男
+maternity|n/adj|母性, 怀孕, 妇产科医院
+mute|n/adj/v|哑子, 哑音字母, 弱音器
+metabolic|adj|变化的, 变形的, 新陈代谢
+militant|adj|好战的
+mosquito|n|蚊子
+motel|n|汽车旅馆
+Marxist|adj/n|马克思主义的
+meadow|n|草地, 牧场
+motivate|v|给与动机, 刺激, 提高..
+muddy|adj/v|泥泞的, 浑浊的, 模糊的
+madam|n|女士, 夫人
+marital|adj|丈夫的, 婚姻的, 夫妇间的
+multitude|n|多数, 群众
+muse|n/v|沉思, 冥想
+miner|n|矿工, 开矿机, 坑道工兵
+mosaic|n/adj/v|马赛克, 镶嵌细工, 镶嵌工
+mastery|n|征服, 统治权, 优势, 精
+managerial|adj|管理的
+Mister|n|先生
+moderately|adv|适当地, 适度地, 中庸地
+menace|n/v|威胁, 胁迫
+magician|n|魔术家, 幻术家, 术士
+maneuver|n/v|演习, 调遣, 策略
+marvelous|adj|令人惊异的, 了不起的, 不
+mast|n/v|桅, 桅杆, 杆
+microscope|n|显微镜
+milky|adj|乳状的, 乳白色的, 柔和的
+mixer|n|混合者, 混合器, 搅拌机,
+multiply|v|繁殖, 乘, 增加
+martyr|n/v|烈士, 受苦者, 受难者
+motorway|n|高速公路
+mould|n/v|模子, 模制品, 松软沃土,
+mania|n|狂躁, 热衷, 狂热
+migrate|v|移动, 移往, 随季节而移居
+mourn|v|哀悼, 忧伤, 服丧
+muted|adj|变弱了的, 变柔和了的
+monstrous|adj|巨大的, 畸形的, 怪异的
+marvellous|adj|奇异的, 神奇的, 奇迹般的
+modem|n|调制解调器
+melancholy|n/adj|忧郁, 悲哀, 愁思
+mop|n/v|拖把, 鬼脸
+misfortune|n|不幸, 灾祸, 坏运气
+mountainous|adj|多山的, 如山的, 巨大的
+masculinity|n|男子气, 刚毅, 大丈夫气概
+microscopic|adj|显微镜的, 用显微镜可见的,
+midday|n/adj|正午, 中午
+moan|n/v|呻吟, 悲叹
+mischief|n|损害, 伤害, 灾祸, 恶作
+modernization|n|现代化
+Marxism|n|马克思主义
+mechanically|adv|机械, 用机械, 机械学, 
+moor|n/v|荒野
+malice|n|恶意, 蓄意害人, 怨恨
+malignant|adj|有恶意的, 恶性的, 有害的
+mend|n/v|改进, 修补, 好转
+measurable|adj|可测量的, 不久的, 重要的
+melon|n|瓜, 甜瓜, 红利, 赃物
+mailbox|n|邮筒, 邮箱
+mammal|n|哺乳动物
+malfunction|n/v|故障, 失灵, 疾病
+merciful|adj|仁慈的, 慈悲的
+meditate|v|想, 考虑, 计划
+multiplication|n|乘法, 增加, 乘法运算
+malpractice|n|不当治疗, 不端行为, 渎职
+modesty|n|谦逊, 质朴, 羞怯
+moustache|n|髭, 小胡子, 触须
+memorize|v|记住, 熟记, 背熟
+mislead|v|误导
+mingle|v|(使)混合
+meteorite|n|陨星
+motorbike|n|机动脚踏两用车, 摩托车
+mobilize|v|动员, 调动, 使流通
+misunderstand|v|误解, 误会
+mediate|adj/v|居间的, 间接的
+millimeter|n|毫米
+momentary|adj|瞬间的, 刹那间的
+materialism|n|唯物主义
+motherland|n|祖国
+magnetism|n|磁性, 吸引力, 磁学, 催
+manoeuvre|n/v|调遣, 演习, 策略
+mouthful|n|一口, 满口
+mutton|n|羊肉
+maturation|n|化脓, 成熟
+monotonous|adj|单调的, 无变化的
+metallurgy|n|冶金学, 冶金术
+microprocessor|n|微处理器
+murmur|n/v|低语, 低声的怨言
+magnify|v|放大, 扩大, 赞美, 夸大
+mutter|n/v|喃喃低语
+minibus|n|中客车, 小型公共汽车
+modulate|v|调整, 使转调, 控制
+millimetre|n|毫米
+malign|adj/v|有害的, 恶性的, 有恶意的
+miser|n|守财奴, 吝啬鬼, (石油工
+Moslem|n/adj|穆斯林
+mitten|n|连指手套, 拳击手套
+miniskirt|n|超短裙
+microcomputer|n|微电脑, 微机
+maltreat|v|虐待, 滥用

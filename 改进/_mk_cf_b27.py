@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+# b27: 异序词第三批（收尾）
+import sys, os, io, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _mk_cf_b1 as B
+
+def _full_lib():
+    raw = io.open(B.WB, encoding='utf-8').read()
+    books = json.loads(re.search(r'window\.WORD_BOOKS\s*=\s*(\{.*\})\s*;?\s*$', raw, re.S).group(1))
+    info = {}
+    for tag, es in books.items():
+        for e in es:
+            w = e['word'].lower()
+            if w not in info:
+                info[w] = B.norm(' '.join(m.get('text', '') for m in e.get('meanings', [])))
+    return info
+B.load_lib = _full_lib
+from _mk_cf_b1 import process
+
+T = '序'
+SRC = '词库异序词候选 + AI整理'
+
+G = [
+ dict(type=T, src=SRC, rows=[('fighter', '斗士', '斗士', 'n.. 斗士, 战士, 好战者, 战斗机'), ('freight', '船货', '船货', 'n.. 船货, 运费, 货运')],
+   note='两个词字母完全相同：fighter"斗士、战士、战斗机"、freight"货运、船货、运费"。',
+   tip='f**igh**ter 斗→斗士；fr**eigh**t 货→船货。',
+   egs=['The young **fighter** never gave up.', 'The train carries **freight** north.']),
+ dict(type=T, src=SRC, rows=[('file', '档案', '档案', 'n.. 档案, 公文箱, 文件夹, 文件, 卷宗, 锉刀'), ('life', '生活', '生活', 'n.. 生活, 生命, 人生, 世事, 生物, 寿命, 一生, 生命力, 灵魂, 无期徒刑')],
+   note='两个词字母完全相同：file"档案、文件、锉刀、列队"、life"生活、生命"。',
+   tip='f**i**le 档→档案；l**i**fe 活→生活。',
+   egs=['Save the **file** before closing.', 'City **life** is fast and busy.']),
+ dict(type=T, src=SRC, rows=[('finger', '手指', '手指', 'n.. 手指, 指状物, (手套的)手指部分, 指针'), ('fringe', '边缘', '边缘', 'n.. 边缘, 端, 流苏, 穗, 初步')],
+   note='两个词字母完全相同：finger"手指、指状物"、fringe"边缘、流苏、穗"。',
+   tip='f**in**ger 指→手指；fr**in**ge 缘→边缘。',
+   egs=['She cut her **finger** on the tin.', 'They live on the **fringe** of the forest.']),
+ dict(type=T, src=SRC, rows=[('forest', '森林', '森林', 'n.. 森林, 林区'), ('foster', '养育', '养育', 'a.. 收养的, 养育的')],
+   note='两个词字母完全相同：forest"森林、林区"、foster"养育、培养、寄养"（foster care 寄养）。',
+   tip='f**o**rest 林→森林；f**o**ster 育→养育。',
+   egs=['A pine **forest** covered the hill.', 'The club aims to **foster** young talent.']),
+ dict(type=T, src=SRC, rows=[('form', '形状', '形状', 'n.. 形状, 形体, 类型, 方式, 表格, 形式'), ('from', '从', '从', 'prep.. 从, 来自, 根据')],
+   note='两个词字母完全相同：form"形状、形式、形成、表格"、from"从、来自"（介词）。',
+   tip='f**o**rm 形→形状；fr**o**m 从→从。',
+   egs=['Fill in the **form** in ink.', 'The wind blew **from** the sea.']),
+ dict(type=T, src=SRC, rows=[('gear', '齿轮', '齿轮', 'n.. 齿轮, 工具'), ('rage', '愤怒', '愤怒', 'n.. 愤怒, 情绪激动, 狂暴')],
+   note='两个词字母完全相同：gear"齿轮、工具、挡位"、rage"愤怒、狂暴"。',
+   tip='g**ea**r 齿→齿轮；r**a**ge 愤→愤怒。',
+   egs=['Change **gear** at the hill.', 'He flew into a **rage**.']),
+ dict(type=T, src=SRC, rows=[('glare', '刺眼', '刺眼', 'n.. 闪耀光, 刺眼'), ('large', '大的', '大的', 'a.. 大的, 大量的, 宽大的, 广博的'), ('regal', '帝王般的', '帝王般的', 'adj.. 帝王般的， 王室的；', 1)],
+   note='三个词字母完全相同：glare"刺眼的光、瞪视"、large"大的、大量的"、regal"帝王般的、华贵的"。',
+   tip='gl**a**re 芒→刺眼；l**ar**ge 大→大的；r**e**gal 王→帝王般的。',
+   egs=['The sun **glared** off the snow.', 'A **large** crowd gathered.', 'She had a **regal** manner.']),
+ dict(type=T, src=SRC, rows=[('gum', '树胶', '树胶', 'n.. 树胶, 橡皮, 橡皮糖, 牙床, 老天'), ('mug', '有柄大杯', '有柄大杯', 'n.. 有柄大杯, 脸, 苦读者')],
+   note='两个词字母完全相同：gum"树胶、口香糖、牙龈"、mug"（有柄）大杯、脸"。',
+   tip='g**u**m 胶→树胶；m**u**g 杯→有柄大杯。',
+   egs=['Chewing **gum** stuck to the seat.', 'He drank a **mug** of cocoa.']),
+ dict(type=T, src=SRC, rows=[('gut', '内脏', '内脏', 'n.. 剧情, 内容, 内脏, 肚子, 海峡, 勇气'), ('tug', '用力拉', '用力拉', 'n.. 用力拉, 拖曳, 苦干, 挣扎, 绳索')],
+   note='两个词字母完全相同：gut"内脏、肚子、勇气"（gut feeling 直觉）、tug"用力拉、拖曳"。',
+   tip='g**u**t 腹→内脏；t**u**g 拉→用力拉。',
+   egs=['Trust your **gut** instinct.', 'He gave the rope a **tug**.']),
+ dict(type=T, src=SRC, rows=[('heir', '继承人', '继承人', 'n.. 继承人, 嗣子, 后嗣'), ('hire', '租用', '租用', 'n.. 租金, 租用, 雇用')],
+   note='两个词字母完全相同：heir"继承人、后嗣"、hire"雇用、租用"。',
+   tip='h**ei**r 嗣→继承人；h**i**re 雇→租用。',
+   egs=['He is the **heir** to the throne.', 'We **hire** a car for the trip.']),
+ dict(type=T, src=SRC, rows=[('horse', '马', '马', 'n.. 马, 骑兵, 脚架'), ('shore', '海岸', '海岸', 'n.. 海岸, 海滨, 斜撑柱')],
+   note='两个词字母完全相同：horse"马、骑兵"、shore"海岸、海滨、斜撑柱"。',
+   tip='h**o**rse 马→马；sh**o**re 岸→海岸。',
+   egs=['The **horse** cleared the fence.', 'Waves broke on the **shore**.']),
+ dict(type=T, src=SRC, rows=[('how', '如何', '如何', 'adv.. 如何, 怎样, 多少, 多么'), ('who', '谁', '谁', 'pron.. 谁')],
+   note='两个词字母完全相同：how"如何、怎样、多么"、who"谁"（疑问代词）。',
+   tip='h**o**w 何→如何；wh**o** 谁→谁。',
+   egs=['**How** did you get here?', '**Who** broke the window?']),
+ dict(type=T, src=SRC, rows=[('kale', '羽衣甘蓝', '羽衣甘蓝', 'n.. 羽衣甘蓝； （俚）金钱', 1), ('lake', '湖', '湖', 'n.. 湖, 池, 色淀'), ('leak', '漏洞', '漏洞', 'n.. 漏洞, 漏处, 漏出, 泄漏')],
+   note='三个词字母完全相同：kale"羽衣甘蓝"、lake"湖、池"、leak"漏洞、泄漏"。',
+   tip='k**a**le 蓝→羽衣甘蓝；l**a**ke 湖→湖；l**ea**k 漏→漏洞。',
+   egs=['**Kale** is rich in vitamins.', 'We swam in the **lake**.', 'The roof has a **leak**.']),
+ dict(type=T, src=SRC, rows=[('lair', '兽穴', '兽穴', 'n.. 兽穴，窝； （恶棍的）藏身 处', 1), ('liar', '说谎者', '说谎者', 'n.. 说谎者')],
+   note='两个词字母完全相同：lair"兽穴、窝"（野兽藏身处）、liar"说谎者"（lie 派生的说谎的人）。',
+   tip='l**ai**r 穴→兽穴；l**ia**r 谎→说谎者。',
+   egs=['The tiger returned to its **lair**.', 'Nobody trusts a **liar**.']),
+ dict(type=T, src=SRC, rows=[('lamp', '灯', '灯', 'n.. 灯'), ('palm', '手掌', '手掌', 'n.. 手掌, 棕榈, 胜利')],
+   note='两个词字母完全相同：lamp"灯、照亮"、palm"手掌、棕榈"。',
+   tip='l**a**mp 灯→灯；p**a**lm 掌→手掌。',
+   egs=['Turn on the desk **lamp**.', 'He held the coin in his **palm**.']),
+ dict(type=T, src=SRC, rows=[('lap', '膝盖', '膝盖', 'n.. 膝盖, 舔, 一圈, 下摆, 衣兜, 山坳'), ('pal', '朋友', '朋友', 'n.. 朋友, 伙伴, 同志, 同谋')],
+   note='两个词字母完全相同：lap"膝盖（坐姿时）、一圈、衣兜"、pal"朋友、伙伴"（口语）。',
+   tip='l**a**p 膝→膝盖；p**a**l 友→朋友。',
+   egs=['The child sat on Grandma **lap**.', 'He is an old **pal** of mine.']),
+ dict(type=T, src=SRC, rows=[('last', '最后的', '最后的', 'a.. 最后的, 末尾的, 最近的'), ('salt', '盐', '盐', 'n.. 盐, 风趣, 刺激')],
+   note='两个词字母完全相同：last"最后的、持续、维持"、salt"盐、风趣、加盐于"。',
+   tip='l**a**st 末→最后的；s**a**lt 盐→盐。',
+   egs=['He was the **last** to leave.', 'Add a little **salt** to the soup.']),
+ dict(type=T, src=SRC, rows=[('latent', '潜伏性的', '潜伏性的', 'a.. 潜伏性的, 隐藏的'), ('talent', '天才', '天才', 'n.. 天才, 才能, 有才干的人, 天资')],
+   note='两个词字母完全相同：latent"潜伏的、隐藏的"（latent talent 潜力）、talent"天才、才能"。',
+   tip='l**a**tent 潜→潜伏性的；t**a**lent 才→天才。',
+   egs=['The disease can stay **latent** for years.', 'She has a real **talent** for music.']),
+ dict(type=T, src=SRC, rows=[('lemon', '柠檬', '柠檬', 'n.. 柠檬, 柠檬树, 柠檬色'), ('melon', '瓜', '瓜', 'n.. 瓜, 甜瓜, 红利, 赃物')],
+   note='两个词字母完全相同：lemon"柠檬、柠檬树"、melon"瓜、甜瓜"。',
+   tip='l**e**mon 柠→柠檬；m**e**lon 瓜→瓜。',
+   egs=['I like **lemon** in my tea.', 'We ate **melon** for dessert.']),
+ dict(type=T, src=SRC, rows=[('license', '执照', '执照', 'n.. 执照, 许可证, 特许'), ('silence', '沉默', '沉默', 'n.. 沉默, 无声, 静寂, 湮没, 无声息')],
+   note='两个词字母完全相同：license"执照、许可证、许可"、silence"沉默、无声、使缄默"。',
+   tip='l**i**cense 证→执照；s**i**lence 默→沉默。',
+   egs=['Show your driving **license**.', 'A long **silence** followed.']),
+ dict(type=T, src=SRC, rows=[('lime', '石灰', '石灰', 'n.. 石灰, 粘鸟胶, 酸橙'), ('mile', '英里', '英里', 'n.. 英里, 很大距离')],
+   note='两个词字母完全相同：lime"石灰、酸橙"、mile"英里、很大距离"（miles away 差得远）。',
+   tip='l**i**me 灰→石灰；m**i**le 里→英里。',
+   egs=['**Lime** is used to coat walls.', 'The school is a **mile** away.']),
+ dict(type=T, src=SRC, rows=[('list', '目录', '目录', 'n.. 目录, 名单, 明细表, 布条, 条纹, 列表, 序列, 数据清单'), ('silt', '淤泥', '淤泥', 'n.. 粉砂；淤泥 /', 1), ('slit', '裂缝', '裂缝', 'n.. 裂缝, 投币口, 狭长裂口')],
+   note='三个词字母完全相同：list"目录、名单、列出"、silt"淤泥、淤塞"、slit"狭长的裂缝、切开"。',
+   tip='l**i**st 单→目录；s**i**lt 淤→淤泥；sl**i**t 裂→裂缝。',
+   egs=['Make a shopping **list** first.', 'The river mouth was choked with **silt**.', 'Light came through a **slit** in the door.']),
+ dict(type=T, src=SRC, rows=[('low', '低的', '低的', 'n.. 低点, 低价, 低, 牛叫声'), ('owl', '猫头鹰', '猫头鹰', 'n.. 猫头鹰')],
+   note='两个词字母完全相同：low"低的、消沉的、低价"、owl"猫头鹰"（智慧的象征）。',
+   tip='l**o**w 低→低的；**o**wl 鸮→猫头鹰。',
+   egs=['Prices are **low** this week.', 'An **owl** hooted in the dark.']),
+ dict(type=T, src=SRC, rows=[('lure', '饵', '饵', 'n.. 饵, 诱惑'), ('rule', '规则', '规则', 'n.. 规则, 统治, 控制, 支配, 规律, 标准, 章程, 破折号, 铅线')],
+   note='两个词字母完全相同：lure"饵、诱惑、引诱"、rule"规则、统治、尺"。',
+   tip='l**u**re 饵→饵；r**u**le 规→规则。',
+   egs=['The fisherman used a bright **lure**.', 'Follow the **rules** of the game.']),
+ dict(type=T, src=SRC, rows=[('marine', '舰队', '舰队', 'n.. 舰队, 水兵, 海景画'), ('remain', '剩余', '剩余', 'vi.. 保持, 逗留, 剩余')],
+   note='两个词字母完全相同：marine"海的、海运的、舰队、水兵"、remain"保持、剩余、逗留"。',
+   tip='m**a**rine 海→舰队；rem**ai**n 余→剩余。',
+   egs=['**Marine** life is threatened by pollution.', 'Little food **remained** in the fridge.']),
+ dict(type=T, src=SRC, rows=[('nap', '小睡', '小睡', 'n.. 小睡, 稍睡, 细毛, 孤注一掷'), ('pan', '平锅', '平锅', 'n.. 平锅, 浅盘, 盆地, 硬土层, 拍摄全景')],
+   note='两个词字母完全相同：nap"小睡、打盹"、pan"平锅、浅盘、淘金"。',
+   tip='n**a**p 睡→小睡；p**a**n 锅→平锅。',
+   egs=['He took a short **nap** after lunch.', 'Heat the **pan** before adding oil.']),
+ dict(type=T, src=SRC, rows=[('nerve', '神经', '神经', 'n.. 精神, 勇气, 叶脉, 神经'), ('never', '从不', '从不', 'adv.. 从不, 决不, 不曾')],
+   note='两个词字母完全相同：nerve"神经、勇气"（lose one nerve 慌张）、never"从不、决不"。',
+   tip='n**e**rve 经→神经；n**e**ver 绝→从不。',
+   egs=['The accident damaged a **nerve**.', 'I will **never** forget that day.']),
+ dict(type=T, src=SRC, rows=[('net', '网', '网', 'n.. 网, 网状物, 罗网, 净利, 净价'), ('ten', '十', '十', 'num.. 十, 十个')],
+   note='两个词字母完全相同：net"网、净的、净利"、ten"十、十个"。',
+   tip='n**e**t 网→网；t**e**n 十→十。',
+   egs=['The fish escaped the **net**.', 'Count from one to **ten**.']),
+ dict(type=T, src=SRC, rows=[('night', '夜', '夜', 'n.. 夜, 夜晚, 晚上, 黑暗, 夜晚的工作'), ('thing', '事物', '事物', 'n.. 事物, 东西, 物, 用品, 事, 事件, 情况, 行为, 特征')],
+   note='两个词字母完全相同：night"夜、夜晚"、thing"事物、东西、事情"。',
+   tip='n**igh**t 夜→夜；th**ing** 物→事物。',
+   egs=['The city is bright at **night**.', 'Say the first **thing** you think of.']),
+ dict(type=T, src=SRC, rows=[('not', '不', '不', 'adv.. 不, 非, 未'), ('ton', '吨', '吨', 'n.. 吨')],
+   note='两个词字母完全相同：not"不、非"、ton"吨（英吨 1 吨 = 1016 公斤）"。',
+   tip='n**o**t 不→不；t**o**n 吨→吨。',
+   egs=['It is **not** my fault.', 'The truck weighs three **tons**.']),
+]
+
+if __name__ == '__main__':
+    apply = '--apply' in sys.argv
+    process(G, apply)

@@ -1,0 +1,60 @@
+# 长部件档（_cf_affix.py）人工审后「值得配」的词白名单。
+# 标准：候选与本词确实共享一个能认出来的部件（circum- / hydro- / -chief / -ular /
+# -ology / 复合词前件），且学生真会把两个词看混。
+# 未列入的（acceptance/-tance、achievement/-ement、accordingly/-ingly、automatically/-ically
+# 等）是「同粘着后缀家族」——拼写像但中文完全无关，学生不会真记混，不配。
+circumference
+circumstance
+bibliography
+biochemistry
+embarrass
+carbohydrate
+alcoholic
+difficulty
+disastrous
+discrepancy
+contemporary
+controversy
+contradictory
+handkerchief
+lieutenant
+reciprocal
+perpendicular
+stereotype
+participant
+particularly
+semiconductor
+superficial
+themselves
+thoroughly
+thoughtless
+toothbrush
+triumphant
+virtuosity
+wavelength
+hydrocarbon
+impoverish
+incandescent
+interconnect
+intermediate
+intermittent
+intriguing
+magistrate
+malpractice
+municipal
+neurology
+cyberspace
+earthquake
+endeavour
+mediterranean
+propaganda
+refinery
+sophisticated
+spiritual
+salesgirl
+eyewitness
+loudspeaker
+gunpowder
+bedclothes
+rectangular
+typewriter

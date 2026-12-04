@@ -1,0 +1,287 @@
+access|inaccessible|adj.|难以接近的|in-否定|词典
+able|disable|v.|使丧失能力|dis-否定|词典
+agree|disagreement|n.|分歧|dis-否定|词典
+agreement|disagreement|n.|分歧|dis-否定|词典
+advantage|disadvantage|n.|劣势|dis-否定|词典
+appointment|disappointment|n.|失望|dis-否定|词典
+accuracy|inaccuracy|n.|误差|in-否定|AI整理
+accessible|inaccessible|adj.|难以接近的|in-否定|词典
+appoint|disappoint|v.|使失望|dis-否定|词典
+appoint|disappointment|n.|失望|dis-否定|词典
+attentive|inattentive|adj.|疏忽的|in-否定|AI整理
+believe|unbelievable|adj.|难以置信的|un-否定|词典
+balance|counterbalance|v.|抗衡|counter-否定|AI整理
+balance|unbalanced|adj.|失衡的|un-否定|AI整理
+bear|unbearable|adj.|难以忍受的|un-否定|词典
+bug|debug|v.|排除故障|de-否定|AI整理
+conceive|inconceivable|adj.|难以想象的|in-否定|AI整理
+course|discourse|n.|谈话, 演讲|dis-否定|词典
+continue|discontinue|v.|中止|dis-否定|AI整理
+charge|discharge|v.|排出|dis-否定|词典
+condition|decondition|v.|使退化|de-否定|AI整理
+count|discount|n.|折扣|dis-否定|词典
+constant|inconstant|adj.|易变的|in-否定|AI整理
+communicate|uncommunicative|adj.|沉默寡言的|un-否定|AI整理
+come|income|n.|收入|in-否定|词典
+call|miscall|v.|误称|mis-否定|AI整理
+close|disclose|v.|透露|dis-否定|词典
+couple|uncouple|v.|使分离|un-否定|AI整理
+cover|discover|v.|发现|dis-否定|词典
+cover|uncover|v.|揭露|un-否定|词典
+card|discard|v.|丢弃, 抛弃|dis-否定|词典
+claim|disclaim|v.|放弃|dis-否定|AI整理
+cent|decent|adj.|有分寸的, 得体的, 大方的|de-否定|词典
+correct|incorrect|adj.|错误的|in-否定|词典
+corporate|incorporate|v.|纳入|in-否定|词典
+consistent|inconsistent|adj.|前后矛盾的|in-否定|AI整理
+confident|unconfident|adj.|缺乏信心的|un-否定|AI整理
+connect|disconnect|v.|使断开|dis-否定|AI整理
+courage|discourage|v.|使泄气|dis-否定|词典
+correctly|incorrectly|adv.|错误地|in-否定|AI整理
+conscious|unconscious|adj.|昏迷的|un-否定|词典
+convenient|inconvenient|adj.|麻烦的|in-否定|AI整理
+consist|inconsistent|adj.|前后矛盾的|in-否定|AI整理
+calculate|miscalculate|v.|误算|mis-否定|AI整理
+coil|uncoil|v.|展开|un-否定|AI整理
+direct|indirect|adj.|间接的|in-否定|词典
+deed|indeed|adv.|的确, 实在, 真正地, 甚至|in-否定|词典
+deed|misdeed|n.|恶行|mis-否定|AI整理
+door|indoor|adj.|室内的|in-否定|词典
+directly|indirectly|adv.|间接地|in-否定|AI整理
+dramatic|undramatic|adj.|平淡的|un-否定|AI整理
+distinct|indistinct|adj.|模糊的|in-否定|AI整理
+dependent|independent|adj.|独立的|in-否定|词典
+demonstrate|undemonstrative|adj.|含蓄的|un-否定|AI整理
+depend|independence|n.|独立, 自立, 自主|in-否定|词典
+depend|independent|adj.|独立的|in-否定|词典
+dignity|indignity|n.|侮辱|in-否定|AI整理
+distinguish|indistinguishable|adj.|难以区分的|in-否定|AI整理
+decisive|indecisive|adj.|优柔寡断的|in-否定|AI整理
+discreet|indiscreet|adj.|轻率的|in-否定|AI整理
+diagnose|misdiagnose|v.|误诊|mis-否定|AI整理
+discern|indiscernible|adj.|难以辨认的|in-否定|AI整理
+ease|disease|n.|疾病, 弊病|dis-否定|词典
+employ|unemployment|n.|失业|un-否定|词典
+easy|disease|n.|疾病, 弊病|dis-否定|词典
+earth|unearth|v.|发掘|un-否定|AI整理
+expect|unexpected|adj.|意外的|un-否定|词典
+expensive|inexpensive|adj.|便宜的|in-否定|词典
+employment|unemployment|n.|失业|un-否定|词典
+establish|disestablish|v.|废除|dis-否定|AI整理
+efficient|inefficient|adj.|低效的|in-否定|词典
+efficiency|inefficiency|n.|低效率|in-否定|AI整理
+expense|inexpensive|adj.|廉价的|in-否定|词典
+emotion|unemotional|adj.|冷静的|un-否定|AI整理
+esteem|disesteem|v.|轻视|dis-否定|AI整理
+entertain|unentertaining|adj.|乏味的|un-否定|AI整理
+embark|disembark|v.|下船|dis-否定|AI整理
+escalate|deescalate|v.|降级|de-否定|AI整理
+enclose|disenclose|v.|打开|dis-否定|AI整理
+entitle|disentitle|v.|剥夺权利|dis-否定|AI整理
+enchant|disenchant|v.|使清醒|dis-否定|AI整理
+firm|infirm|adj.|体弱的|in-否定|AI整理
+forest|deforestation|n.|砍伐森林|de-否定|AI整理
+frequent|infrequent|adj.|罕见的|in-否定|AI整理
+frequent|infrequently|adv.|很少地|in-否定|AI整理
+fold|unfold|v.|展开|un-否定|词典
+frost|defrost|v.|除霜|de-否定|AI整理
+fog|defog|v.|除雾|de-否定|AI整理
+face|deface|v.|污损|de-否定|AI整理
+form|deform|v.|使变形|de-否定|词典
+form|inform|v.|通知|in-否定|词典
+fine|define|v.|定义|de-否定|词典
+forget|unforgettable|adj.|难忘的|un-否定|AI整理
+famous|infamous|adj.|声名狼藉的|in-否定|词典
+fashion|unfashionable|adj.|过时的|un-否定|AI整理
+fault|default|n.|违约|de-否定|词典
+fail|unfailing|adj.|可靠的|un-否定|AI整理
+frequently|infrequently|adv.|很少地|in-否定|AI整理
+formation|deformation|n.|损形, 变丑, 畸形|de-否定|词典
+flower|deflower|v.|摘花|de-否定|AI整理
+fraud|defraud|v.|诈骗|de-否定|AI整理
+frequency|infrequency|n.|罕见|in-否定|AI整理
+fame|infamous|adj.|声名狼藉的|in-否定|词典
+flexible|inflexible|adj.|僵硬的|in-否定|AI整理
+firmly|infirmly|adv.|虚弱地|in-否定|AI整理
+feat|defeat|v.|击败|de-否定|词典
+finite|definite|adj.|明确的, 一定的|de-否定|词典
+fashionable|unfashionable|adj.|过时的|un-否定|AI整理
+fertile|infertile|adj.|贫瘠的|in-否定|AI整理
+fuse|defuse|v.|拆除引信|de-否定|AI整理
+flux|influx|n.|涌入|in-否定|AI整理
+fluent|influent|adj.|流入的|in-否定|AI整理
+flap|unflappable|adj.|镇定的|un-否定|AI整理
+falter|unfaltering|adj.|坚定的|un-否定|AI整理
+firmness|infirmness|n.|虚弱|in-否定|AI整理
+guide|misguide|v.|误导|mis-否定|AI整理
+give|misgive|v.|疑虑|mis-否定|AI整理
+government|misgovernment|n.|恶政|mis-否定|AI整理
+generation|degeneration|n.|退化|de-否定|AI整理
+grade|degrade|v.|使降级|de-否定|词典
+grateful|ungrateful|adj.|忘恩负义的|un-否定|AI整理
+guidance|misguidance|n.|错误引导|mis-否定|AI整理
+generate|degenerate|adj.|堕落的|de-否定|词典
+generate|degenerative|adj.|退化的|de-否定|AI整理
+gratitude|ingratitude|n.|忘恩负义|in-否定|AI整理
+grease|degrease|v.|除油|de-否定|AI整理
+generosity|unGenerosity|n.|吝啬|un-否定|AI整理
+graceful|disgraceful|adj.|可耻的|dis-否定|AI整理
+graceful|disgracefully|adv.|可耻地|dis-否定|AI整理
+gust|disgust|n.|厌恶, 嫌恶|dis-否定|词典
+holy|unholy|adj.|邪恶的|un-否定|AI整理
+heart|dishearten|v.|使沮丧|dis-否定|AI整理
+hear|mishear|v.|听错|mis-否定|AI整理
+honor|dishonor|n.|耻辱|dis-否定|AI整理
+hurry|unhurried|adj.|从容的|un-否定|AI整理
+hospitality|inhospitality|n.|冷淡|in-否定|AI整理
+hearty|dishearten|v.|使沮丧|dis-否定|AI整理
+hinge|unhinge|v.|使精神错乱|un-否定|AI整理
+imagine|unimaginable|adj.|难以想象的|un-否定|AI整理
+inform|misinform|v.|误传|mis-否定|AI整理
+inspire|uninspired|adj.|平淡的|un-否定|AI整理
+information|disinformation|n.|虚假信息|dis-否定|AI整理
+information|misinformation|n.|错误信息|mis-否定|AI整理
+ice|deice|v.|除冰|de-否定|AI整理
+investment|disinvestment|n.|撤资|dis-否定|AI整理
+identify|misidentify|v.|认错|mis-否定|AI整理
+impressive|unimpressive|adj.|平淡的|un-否定|AI整理
+indicate|misindicate|v.|错误指示|mis-否定|AI整理
+invest|disinvest|v.|撤资|dis-否定|AI整理
+intelligent|unintelligent|adj.|愚笨的|un-否定|AI整理
+identification|misidentification|n.|错误识别|mis-否定|AI整理
+install|uninstall|v.|卸载|un-否定|AI整理
+indication|misindication|n.|误示|mis-否定|AI整理
+incentive|disincentive|n.|抑制因素|dis-否定|AI整理
+illusion|disillusion|n.|觉醒, 幻灭|dis-否定|词典
+icy|deice|v.|除冰|de-|AI整理
+interpreter|misinterpreter|n.|误译者|mis-否定|AI整理
+imaginative|unimaginative|adj.|缺乏想象力的|un-否定|AI整理
+inclination|disinclination|n.|厌恶|dis-否定|AI整理
+imprison|disimprison|v.|释放|dis-否定|AI整理
+intelligible|unintelligible|adj.|难懂的|un-否定|AI整理
+judge|misjudge|v.|误判|mis-否定|AI整理
+join|disjoin|v.|分开|dis-否定|AI整理
+junction|disjunction|n.|分离|dis-否定|AI整理
+judgement|misjudgement|n.|误判|mis-否定|AI整理
+knit|unknit|v.|拆开|un-否定|AI整理
+limit|delimit|v.|划定界限|de-否定|AI整理
+lay|delay|v.|耽搁|de-否定|词典
+lay|inlay|n.|镶嵌|in-否定|AI整理
+load|unload|v.|卸货|un-否定|词典
+let|inlet|n.|进口, 插入物|in-否定|词典
+land|inland|adj.|内陆的, 国内的|in-否定|词典
+lead|mislead|v.|误导|mis-否定|词典
+learn|unlearn|v.|忘却|un-否定|AI整理
+leader|misleader|n.|误导者|mis-否定|AI整理
+learning|unlearning|n.|忘却|un-否定|AI整理
+labour|unlaboured|adj.|轻松的|un-否定|AI整理
+liberal|illiberal|adj.|狭隘的|il-否定|AI整理
+lock|unlock|v.|开锁|un-否定|词典
+label|mislabel|v.|错误标签|mis-否定|AI整理
+lodge|dislodge|v.|逐出|dis-否定|AI整理
+locate|mislocate|v.|定位错误|mis-否定|AI整理
+literacy|illiteracy|n.|文盲|il-否定|AI整理
+literate|illiterate|n.|文盲|il-否定|词典
+measure|countermeasure|n.|对策|counter-否定|AI整理
+manage|unmanageable|adj.|难管理的|un-否定|AI整理
+memorial|immemorial|adj.|远古的|im-否定|AI整理
+mask|unmask|v.|揭穿|un-否定|AI整理
+manner|unmannered|adj.|粗鲁的|un-否定|AI整理
+mount|dismount|v.|下马|dis-否定|AI整理
+merit|demerit|n.|缺点|de-否定|AI整理
+merge|immerge|v.|浸入|im-否定|AI整理
+migrant|immigrant|n.|移民|im-否定|词典
+magnet|demagnetize|v.|退磁|de-否定|AI整理
+migrate|immigrate|v.|使移居入境|im-否定|词典
+migrate|immigration|n.|移民, 移居|im-否定|词典
+merciful|unmerciful|adj.|残忍的|un-否定|AI整理
+mobilize|demobilize|v.|复员|de-否定|AI整理
+mediate|immediate|adj.|立即的, 直接的, 接近的|im-否定|词典
+name|misname|v.|叫错名字|mis-否定|AI整理
+note|denote|v.|指示, 表示|de-否定|词典
+offer|counteroffer|n.|还价|counter-否定|AI整理
+own|disown|v.|否认|dis-否定|AI整理
+order|disorder|n.|杂乱, 混乱|dis-否定|词典
+organization|disorganization|n.|混乱|dis-否定|AI整理
+orientation|disorientation|n.|迷失方向|dis-否定|AI整理
+organize|disorganize|v.|打乱|dis-否定|AI整理
+orderly|disorderly|adj.|混乱的|dis-否定|AI整理
+position|disposition|n.|性情|dis-否定|词典
+press|depress|v.|使沮丧|de-否定|词典
+port|deport|v.|驱逐|de-否定|AI整理
+port|import|n.|进口|im-否定|词典
+pin|unpin|v.|拆下别针|un-否定|AI整理
+plug|unplug|v.|拔掉|un-否定|AI整理
+pulse|impulse|n.|冲动, 驱使, 刺激, 推动, 冲力…|im-否定|词典
+part|counterpart|n.|副本, 复本, 配对物, 相应物|counter-否定|词典
+part|impart|v.|给予, 传授, 告知|im-否定|词典
+place|displace|v.|移置, 替换, 转移|dis-否定|词典
+place|displacement|n.|换置, 移位, 移动, 取代|dis-否定|词典
+place|misplace|v.|放错|mis-否定|AI整理
+put|input|n.|输入|in-否定|词典
+pack|unpack|v.|拆包|un-否定|AI整理
+passion|dispassionate|adj.|冷静的|dis-否定|AI整理
+pose|dispose|v.|处理, 排列, 布置|dis-否定|词典
+passive|impassive|adj.|冷漠的|im-否定|AI整理
+possess|dispossess|v.|剥夺|dis-否定|AI整理
+pronounce|mispronounce|v.|发错音|mis-否定|AI整理
+plausible|implausible|adj.|难以置信的|im-否定|AI整理
+prudent|imprudent|adj.|轻率的|im-否定|AI整理
+peril|imperil|v.|危及|im-否定|AI整理
+quote|misquote|v.|错误引用|mis-否定|AI整理
+quest|inquest|n.|审讯|in-否定|AI整理
+quotation|misquotation|n.|错误引用|mis-否定|AI整理
+rule|misrule|n.|暴政|mis-否定|AI整理
+roll|unroll|v.|展开|un-否定|AI整理
+register|deregister|v.|注销|de-否定|AI整理
+represent|misrepresent|v.|歪曲|mis-否定|AI整理
+regard|disregard|n.|忽视, 漠视|dis-否定|词典
+remark|unremarkable|adj.|平凡的|un-否定|AI整理
+read|misread|v.|误读|mis-否定|AI整理
+rest|unrest|n.|动荡|un-否定|词典
+regulation|deregulation|n.|放松管制|de-否定|AI整理
+representation|misrepresentation|n.|误述|mis-否定|AI整理
+remarkable|unremarkable|adj.|平凡的|un-否定|AI整理
+resolute|irresolute|adj.|优柔寡断的|ir-否定|AI整理
+seminate|disseminate|v.|传播|dis-否定|AI整理
+seminate|dissemination|n.|传播|dis-否定|AI整理
+sign|design|n.|设计|de-否定|词典
+sight|insight|n.|察看, 洞察力, 见识|in-否定|词典
+spell|misspell|v.|拼错|mis-否定|AI整理
+sure|insure|v.|给…保险|in-否定|词典
+side|inside|n.|内部|in-否定|词典
+service|disservice|n.|伤害, 帮倒忙的行为|dis-否定|词典
+spend|misspend|v.|浪费|mis-否定|AI整理
+serve|deserve|v.|应得|de-否定|词典
+seat|unseat|v.|使退位|un-否定|AI整理
+screw|unscrew|v.|拧下|un-否定|AI整理
+spite|despite|n.|轻视, 憎恨|de-否定|词典
+spelling|misspelling|n.|拼写错误|mis-否定|AI整理
+stall|install|v.|安装, 安置, 使就职|in-否定|词典
+sane|insane|adj.|患精神病的, 极愚蠢的|in-否定|词典
+sane|insanity|n.|疯狂, 愚顽, 精神错乱|in-否定|词典
+treat|mistreat|v.|虐待|mis-否定|AI整理
+taste|distaste|n.|厌恶|dis-否定|AI整理
+tend|intend|v.|打算|in-否定|词典
+tidy|untidy|adj.|凌乱的|un-否定|AI整理
+take|intake|n.|入口, 吸入, 吸入量|in-否定|词典
+take|mistake|n.|错误|mis-否定|词典
+thinking|unthinking|adj.|欠考虑的|un-否定|AI整理
+truth|untruth|n.|谎言|un-否定|AI整理
+treatment|mistreatment|n.|虐待|mis-否定|AI整理
+tribute|distribute|v.|分配|dis-否定|词典
+tasty|distaste|n.|厌恶|dis-否定|AI整理
+tract|distract|v.|转移, 分心, 使发狂|dis-否定|词典
+unite|disunite|v.|使分裂|dis-否定|AI整理
+use|misuse|v.|误用|mis-否定|AI整理
+union|disunion|n.|分裂|dis-否定|AI整理
+usual|unusually|adv.|异常地|un-否定|词典
+value|devalue|v.|使贬值|de-否定|AI整理
+vote|devote|v.|投入于, 献身|de-否定|词典
+vest|invest|v.|投资|in-否定|词典
+valid|invalid|n.|病人, 残废者|in-否定|词典
+void|devoid|adj.|缺乏的|de-否定|AI整理
+vent|invent|v.|发明, 创作, 虚构|in-否定|词典
+veil|unveil|v.|揭幕|un-否定|AI整理
+ward|inward|adj.|内心的, 向内的, 本来的|in-否定|词典
+wrap|unwrap|v.|打开|un-否定|AI整理

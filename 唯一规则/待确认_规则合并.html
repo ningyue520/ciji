@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规则合并 · 待你拍板的 6 条</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f6f8;color:#1f2328;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:24px 16px 120px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.sub{font-size:14px;color:#5b636e;margin-bottom:20px}
+.sec{font-size:15px;font-weight:600;margin:26px 0 12px;padding-left:10px;border-left:3px solid #378ADD}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.num{width:24px;height:24px;border-radius:50%;background:#1f2328;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.title{font-size:15px;font-weight:600}
+.pill{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.p-a{background:#e8f7ef;color:#1f7a56}
+.p-warn{background:#fdf3e3;color:#8a5310}
+.p-info{background:#e8f1fb;color:#1f5b96}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.box{padding:10px 12px;border-radius:8px;font-size:13px}
+.b-old{background:#fafafa;border:1px solid #ececec;color:#4a5058}
+.b-new{background:#f0f9f5;border:1px solid #cfeadd;color:#1d4d3a}
+.lbl{font-size:11px;font-weight:600;color:#8a919b;margin-bottom:4px;letter-spacing:.3px}
+.quote{font-size:13px;color:#6b4b12;background:#fffaf0;border-left:3px solid #EF9F27;padding:8px 12px;border-radius:0 6px 6px 0;margin-bottom:10px}
+.eval{font-size:13px;color:#1f4e79;background:#f2f7fc;border-left:3px solid #378ADD;padding:9px 12px;border-radius:0 6px 6px 0;margin-bottom:12px}
+.eval b{font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid #d9dce1;background:#fff;color:#3a4048;font-size:13px;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#b9bec6}
+.btn.on-a{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.btn.on-b{background:#BA7517;border-color:#BA7517;color:#fff}
+.note{width:100%;margin-top:10px;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;resize:vertical;min-height:38px}
+.note:focus{outline:none;border-color:#378ADD}
+.plain{font-size:13px;color:#5b636e;background:#fafbfc;border:1px dashed #d9dce1;border-radius:8px;padding:10px 12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stat{font-size:13px;color:#5b636e}
+.stat b{color:#0F6E56;font-size:15px}
+.btn-main{background:#1f2328;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn-main:hover{background:#000}
+.btn-ghost{background:#fff;color:#3a4048;border:1px solid #d9dce1;padding:9px 18px;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+#out{width:100%;margin-top:14px;border:1px solid #e5e7eb;border-radius:8px;padding:12px;font-size:13px;font-family:ui-monospace,Consolas,monospace;min-height:120px;white-space:pre-wrap}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>规则合并 · 待你拍板的 6 条</h1>
+<p class="sub">左边是 11-08 那份规则怎么写的，右边是你后来改成什么。每条点一个 A 或 B，有想补的话写在框里，最后点最下面「复制结果」发我就行。</p>
+
+<div id="list"></div>
+
+<h2 class="sec">以下 3 条：规则里本来就没写，只是让你确认</h2>
+<div id="list2"></div>
+
+<h2 class="sec">这条不用选，只是告诉你一声</h2>
+<div class="card">
+  <div class="head"><div class="num">10</div><div class="title">「一轮做一半整批拉回」</div><span class="pill p-info">已恢复合规</span></div>
+  <div class="plain">规则 8.1 本来就写「按词判、不整批」。是 v9.5 那次<b>代码自己加</b>了一个违反规则的「整批拉回」，11-20 已经删掉了。<br><br>所以这条<b>不是改规则，是代码改回规则</b>，不用你选。</div>
+</div>
+
+<textarea id="out" readonly placeholder="点下面的「复制结果」，这里会出现要发给我的内容"></textarea>
+</div>
+
+<div class="bar">
+  <div class="stat">已选 <b id="cnt">0</b> / 6</div>
+  <button class="btn-ghost" onclick="allRec()">全部按推荐</button>
+  <button class="btn-main" onclick="copyOut()">复制结果</button>
+</div>
+<div class="toast" id="toast">已复制，发给我就行</div>
+
+<script>
+const A=[
+{id:1,t:'今天这批新词，什么时候开始计时',rec:'A',warn:false,
+ old:'每个词自己走：答完一个，这个词立刻开始倒计时 1 小时，不等别的。原规则还专门用一整节论证「等最后一个，会让先答完的白等」。',
+ now:'整批一起走：20 个里最后一张答完，这一批才一起开始倒计时。',
+ quote:'「有时候触发记忆，它也只是几个单词…一次只能记几个」',
+ eval:'<b>推荐 A。</b>你放弃的只是「先答完的少等几分钟」，换来「一批一起回来、心里有数」。<br>代价说清楚：第一个答完的，最多会多等到整批结束——你 9:00 答第一个、10:00 答完最后一张，它就 11:00 才回来。'},
+{id:2,t:'1 小时、5 小时那两轮，怎么计时',rec:'A',warn:false,
+ old:'每个词按自己答对那一刻 +1 小时 / +5 小时，各算各的。',
+ now:'跟上面一样，整批一起。',
+ quote:'（同第 1 条，同一句「一次只能记几个」）',
+ eval:'<b>推荐 A，且必须跟第 1 条一起。</b>如果新词整批、这两轮却散开，等于只治了一半，还是会「三三两两回来」。'},
+{id:3,t:'点「回炉」之后，档位动不动',rec:'A',warn:true,
+ old:'前两档（新词、1 小时）点回炉＝当答对，升一档；5 小时往上＝进「检验」，先 1 小时再来一遍、再 5 小时再来一遍，5 小时答错算失败，连着两次失败降一档。',
+ now:'档位不动，不升不降，不进检验。它跟着这一批一起回来，下次答对才升档。',
+ quote:'「无论什么时候按回炉都是默认一个小时之后再记一遍，就自动又加多了一个档位」<br>「一天之内就只有一个 1 小时档和 5 小时档，不会说因为你要检测就多加一个档」<br>「要不就会无尽的记忆了」',
+ eval:'<b>推荐 A（不检验），但有个副作用你得知道：</b>档位不动＝答错没有任何代价。一个词到了最高档，你可以反复答错 100 次，它还是最高档、间隔还是 60 天。<br>如果你以后觉得「太松了」，可以补一条轻量的（比如连错 3 次降一档）——但那是新机制，现在别加。'},
+{id:4,t:'首页「今日新词」那个数字',rec:'A',warn:false,
+ old:'今天发过多少个就算多少个，答了也算。发 20 个，一整天都显示 20。',
+ now:'答一个少一个，递减。全答完，这一行就消失。',
+ quote:'「这个新词的数量它是会如果今天记忆的进度逐渐减少的，这也是我为什么要设这个进度条的原因」<br>「当我记完今天的新词，今天的这个记录它就会消失掉」',
+ eval:'<b>推荐 A。</b>代价：原来是「今天发了多少」和「还剩多少」两本账，现在合成一本——你没法再一眼看出今天总共发了几个。<br>你自己说过这正是你要的，所以我按 A 记。'},
+{id:5,t:'首页那三行数字是什么',rec:'A',warn:false,
+ old:'是「今天发了多少、欠多少」的统计数，跟你能动手做的不完全对得上。原规则还写「数字 20、点进去 8 个，这是正常的」。',
+ now:'就是现在还剩几个等着做，跟点进去的名单一条条对得上。',
+ quote:'11-12 你要「实时变动」；同一天你还说「不是为 0 的进度条不出现吗」',
+ eval:'<b>推荐 A。</b>但有个坑得补：现在「到期复习」只算门已经开了的词，门没开的看不见。原规则 4.4 是要求含进去的。<br><b>建议选 A 再补一句</b>：门还没开的到期词，也要算进这个数字，不然早上会看到「0 个到期复习」，其实是门没开。'},
+{id:6,t:'每天发几个新词',rec:'A',warn:true,
+ old:'昨天剩 5 个没答 → 今天补 15 个新的，加起来还是 20。答掉一个就再补一个。',
+ now:'早上 4 点把遗留数冻住，答掉不补新的。新词只会减、不会涨。',
+ quote:'11-12「答掉一个就补一个，怎么越记越多」',
+ eval:'<b>推荐 A，但它跟第 4 条是绑在一起的，不能只留一条。</b><br>单独看「冻结」会出事：如果只冻结、数字又不递减，就会出现「今天一个新词都没有」——这正是你 11-26 骂的那个现象。<br>两条一起留，才是你现在要的效果：每天固定 20 个，不会越记越多，也不会没有新词。'}
+];
+const B=[
+{id:7,t:'首页那 20 个格子表示什么',rec:'A',
+ old:'规则里<b>完全没写</b>格子这回事（11-08 那份一个字都没提）。',
+ now:'表示「还剩多少活」：一进来满格，越记越少，全做完就空了。',
+ quote:'11-12「不是为 0 的进度条不出现吗」',
+ eval:'这是后来补的，没有「改回」一说。除非你不想看这个格子了，否则保持现状就行。'},
+{id:8,t:'「复习额度」开关',rec:'A',
+ old:'规则里没有，是代码自己加的：默认关，打开就限制每天最多还多少旧账。',
+ now:'整个删掉。',
+ quote:'「复习额度这个功能还是删了吧。因为它会产生很多矛盾」',
+ eval:'删得对。它跟「遗留多就多、一次清完」这条是直接冲突的。'},
+{id:9,t:'「提前复习」按钮',rec:'A',
+ old:'规则里没有，也是代码自己加的。',
+ now:'保留。',
+ quote:'「提前复习不用删了，提前复习不是说好了吗？是为了那个特殊情况写的。就是想其他复习 5 小时档」',
+ eval:'保留可以。但要写清一句：<b>提前复习只改时间、不改档位</b>，不然以后看代码的人会以为它会影响档位。'}
+];
+let pick={};
+function card(c,withAB){
+  const d=document.createElement('div'); d.className='card';
+  d.innerHTML=
+   '<div class="head"><div class="num">'+c.id+'</div><div class="title">'+c.t+'</div>'+
+   (c.rec==='A'?(c.warn?'<span class="pill p-warn">推荐 A，但有代价</span>':'<span class="pill p-a">推荐 A</span>'):'')+
+   '</div>'+
+   '<div class="row"><div class="box b-old"><div class="lbl">11-08 规则怎么写的</div>'+c.old+'</div>'+
+   '<div class="box b-new"><div class="lbl">你后来改成</div>'+c.now+'</div></div>'+
+   (c.quote?'<div class="quote"><b>你当时的原话</b><br>'+c.quote+'</div>':'')+
+   '<div class="eval"><b>我的评估</b><br>'+c.eval+'</div>'+
+   (withAB?'<div class="opts"><button class="btn" data-i="'+c.id+'" data-v="A">A · 就按我改的</button>'+
+   '<button class="btn" data-i="'+c.id+'" data-v="B">B · 改回 11-08 原样</button></div>':
+   '<div class="opts"><button class="btn" data-i="'+c.id+'" data-v="A">确认，就这样</button>'+
+   '<button class="btn" data-i="'+c.id+'" data-v="B">我有别的想法</button></div>')+
+   '<textarea class="note" data-n="'+c.id+'" placeholder="要补的话写这里（可不填）"></textarea>';
+  return d;
+}
+function render(){
+  const l1=document.getElementById('list'), l2=document.getElementById('list2');
+  A.forEach(c=>l1.appendChild(card(c,true)));
+  B.forEach(c=>l2.appendChild(card(c,true)));
+  document.querySelectorAll('.btn[data-i]').forEach(b=>{
+    b.onclick=()=>{
+      const i=b.dataset.i, v=b.dataset.v;
+      pick[i]=v;
+      b.parentNode.querySelectorAll('.btn').forEach(x=>x.classList.remove('on-a','on-b'));
+      b.classList.add(v==='A'?'on-a':'on-b');
+      upd();
+    };
+  });
+}
+function upd(){
+  const needA=A.map(c=>String(c.id));
+  const n=needA.filter(k=>pick[k]).length;
+  document.getElementById('cnt').textContent=n;
+}
+function allRec(){
+  A.concat(B).forEach(c=>{pick[String(c.id)]='A';});
+  document.querySelectorAll('.btn[data-v="A"]').forEach(b=>{
+    b.parentNode.querySelectorAll('.btn').forEach(x=>x.classList.remove('on-a','on-b'));
+    b.classList.add('on-a');
+  });
+  upd();
+}
+function copyOut(){
+  const miss=A.filter(c=>!pick[String(c.id)]).map(c=>c.id);
+  if(miss.length){ alert('还有第 '+miss.join('、')+' 条没选。选完再复制。'); return; }
+  let s='规则合并确认（'+new Date().toLocaleDateString('zh-CN')+'）\n\n【要拍板的 6 条】\n';
+  A.forEach(c=>{
+    const v=pick[String(c.id)];
+    const tail=v==='A'?'保留我的改法':'改回 11-08 原样';
+    s+=c.id+'. '+c.t+'：'+v+'（'+tail+'）\n';
+  });
+  s+='\n【确认的 3 条】\n';
+  B.forEach(c=>{
+    const v=pick[String(c.id)];
+    const tail=v==='A'?'确认，保持现状':(v==='B'?'有别的想法，见补充':'未选');
+    s+=c.id+'. '+c.t+'：'+(v||'-')+'（'+tail+'）\n';
+  });
+  let notes='';
+  document.querySelectorAll('.note').forEach(t=>{
+    const v=t.value.trim();
+    if(v) notes+='第 '+t.dataset.n+' 条补充：'+v+'\n';
+  });
+  if(notes) s+='\n【补充】\n'+notes;
+  const out=document.getElementById('out');
+  out.value=s;
+  out.select();
+  try{ navigator.clipboard.writeText(s); }catch(e){ document.execCommand('copy'); }
+  const t=document.getElementById('toast');
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600);
+}
+render();
+B.forEach(function(c){
+  var b=document.querySelector('.btn[data-i="'+c.id+'"][data-v="A"]');
+  if(b){ pick[String(c.id)]='A'; b.classList.add('on-a'); }
+});
+upd();
+</script>
+</body>
+</html>

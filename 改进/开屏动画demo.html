@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>词记 · 开屏动画 Demo</title>
+<style>
+/* ================================================================
+   词记 开屏动画 Demo（两套：竹门书院 / 液压机甲）
+   纯 CSS 动画 + Web Audio 合成音效，不依赖任何图片与音频文件。
+   ================================================================ */
+*{margin:0;padding:0;box-sizing:border-box;}
+/*#A#*/
+:root{
+  --paper:#F3EADA;
+  --paper-deep:#E6D9C2;
+  --wood:#7A5B33;
+  --wood-dark:#4E3A20;
+  --gold:#B4884A;
+  --tech-bg:#070A0F;
+  --tech-cyan:#4FD8FF;
+  --tech-blue:#2F7FD1;
+}
+html,body{height:100%;}
+body{
+  background:#14161A;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;-webkit-tap-highlight-color:transparent;
+}
+/* 桌面端留白，手机端铺满 */
+@media (max-width:520px){
+  body{display:block;background:#000;}
+}
+
+/* ---------- 舞台：360 × 740（真机 WebView 可用区） ---------- */
+#stage{
+  position:relative;width:360px;height:740px;overflow:hidden;
+  border-radius:20px;background:#000;flex:0 0 auto;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  transform-origin:center center;
+}
+@media (max-width:520px){
+  #stage{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none;}
+}
+.screen{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s;}
+.screen.on{opacity:1;pointer-events:auto;}
+
+/* ================================================================
+   一 · 浅色「竹门书院」
+   ================================================================ */
+#scrInk{background:var(--paper);}
+
+/* ---------- 门内：暖光 / 地面光斑 / 暗角 ---------- */
+.hall{position:absolute;inset:0;}
+.hall .glow{
+  position:absolute;left:50%;top:48%;width:392px;height:392px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(255,247,222,.98) 0%, rgba(252,231,182,.78) 22%,
+    rgba(243,210,148,.34) 44%, rgba(228,190,130,0) 66%);
+  opacity:0;transition:opacity 1.25s cubic-bezier(.3,.7,.3,1) .18s;
+}
+#scrInk.play .hall .glow{opacity:1;}
+.hall .beam{
+  position:absolute;left:50%;top:-14%;width:180px;height:124%;
+  transform:translateX(-50%) rotate(8deg);
+  background:linear-gradient(180deg,rgba(255,244,214,.62),rgba(255,238,196,.10) 58%,transparent);
+  /* 16px → 10px（2026-10-29）：16px 高斯模糊要采样的半径太大，
+     而它本身是渐变，10px 已经足够软，肉眼分辨不出。
+     will-change:opacity 让它先成为独立层 —— 模糊结果只算一次，
+     后面 1.3s 的 opacity 过渡由合成器处理，不再每帧重新模糊。 */
+  filter:blur(10px);opacity:0;transition:opacity 1.3s ease .42s;
+  will-change:opacity;
+}
+#scrInk.play .hall .beam{opacity:1;}
+.hall .floor{
+  position:absolute;left:0;right:0;bottom:0;height:48%;
+  background:linear-gradient(180deg,
+    rgba(120,86,42,0) 0%, rgba(120,86,42,.10) 26%,
+    rgba(96,66,28,.34) 62%, rgba(66,44,16,.60) 100%);
+}
+.hall .pool{ /* 光打在地上的亮斑 */
+  position:absolute;left:50%;bottom:16%;width:250px;height:64px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,248,220,.9),rgba(255,236,182,.26) 56%,transparent 72%);
+  /* 去掉 blur(7px)（2026-10-29）：radial-gradient 从 56% 就开始透明过渡，
+     本来就是柔边，再叠 7px 模糊看不出区别，只是白白多一次全层重绘。 */
+  opacity:0;transition:opacity 1.1s ease .6s;
+  will-change:opacity;
+}
+#scrInk.play .hall .pool{opacity:1;}
+/* 门内的远景：一道木格窗的剪影。
+   没有它门一开就是一片白光，像开进了雾里，不像进了屋子。 */
+.hall .lattice{
+  position:absolute;left:50%;top:32%;transform:translateX(-50%);
+  width:210px;height:300px;opacity:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(104,76,36,.9) 0 2.5px,transparent 2.5px 30px),
+    repeating-linear-gradient(0deg,rgba(104,76,36,.9) 0 2.5px,transparent 2.5px 38px);
+  filter:blur(2.2px);
+  transition:opacity 1.2s ease .75s;
+  will-change:opacity;   /* 木格窗的虚化是有用的，保留；预建层免得 opacity 过渡期间重复模糊 */
+  -webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 26%,transparent 74%);
+  mask-image:radial-gradient(ellipse at 50% 42%,#000 26%,transparent 74%);
+}
+#scrInk.play .hall .lattice{opacity:.42;}
+.hall .vig{
+  position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease .25s;
+  background:radial-gradient(ellipse at 50% 44%,transparent 26%,rgba(96,68,30,.26) 72%,rgba(46,28,8,.72) 100%);
+}
+#scrInk.play .hall .vig{opacity:1;}
+
+/* ---------- 门内陈设：书桌 / 挂轴 / 书架 / 灯 / 梅 / 竹 ----------
+   2026-10-28 第五版。用户两条明确意见：
+     ① 「梅花竹子应该在门完全打开之后才显现，而不是开门前就摆在外面」
+        → 全部改成 .play 之后按 delay 淡入，delay 卡在开门结束（2.16s）之后；
+        不再用 .deco-in 的整体 transition 慢慢透出来（那版 1.0s 就开始露头，
+        门才开 10°，梅枝已经在门缝里，看着像贴在门外墙上）。
+     ② 「门里的陈设太空，加书桌」
+        → 新增 .room 一层：挂轴（后墙正中）、书架（左墙）、书桌 + 桌上书/笔筒/砚、
+        一盏烛灯（整屋唯一的暖光源，房间才不是一块平光）。
+
+   位置全部收进门洞以内（门洞 x 18~342 / y 42~718）：
+   原来梅 left:-16/top:2 压在门框外面、竹 bottom:-8 压在地板下面，
+   所以怎么调都像"贴在门外的装饰"，这一版把两者都收回门里。 */
+.deco-in{position:absolute;inset:0;z-index:6;pointer-events:none;}
+.deco-in svg{position:absolute;display:block;overflow:visible;opacity:0;
+  /* 这三个 SVG 自己带 blur + drop-shadow，decoIn 一动（translateY+scale）
+     就等于每帧重做一次模糊和投影。先提升为合成层，动画跑在合成器上。 */
+  will-change:transform,opacity;}
+/* 陈设整层按 360×740 画（和舞台同坐标系，坐标不用换算） */
+.deco-in .room{left:0;top:0;width:100%;height:100%;}
+/* 梅：左上角垂下来，整体在门洞里，不再压门框 */
+.deco-in .plum{left:20px;top:44px;width:198px;height:208px;
+  /* 去掉 blur(.5px)（2026-10-29）：3x dpr 下 0.5px 模糊本来就看不出来，
+     但它是「整层重新做一次高斯模糊」的开关 —— decoIn 一动就每帧重算。
+     drop-shadow 保留（投影是真实的层次感）。 */
+  filter:drop-shadow(0 3px 6px rgba(60,40,14,.18));}
+/* 竹：右下角，根落在地面线以上 */
+.deco-in .bamboo{right:24px;bottom:30px;width:112px;height:346px;
+  filter:drop-shadow(0 3px 7px rgba(60,40,14,.18));}   /* 同上，0.7px 模糊去掉 */
+
+/* ---------- 门框：四根木料拼，比 border-image 好控 ---------- */
+.frame{position:absolute;inset:0;z-index:7;pointer-events:none;}
+.frame i{position:absolute;display:block;font-style:normal;}
+.f-top{left:0;right:0;top:0;height:42px;
+  background:linear-gradient(180deg,#7E5A32 0%,#5E4120 44%,#4A3117 74%,#382309 100%);
+  box-shadow:0 3px 10px rgba(40,26,10,.5),inset 0 -2px 0 rgba(255,226,180,.14);}
+.f-top::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:9px;
+  background:linear-gradient(180deg,#4A3117,#2A1A08);
+  box-shadow:0 5px 14px rgba(26,15,4,.55);}
+.f-bot{left:0;right:0;bottom:0;height:22px;
+  background:linear-gradient(180deg,#5E4423,#3A2611 58%,#21140A);
+  box-shadow:0 -3px 10px rgba(30,18,6,.45),inset 0 2px 0 rgba(255,226,180,.12);}
+.f-left{left:0;top:0;bottom:0;width:18px;
+  background:linear-gradient(90deg,#4E3417,#7C5830 40%,#8C6739 58%,#543A1B);
+  box-shadow:inset -3px 0 9px rgba(30,18,6,.52);}
+.f-right{right:0;top:0;bottom:0;width:18px;
+  background:linear-gradient(270deg,#4E3417,#7C5830 40%,#8C6739 58%,#543A1B);
+  box-shadow:inset 3px 0 9px rgba(30,18,6,.52);}
+
+/* ---------- 两扇竹门（2026-10-28 改成「向内开」+ 真厚度） ----------
+   旧版是向外开（负角），看着像两片纸往外翻，没有"走进屋子"的感觉。
+   真门是往里推的：绕外侧门轴 rotateY(+θ)，门缝那条边往屏幕里退，
+   透视会把远端压小 → 纵深自己就出来了。
+
+   ⚠ 三个硬约束：
+   ① 父级（.leaves / .leaf）绝不能有 filter / opacity / transform，
+      否则 preserve-3d 被扁平化，rotateY 会退化成水平压缩、门直接消失；
+   ② 门扇必须有厚度：正面 + 背面 + 切边三个面，转到 70° 时看见的是切边；
+   ③ 门洞要有内壁（.jamb），否则门一开就是一片白光，看着像开进雾里。 */
+.leaves{
+  position:absolute;left:18px;right:18px;top:42px;bottom:22px;z-index:5;
+  perspective:820px;perspective-origin:50% 47%;
+  transform-style:preserve-3d;
+  box-shadow:inset 0 0 24px rgba(52,34,12,.55);
+}
+/* 门洞内壁：左右两道"墙厚" + 上沿 + 门槛，全靠渐变做凹凸，不引图 */
+.jamb{position:absolute;inset:0;z-index:0;}
+.jamb i{position:absolute;display:block;font-style:normal;}
+.jamb .jl{left:0;top:0;bottom:0;width:15px;
+  background:linear-gradient(90deg,#241606,#4A3117 34%,#6B4A22 62%,#3A2510 100%);
+  box-shadow:inset -2px 0 4px rgba(0,0,0,.5);}
+.jamb .jr{right:0;top:0;bottom:0;width:15px;
+  background:linear-gradient(270deg,#241606,#4A3117 34%,#6B4A22 62%,#3A2510 100%);
+  box-shadow:inset 2px 0 4px rgba(0,0,0,.5);}
+.jamb .jt{left:0;right:0;top:0;height:16px;
+  background:linear-gradient(180deg,#2A1A08,#5B3F1D 70%,#7A5728);
+  box-shadow:inset 0 -2px 5px rgba(0,0,0,.45);}
+.jamb .jb{left:0;right:0;bottom:0;height:10px;
+  background:linear-gradient(0deg,#1E1206,#3E2911 60%,#5A3D1B);}
+/* 门洞深处的暗角：中间亮、四周暗，纵深才成立 */
+.jamb .jshade{left:0;right:0;top:0;bottom:0;
+  background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(30,18,6,.5) 100%);}
+
+.leaf{
+  position:absolute;top:0;bottom:0;width:50%;z-index:1;
+  transform-style:preserve-3d;will-change:transform;
+}
+.leaf.l{left:0;transform-origin:left center;}
+.leaf.r{right:0;transform-origin:right center;}
+/* 门扇的两个面：正面（外）朝观众，背面（内）朝屋里 */
+.leaf .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;}
+.leaf .face.front{transform:translateZ(5px);box-shadow:0 0 26px rgba(52,34,12,.35);}
+/* 内侧面：素木板 + 两道穿带，和外面的竹席完全是两块东西，
+   门开到 60° 以后右扇的内侧面会露出来一点点，这层决定"里面是不是实心" */
+.leaf .face.back{
+  transform:rotateY(180deg) translateZ(5px);
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.3),transparent 12%,transparent 86%,rgba(0,0,0,.32)),
+    repeating-linear-gradient(90deg,rgba(58,38,14,.22) 0 1px,transparent 1px 15px),
+    linear-gradient(180deg,#6E4E26,#59401E 46%,#4A3316);
+}
+.leaf .face.back::before,.leaf .face.back::after{
+  content:'';position:absolute;left:0;right:0;height:14px;
+  background:linear-gradient(180deg,#7E5C2C,#573D1A);
+  box-shadow:inset 0 1px 0 rgba(255,226,180,.16),0 2px 6px rgba(0,0,0,.4);
+}
+.leaf .face.back::before{top:26%;}
+.leaf .face.back::after{bottom:26%;}
+/* 切边 = 门的厚度。10px 宽的一条，转到 90° 正好是一面墙，
+   没有它，门一转就变成一张纸 */
+.leaf .edge{
+  position:absolute;top:0;bottom:0;width:10px;
+  background:linear-gradient(90deg,#8A6634 0%,#5E4320 42%,#33210C 100%);
+  /* 暖色反光：门开了以后门板侧边朝屋里，会吃到一条屋里的光，
+     没有这道反光，门开到 88° 就跟门框糊成一块，看不出是"一扇门站在那儿" */
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset -2px 0 0 rgba(255,228,178,.26);
+}
+.leaf.l .edge{right:-5px;transform:rotateY(90deg);}
+.leaf.r .edge{left:-5px;transform:rotateY(-90deg);
+  background:linear-gradient(270deg,#8A6634 0%,#5E4320 42%,#33210C 100%);}
+/* 门缝：两扇门中间那道暗线，没有它门看起来是一整块板 */
+.leaf.l .face.front::after{content:'';position:absolute;top:0;bottom:0;right:0;width:5px;
+  background:linear-gradient(90deg,rgba(58,38,14,0),rgba(58,38,14,.62));
+  box-shadow:2px 0 8px rgba(58,38,14,.30);}
+.leaf svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+/* 门环：挂在右扇门上靠门缝的位置，门一开就跟着转走 */
+.ring-wrap{
+  position:absolute;z-index:3;left:13px;top:45%;transform:translateY(-50%);
+  width:94px;height:124px;pointer-events:none;
+}
+.ring-wrap svg{width:100%;height:100%;display:block;overflow:visible;}
+
+/* ---------- 门后标题 ---------- */
+.ink-title{
+  position:absolute;left:0;right:0;top:35%;z-index:4;text-align:center;
+  color:#3A2410;opacity:0;
+  will-change:transform,opacity;   /* 同上：`.zi` 有 46px text-shadow */
+}
+.ink-title .zi{
+  font-family:"Songti SC","STSong","SimSun","Source Han Serif SC",serif;
+  font-size:58px;letter-spacing:14px;text-indent:14px;font-weight:600;
+  text-shadow:0 2px 14px rgba(120,80,20,.22),0 0 46px rgba(255,244,210,.95);
+}
+.ink-title .sub{
+  margin-top:16px;font-size:12.5px;letter-spacing:6px;text-indent:6px;
+  color:rgba(74,52,24,.58);font-family:"Songti SC","STSong",serif;
+}
+.ink-title .seal{
+  margin:20px auto 0;width:38px;height:38px;border-radius:5px;
+  border:2px solid rgba(168,52,36,.76);color:rgba(168,52,36,.86);
+  font-size:10px;line-height:1.12;display:flex;align-items:center;justify-content:center;
+  font-family:"Songti SC","STSong",serif;letter-spacing:0;
+  opacity:0;
+}
+
+/* ---------- 浮尘 ---------- */
+.dust{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.dust i{
+  position:absolute;width:2.5px;height:2.5px;border-radius:50%;
+  background:rgba(255,248,226,.95);box-shadow:0 0 7px rgba(255,240,200,.9);
+  opacity:0;
+}
+
+/* ---------- 收尾：整屏暖光一闪 ---------- */
+.flash{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 46%,rgba(255,250,232,.96),rgba(255,242,208,.38) 46%,transparent 74%);}
+/* ================================================================
+   二 · 深色「液压机甲舱门」
+   2026-10-28 重做。旧版是两块平板上下平移，看着像抽屉滑开，没有机械感。
+
+   新版照真实舱门的结构走，六个阶段：
+     ① 上电      网格亮起、四角 HUD、低频哼鸣
+     ② 自检      中央锁盘旋入，刻度环反转，进度弧扫满
+     ③ 解锁      锁盘整个逆时针扭 62°（分段顿挫，不是匀速滑），八枚卡爪外弹
+     ④ 泄压      门缝从 0 裂到 9px，白光溢出，白气从缝里射出来
+     ⑤ 开舱      两扇门绕外侧铰链 rotateX 转开 80°——是"掀"不是"平移"，
+                  转到 80° 停住，门板被透视压成一条斜带停在上/下边，像真的舱门
+     ⑥ 到位      门撞进框里轻微回弹，门后核心光炸开，标题浮现
+
+   为什么转 80° 而不是 100°：超过 90° 门板背面朝前，`backface-visibility`
+   会把整扇门直接抹掉，看着像"门凭空消失"；80° 刚好停住、还能看出门板厚度。
+   ================================================================ */
+#scrTech{background:#04070B;}
+
+/* ---------- 背景：地面网格 / 冷光 / 雷达扇扫 ---------- */
+.tech-bg{position:absolute;inset:0;overflow:hidden;}
+.tech-bg::before{
+  content:'';position:absolute;left:-55%;right:-55%;top:-18%;bottom:-55%;
+  background-image:
+    linear-gradient(rgba(79,216,255,.085) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,216,255,.085) 1px,transparent 1px);
+  background-size:32px 32px;
+  transform:perspective(700px) rotateX(64deg);
+  opacity:0;transition:opacity 1.1s ease;
+  -webkit-mask-image:radial-gradient(circle at 50% 46%,#000 16%,transparent 60%);
+  mask-image:radial-gradient(circle at 50% 46%,#000 16%,transparent 60%);
+}
+#scrTech.play .tech-bg::before{opacity:1;}
+.tech-bg::after{
+  content:'';position:absolute;left:50%;top:50%;width:560px;height:560px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(47,127,209,.30),rgba(20,60,110,.08) 46%,transparent 70%);
+  opacity:0;transition:opacity 1.2s ease .15s;
+}
+#scrTech.play .tech-bg::after{opacity:1;}
+
+/* 雷达扇扫：一条极淡的扇形慢慢转，静止画面不会"死" */
+.radar{
+  position:absolute;left:50%;top:50%;width:540px;height:540px;margin:-270px 0 0 -270px;
+  border-radius:50%;opacity:0;transition:opacity 1.2s ease .4s;
+  background:conic-gradient(from 0deg,rgba(79,216,255,.14),rgba(79,216,255,.02) 22%,transparent 30%);
+  -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 74%);
+  mask-image:radial-gradient(circle,#000 18%,transparent 74%);
+  animation:radarSpin 7.5s linear infinite;
+}
+#scrTech.play .radar{opacity:1;}
+@keyframes radarSpin{ to{transform:rotate(360deg);} }
+
+/* ---------- 门后空间 ---------- */
+.interior{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(110,200,255,.20) 0%, rgba(30,90,150,.08) 42%, transparent 68%),
+    repeating-linear-gradient(0deg, rgba(79,216,255,.05) 0 1px, transparent 1px 28px),
+    radial-gradient(ellipse at 50% 50%, #0A1520 0%, #04070B 74%);
+}
+.interior .halo{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);opacity:0;}
+.interior .h1{width:360px;height:360px;
+  background:radial-gradient(circle,rgba(79,216,255,.14) 0%,rgba(47,127,209,.10) 50%,transparent 70%);
+  box-shadow:inset 0 0 90px rgba(47,127,209,.24);}
+.interior .h2{width:250px;height:250px;border:1px dashed rgba(120,220,255,.20);}
+.interior .h3{width:150px;height:150px;border:1px solid rgba(79,216,255,.28);
+  box-shadow:0 0 50px rgba(79,216,255,.20),inset 0 0 34px rgba(79,216,255,.18);}
+#scrTech.play .interior .halo{animation:haloIn 1.35s cubic-bezier(.2,.8,.25,1) 2.02s both;}
+#scrTech.play .interior .h2{animation:haloIn 1.35s cubic-bezier(.2,.8,.25,1) 2.16s both,
+                                       spinCCW 46s linear 2.16s infinite;}
+@keyframes haloIn{
+  from{opacity:0;transform:translate(-50%,-50%) scale(.8);}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+/* 门后不是空的：两侧一排机柜光柱 + 地面格线，制造纵深。
+   没有这层，门一开就是一片蓝雾，像开进了云里。 */
+.interior .racks{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:240px;height:66%;display:flex;justify-content:space-between;
+  opacity:0;filter:blur(1.6px);
+}
+/* 弱到只当纹理：太清楚就成一排栅栏，门后面不像空间了 */
+.interior .racks i{
+  width:1px;height:100%;
+  background:linear-gradient(180deg,transparent 10%,rgba(120,220,255,.26) 30%,
+             rgba(79,216,255,.14) 62%,transparent 92%);
+}
+.interior .deck{
+  position:absolute;left:0;right:0;bottom:0;height:42%;opacity:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(79,216,255,.10) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(90deg,rgba(79,216,255,.07) 0 1px,transparent 1px 46px);
+  transform:perspective(320px) rotateX(62deg);
+  transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 84%);
+  mask-image:linear-gradient(0deg,#000 10%,transparent 84%);
+}
+#scrTech.play .interior .racks{animation:fadeInSoft 1s ease 2.02s both;}
+#scrTech.play .interior .deck{animation:fadeInSoft 1.1s ease 2.10s both;}
+@keyframes fadeInSoft{ from{opacity:0;} to{opacity:1;} }
+
+.interior::after{ /* 竖直数据流 */
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,transparent,rgba(79,216,255,.5),transparent) 22% 0/1px 40% no-repeat,
+    linear-gradient(180deg,transparent,rgba(79,216,255,.35),transparent) 34% 20%/1px 26% no-repeat,
+    linear-gradient(180deg,transparent,rgba(79,216,255,.42),transparent) 68% 10%/1px 34% no-repeat,
+    linear-gradient(180deg,transparent,rgba(79,216,255,.30),transparent) 79% 30%/1px 22% no-repeat;
+  opacity:.5;
+}
+
+/* 门后核心光：门一开从缝里炸出来的那团 */
+.core-light{
+  position:absolute;left:50%;top:50%;z-index:2;width:90px;height:90px;
+  margin:-45px 0 0 -45px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFFFFF 0%,rgba(215,245,255,.92) 13%,
+    rgba(79,216,255,.55) 32%,rgba(47,127,209,.16) 54%,transparent 72%);
+  filter:blur(1px);
+}
+
+/* ---------- 舱门：两扇，液压上下推开 ---------- */
+/* 液压滑门：两扇门在左右液压柱之间上下平移推开。
+   ⚠ 不是旋转开门 —— 机甲风的舱门靠液压缸推，是纯平移（用户 2026-10-28 明确）。
+   所以这里不要 perspective、不要 rotateX，位移用 translateY。 */
+.hatch-stage{
+  position:absolute;inset:0;z-index:3;
+}
+.hatch{
+  position:absolute;left:36px;right:36px;height:50%;
+  will-change:transform;
+}
+.hatch.up{top:0;}
+.hatch.down{bottom:0;}
+/* 装甲板单独一层，方便 nth-child 选段（.hatch 里还有牙齿/锁座/锁耳，
+   直接 .armor:nth-child 会被它们顶错位） */
+.panels{position:absolute;inset:0;display:flex;flex-direction:column;}
+/* 整扇门一盏斜光：左上亮、右下暗，比每块各自渐变更像同一块金属 */
+.hatch::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(157deg,rgba(196,230,255,.18) 0%,rgba(130,175,222,.05) 26%,
+             transparent 50%,rgba(0,0,0,.46) 100%);
+}
+/* 锁盘单独一层：它要压在上下两扇门之上，又不能被门的 z-index 吞掉。
+   位置跟着上门一起平移（同一条 keyframes），所以看着像焊在门上。 */
+.lock-layer{position:absolute;inset:0;z-index:4;pointer-events:none;}
+
+/* 装甲带：一块门 = 三条，靠上下高光/暗边做出倒角 */
+.armor{
+  position:relative;flex:1 1 33.333%;overflow:hidden;
+  background:
+    /* 竖向分块：宽度不等（34% / 71%），等分看着像瓷砖 */
+    linear-gradient(90deg,transparent 0 33.8%,rgba(0,0,0,.6) 33.8% 34.6%,
+                   transparent 34.6% 70.4%,rgba(0,0,0,.6) 70.4% 71.2%,transparent 71.2%),
+    /* 顶边高光 → 中段 → 底边压暗，模拟倒角切面 */
+    linear-gradient(180deg,rgba(214,240,255,.15) 0%,rgba(140,180,220,.05) 11%,
+                   transparent 34%,rgba(0,0,0,.58) 92%),
+    /* 拉丝：极细斜纹 */
+    repeating-linear-gradient(115deg,rgba(255,255,255,.024) 0 1px,transparent 1px 7px),
+    /* 底材：顶部提亮、底部压死，靠这层拉出金属的明暗落差 */
+    linear-gradient(180deg,#2A3542 0%,#18212C 18%,#0D141C 50%,#060A0F 84%,#03060A 100%);
+  box-shadow:
+    /* 棱线必须窄而亮，宽了整块就发灰；暗底 + 一条亮棱才是金属 */
+    inset 0 1px 0 rgba(176,218,255,.26),
+    inset 0 -2px 0 rgba(0,0,0,.95),
+    inset 0 -8px 16px rgba(0,0,0,.55),
+    inset 2px 0 0 rgba(0,0,0,.5), inset -2px 0 0 rgba(0,0,0,.5);
+  border-bottom:2px solid #04070B;
+}
+/* 三段高度不等：等分看着像百叶窗，真机装甲从来不是均分的 */
+.panels .armor:nth-child(1){flex:1.05 1 0;}
+.panels .armor:nth-child(2){flex:1.38 1 0;}
+.panels .armor:nth-child(3){flex:0.92 1 0;}
+/* 每块装甲上再挖一个浅凹槽：这台机器的"金属感"主要来自这层凹凸，
+   光有明暗渐变看着还是平板（2026-10-28 第二轮改）。 */
+.armor::after{
+  content:'';position:absolute;left:7%;right:7%;top:20%;bottom:26%;
+  border-radius:2px;
+  box-shadow:
+    inset 0 3px 10px rgba(0,0,0,.85),
+    inset 0 -1px 0 rgba(150,196,236,.09),
+    0 1px 0 rgba(150,196,236,.06);
+}
+/* 装甲带上的能量条（2026-10-28 改浅黄）：用户「不要全是黑的，加点发光体」。
+   不是给整块板刷一层亮色 —— 那样像塑料玩具。真机上的光是"顺着结构走"的：
+   一条细导线嵌在凹槽里，光只往两边溢一点点。色温和门框灯条统一（#FFD24A）。 */
+.armor::before{
+  content:'';position:absolute;left:16%;width:42%;top:62%;height:1.6px;
+  background:linear-gradient(90deg,rgba(255,199,46,0) 0%,rgba(255,238,172,.88) 22%,
+             rgba(255,199,46,.38) 78%,rgba(255,199,46,0) 100%);
+  box-shadow:0 0 7px rgba(255,196,44,.58);
+  opacity:.65;
+}
+/* 端头那颗灯：一个 2px 的亮点 + 一圈晕 */
+.panels .armor:nth-child(2)::before{left:22%;width:34%;}
+.panels .armor:nth-child(3)::before{left:12%;width:30%;opacity:.5;}
+/* 铆钉一行 */
+.rivets{
+  position:absolute;left:24px;right:24px;top:10px;height:6px;
+  background-image:radial-gradient(circle at 3px 3px, rgba(180,212,240,.30) 0.9px, transparent 1.5px);
+  background-size:24px 6px;background-repeat:repeat-x;
+}
+/* 丝印编号 */
+.silk{
+  position:absolute;right:28px;bottom:9px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:6.5px;letter-spacing:1.8px;color:rgba(138,188,228,.30);
+}
+/* 通风孔：一排小圆洞，最能提"这是台机器"的细节 */
+.vent{
+  position:absolute;left:9%;top:34%;width:46px;height:16px;
+  background-image:radial-gradient(circle at 4px 4px, rgba(0,0,0,.85) 2.4px, transparent 2.9px);
+  background-size:11px 11px;background-repeat:repeat-x;
+  opacity:.8;
+}
+.vent::after{
+  content:'';position:absolute;left:-4px;right:-4px;top:-4px;bottom:-2px;
+  border:1px solid rgba(120,170,215,.13);border-radius:2px;
+}
+/* 铭牌：一块小小的凸起金属片 */
+.plate-tag{
+  position:absolute;right:11%;top:40%;width:34px;height:11px;border-radius:1.5px;
+  background:linear-gradient(180deg,#3D4E60,#252F3C);
+  box-shadow:0 1px 0 rgba(0,0,0,.7),inset 0 1px 0 rgba(180,216,246,.18);
+}
+/* 警示斜纹 */
+.caution{
+  position:absolute;left:24px;bottom:11px;width:92px;height:6px;
+  background:repeating-linear-gradient(45deg,rgba(226,178,60,.52) 0 3px,rgba(18,24,32,.92) 3px 7px);
+  opacity:.55;
+}
+/* 门缝两侧的咬合齿 */
+.teeth{
+  position:absolute;left:26px;right:26px;height:11px;z-index:2;
+  background:
+    repeating-linear-gradient(90deg, #26323F 0 13px, transparent 13px 27px),
+    linear-gradient(180deg, rgba(140,190,226,.14), rgba(6,10,16,.62));
+  box-shadow:0 0 0 1px rgba(120,180,220,.12);
+}
+.hatch.up .teeth{bottom:0;}
+.hatch.down .teeth{top:0;}
+/* 门板切口：转到 80° 时这条边正对观众，是"厚度"的唯一线索 */
+.hatch.up::after,.hatch.down::after{
+  content:'';position:absolute;left:0;right:0;height:6px;z-index:3;
+}
+.hatch.up::after{bottom:-9px;height:9px;
+  background:linear-gradient(180deg,#5C7288 0%,#39485A 30%,#16202B 74%,#080D13 100%);}
+.hatch.down::after{top:-9px;height:9px;
+  background:linear-gradient(0deg,#5C7288 0%,#39485A 30%,#16202B 74%,#080D13 100%);}
+
+/* 门缝光：从 0 裂到 9px */
+.seam{
+  /* 高度固定 9px（缝开到底的终值），"从 0 裂到 9px"交给 scaleY ——
+     原来动 height，每帧重排 + 重算那条 26px/80px 的大阴影（机械版掉帧的另一处）。 */
+  position:absolute;left:0;right:0;top:50%;height:9px;z-index:4;
+  transform:translateY(-50%) scaleY(0);opacity:0;
+  background:linear-gradient(90deg,transparent 3%,#BFEFFF 28%,#FFFFFF 50%,#BFEFFF 72%,transparent 97%);
+  box-shadow:0 0 26px 6px rgba(79,216,255,.62),0 0 80px 20px rgba(47,127,209,.36);
+}
+
+/* 闭合状态的门缝：一条 4px 的暗槽 + 上沿一道亮棱。
+   没有它，两扇门是同一块黑，看不出"这里是能开的两半"。 */
+.groove{
+  position:absolute;left:34px;right:34px;top:calc(50% - 2px);height:4px;z-index:3;
+  background:linear-gradient(180deg,#000 0%,#313D4B 42%,#0A0F15 100%);
+  box-shadow:0 1px 0 rgba(150,200,240,.10);
+}
+@keyframes grooveOut{ 0%{opacity:1;} 45%{opacity:.45;} 100%{opacity:0;} }
+#scrTech.play .groove{animation:grooveOut .45s ease-out 2.12s both;}
+
+/* ---------- 门框：永远在最上层，门扇像是"嵌在框里" ---------- */
+.gantry{position:absolute;inset:0;z-index:5;pointer-events:none;}
+.gantry i{position:absolute;display:block;font-style:normal;}
+/* 左右两根液压柱：门在两根柱子之间上下滑。
+   柱子要做得"厚"（40px）才有液压装置的分量；细边框看着像手机壳。 */
+.g-top{left:0;right:0;top:0;height:32px;
+  background:linear-gradient(180deg,#232E3A 0%,#161E28 42%,#0C1219 90%,#070B11 100%);
+  box-shadow:0 6px 18px rgba(0,0,0,.8),inset 0 -2px 0 rgba(120,180,220,.18);}
+.g-bot{left:0;right:0;bottom:0;height:32px;
+  background:linear-gradient(0deg,#3A4757 0%,#232E3A 40%,#141B24 88%,#0A0F15 100%);
+  box-shadow:0 -6px 18px rgba(0,0,0,.8),inset 0 2px 0 rgba(120,180,220,.18);}
+/* 压条内侧的导轨凹槽 */
+.g-top::after,.g-bot::after{
+  content:'';position:absolute;left:0;right:0;height:5px;
+  background:linear-gradient(180deg,#070B11,#233040 55%,#070B11);
+  box-shadow:inset 0 1px 0 rgba(120,180,220,.12);
+}
+.g-top::after{bottom:0;}
+.g-bot::after{top:0;transform:scaleY(-1);}
+
+.g-left,.g-right{top:0;bottom:0;width:36px;
+  /* 柱子要比门板更暗：一亮就成了"手机边框"。它只是承托，不是主体。 */
+  background:linear-gradient(90deg,#03060A 0%,#141C26 20%,#232E3B 46%,#101821 76%,#04070B 100%);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.8);}
+.g-left{left:0;}
+.g-right{right:0;transform:scaleX(-1);}
+/* 缸体：柱面中间挖一条竖向圆槽 */
+.g-left::before,.g-right::before{
+  content:'';position:absolute;left:9px;top:76px;bottom:76px;width:18px;border-radius:9px;
+  background:linear-gradient(90deg,#04070B,#141E29 44%,#070C12);
+  box-shadow:inset 0 0 6px #000,0 0 0 1px rgba(110,170,215,.10);
+}
+/* 活塞杆：一串等距刻线，看着像活塞在缸里走 */
+/* 活塞杆：横向短杠 + 上下两端的活塞头，比一条虚线像多了 */
+.g-left::after,.g-right::after{
+  content:'';position:absolute;left:13px;top:88px;bottom:88px;width:10px;border-radius:5px;
+  background:
+    linear-gradient(180deg,rgba(150,200,244,.5) 0 5px,transparent 5px calc(100% - 5px),rgba(150,200,244,.5) calc(100% - 5px)),
+    repeating-linear-gradient(180deg,rgba(120,175,220,.26) 0 2px,transparent 2px 13px),
+    linear-gradient(90deg,#0A1119,#1B2532 46%,#080D14);
+  box-shadow:inset 0 0 0 1px rgba(110,170,215,.10);
+  opacity:.85;
+}
+/* 开门时柱里有一道光往上跑，配合平移 = 液压在工作。
+   2026-10-28 改浅黄：液压油本来就是琥珀色的，配 Bee 那套正好，
+   而且这里黄一下能把"柱子在动"和"门板上的灯条"串成同一套色温。 */
+.g-left .oil,.g-right .oil{
+  position:absolute;left:9px;top:76px;bottom:76px;width:18px;border-radius:9px;
+  overflow:hidden;
+}
+.g-left .oil::after,.g-right .oil::after{
+  /* 起点 top 固定 0，跑动用 transform（原来动 top，每帧重排）。 */
+  content:'';position:absolute;left:0;right:0;top:0;height:38%;border-radius:8px;
+  background:linear-gradient(180deg,transparent,rgba(255,198,64,.52),transparent);
+  opacity:0;will-change:transform;
+}
+/* 四角螺丝 */
+/* ---------- 门框灯条（2026-10-28 第二版：浅黄 · 大黄蜂配色） ----------
+   用户：「机甲风格发光灯条，类似变形金刚、风格接近大黄蜂，颜色浅黄，作点缀」。
+   做法不变（虚线走线 + 跑动亮包 + 四角焊盘），只换色温：
+   结构灯=浅黄 #FFD24A，环境光=原来的蓝。两种色温分工，画面才不乱。
+   只在开舱之后亮，前面黑着 —— 门还没开就满屏灯，像圣诞树。 */
+.framelights{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;}
+#scrTech.play .framelights{animation:flOn .55s ease 1.72s both;}
+@keyframes flOn{from{opacity:0}to{opacity:1}}
+.framelights i{position:absolute;display:block;font-style:normal;}
+/* 一条边 = 两层：底下一串极细的点（走线本身）+ 上面一颗跑动的亮包（数据流）。
+   ⚠ 只用虚线会变成"选中框"，太规整；真板子上的线是长短不一、还有光在跑。
+
+   ★ 2026-10-29 性能重写（用户报「机械版老是卡顿」）★
+   原来亮包靠 background-position 动画：每帧重绘整条灯带，且每条都挂 drop-shadow(5px)，
+   等于 60fps × 4 条 × 每帧一次高斯模糊，整个 2.4s/3.1s 不停歇 —— 这是机械版掉帧的主犯。
+   现在拆成三件事：
+     ① 走线（虚线）留在元素 background 上，永远静态，只光栅化一次；
+     ② 跑动的亮包改成 ::after（96px 一小块），只动 transform → 合成层，不重绘不重排，
+        主线程被主程序占满时它照样滑得动；
+     ③ drop-shadow → box-shadow：矩形灯带两者视觉几乎一样，但 box-shadow 是「缓存阴影」，
+        内容变化不触发重新模糊。
+   ⚠ 位移终点必须用 100vw - 44px（灯带 left/right 各 22，自身宽就是这么多）。
+     transform 的百分比相对**自身**尺寸，这里用 100% 只会挪 96px，光包跑一半就没了。 */
+.framelights .ft,.framelights .fb{
+  left:22px;right:22px;height:2.5px;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,205,70,.68) 0 4px,rgba(255,199,46,.13) 4px 13px),
+    repeating-linear-gradient(90deg,rgba(255,190,50,.42) 0 9px,transparent 9px 23px);
+  box-shadow:0 0 5px rgba(255,190,40,.92);
+}
+.framelights .ft::after,.framelights .fb::after{
+  content:'';position:absolute;left:0;top:-1.25px;height:5px;width:96px;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,236,170,.96) 42%,
+             rgba(255,254,240,1) 50%,rgba(255,236,170,.96) 58%,transparent 100%);
+  will-change:transform;
+  animation:traceX 2.4s linear infinite;
+}
+.framelights .ft{top:20px;}
+.framelights .fb{bottom:20px;}
+.framelights .fb::after{animation-direction:reverse;}
+@keyframes traceX{
+  0%{transform:translate3d(-96px,0,0);}
+  100%{transform:translate3d(calc(100vw - 44px),0,0);}
+}
+.framelights .fl,.framelights .fr{
+  top:22px;bottom:22px;width:2.5px;
+  background-image:
+    repeating-linear-gradient(180deg,rgba(255,205,70,.60) 0 4px,rgba(255,199,46,.12) 4px 13px),
+    repeating-linear-gradient(180deg,rgba(255,190,50,.38) 0 9px,transparent 9px 23px);
+  box-shadow:0 0 5px rgba(255,190,40,.88);
+}
+.framelights .fl::after,.framelights .fr::after{
+  content:'';position:absolute;top:0;left:-1.25px;width:5px;height:96px;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,236,170,.96) 42%,
+             #FFFEF4 50%,rgba(255,236,170,.96) 58%,transparent 100%);
+  will-change:transform;
+  animation:traceY 3.1s linear infinite;
+}
+.framelights .fl{left:20px;}
+.framelights .fr{right:20px;}
+.framelights .fr::after{animation-direction:reverse;}
+@keyframes traceY{
+  0%{transform:translate3d(0,-96px,0);}
+  100%{transform:translate3d(0,calc(100vh - 44px),0);}
+}
+/* 四角 L 形转角 + 节点：芯片走线在拐弯处会有一块焊盘 */
+/* 四角不用 L 形括号 —— 那是"选中框"最强的信号，之前就因为这被说过一次。
+   改成圆形发光体（Bee 身上那种一颗一颗的灯），四个错拍闪。 */
+.framelights .c{width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle,#FFFDF2,#FFD24A 52%,rgba(255,170,20,0) 100%);
+  box-shadow:0 0 10px rgba(255,205,55,.95),0 0 22px rgba(255,160,10,.48);
+  animation:nodeBlink 2.6s ease-in-out infinite;}
+.framelights .c.tl{left:21px;top:21px;}
+.framelights .c.tr{right:21px;top:21px;animation-delay:.35s;}
+.framelights .c.bl{left:21px;bottom:21px;animation-delay:.7s;}
+.framelights .c.br{right:21px;bottom:21px;animation-delay:1.05s;}
+/* 分叉引线：四段不等长、不等高，末端自然淡出。高低错开是关键 ——
+   对称的两条会立刻变回"装饰边框"。 */
+.framelights .t{width:26px;height:2px;
+  background:linear-gradient(90deg,rgba(255,205,70,.88),rgba(255,214,92,0));
+  box-shadow:0 0 6px rgba(255,196,44,.72);animation:nodeBlink 3.4s ease-in-out infinite;}
+.framelights .t.t1{left:23px;top:26%;}
+.framelights .t.t2{left:23px;top:61%;width:17px;animation-delay:.9s;}
+.framelights .t.t3{right:23px;top:41%;width:21px;transform:scaleX(-1);animation-delay:.5s;}
+.framelights .t.t4{right:23px;top:74%;width:13px;transform:scaleX(-1);animation-delay:1.4s;}
+@keyframes nodeBlink{0%,100%{opacity:.35} 45%{opacity:1} 60%{opacity:.55} 72%{opacity:1}}
+/* 呼吸：整条灯带压一层慢闪，看着像有电流在走 */
+.framelights::after{
+  content:'';position:absolute;inset:14px;border-radius:8px;
+  box-shadow:inset 0 0 30px rgba(255,196,60,.20);
+  animation:breathe 3.4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.35} 50%{opacity:1}}
+
+/* ---------- 门扇上的结构灯条（Bee 风格，2026-10-28） ----------
+   门框那一圈太"外"了，机身自己也得有灯，否则像给一个黑盒子套了个灯框。
+   沿每扇门的左右边条各嵌一条竖向灯带 + 底边一条横向灯带，端头三颗发光体；
+   灯条跟着门上下滑走 —— 门一退，灯跟着退出画面，不留在原地。
+   全部浅黄，和门框灯条同一色温；蓝色只留给门后的环境光。 */
+.beelights{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.beelights i{position:absolute;display:block;font-style:normal;}
+.beelights .rail{
+  top:15%;bottom:15%;width:2.5px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(255,214,92,0),rgba(255,238,172,.95) 18%,
+             rgba(255,199,46,.92) 82%,rgba(255,214,92,0));
+  box-shadow:0 0 7px rgba(255,196,44,.82),0 0 16px rgba(255,170,20,.34);
+  opacity:0;
+}
+.beelights .rail.l{left:12%;}
+.beelights .rail.r{right:12%;}
+.beelights .rail.m{
+  top:auto;bottom:10%;left:24%;right:24%;width:auto;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,214,92,0),rgba(255,238,172,.9) 28%,
+             rgba(255,199,46,.86) 72%,rgba(255,214,92,0));
+  box-shadow:0 0 7px rgba(255,196,44,.72);
+}
+.beelights .emit{
+  width:3.5px;height:3.5px;border-radius:50%;
+  background:radial-gradient(circle,#FFFDF2,#FFD24A 52%,rgba(255,170,20,0) 100%);
+  box-shadow:0 0 9px rgba(255,200,50,.95),0 0 20px rgba(255,160,10,.5);
+  opacity:0;
+}
+.beelights .emit.a{left:11.4%;top:13%;}
+.beelights .emit.b{right:11.4%;top:13%;}
+.beelights .emit.c{left:50%;bottom:8%;margin-left:-1.75px;}
+#scrTech.play .beelights .rail{animation:railOn .72s ease .55s both, railPulse 3.1s ease-in-out 1.5s infinite;}
+#scrTech.play .beelights .emit{animation:railOn .5s ease .74s both, emitBlink 2.3s ease-in-out 1.4s infinite;}
+/* 下门整体慢半拍：上下两扇的灯不同步闪，才像两组独立回路 */
+#scrTech.play .hatch.down .beelights .rail{animation-delay:.68s,1.9s;}
+#scrTech.play .hatch.down .beelights .emit{animation-delay:.86s,2.1s;}
+@keyframes railOn{from{opacity:0}to{opacity:1}}
+@keyframes railPulse{0%,100%{opacity:.52} 50%{opacity:1}}
+@keyframes emitBlink{0%,100%{opacity:.32} 38%{opacity:1} 58%{opacity:.55} 74%{opacity:1}}
+
+.scr{
+  position:absolute;width:7px;height:7px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 34% 30%,#8697AA,#2C3947 62%,#0E161E);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.72),0 1px 2px rgba(0,0,0,.6);
+}
+.scr::after{content:'';position:absolute;left:1px;right:1px;top:3px;height:1px;
+  background:rgba(0,0,0,.62);transform:rotate(24deg);}
+
+/* ---------- 中央齿轮箱：上下门到底是怎么被"锁"在一起的 ----------
+   2026-10-28 第三版。前两版挨批的点是「零件是硬凑的」：锁盘是贴在门上的圆片，
+   齿轮摆着好看、彼此不啮合，插销和锁舌凭空出现又凭空消失。
+
+   这一版按一台真的减速箱画，**所有零件第一帧就在位**，只有该动的在动：
+     ① 机壳（8 颗螺栓）压在上门下缘、跨住门缝，两根电缆往上进叶板、一根油管接右液压柱；
+     ② 壳里一组行星传动：内齿圈(46) 固定 → 太阳轮(12) 输入 → 3 枚行星轮(17) 随动；
+     ③ 太阳轮转 280° → 行星架跟着转 73° → 架尾那枚偏心销在「拨叉」长槽里滑，
+        把回转变成直线：拨叉 + 两根插销整体上提 41px（长槽吸收横向位移，真机构就这么干）；
+     ④ 插销退出门缝下方的锁耳 → 上下门脱开 → 液压才推得动。
+   轴心坐标（viewBox 360×320，y=260 就是门缝）算过：
+     模数 3 → 太阳 r18 / 行星 r25.5 / 内齿圈 r69；行星架自转 = 280×18/69 ≈ 73°；
+     插销上提 = 58×(1-cos73°) ≈ 41px，正好把 40px 长的销头完全收进壳体。
+   画法上「拨叉」压在齿轮前面（真实机箱里本来就有一块压板），所以只给它投影、
+   不动层级；机壳面框是最上面一层，挖了一个 r88 的圆窗，窗外的东西自然被挡住 ——
+   插销往上收时就"没入壳体"，不需要任何裁切。 */
+.mech{
+  position:absolute;left:50%;top:50%;width:100%;max-width:440px;
+  aspect-ratio:360/320;transform:translate(-50%,-81.25%);
+  z-index:4;pointer-events:none;
+}
+.mech svg{width:100%;height:100%;display:block;overflow:visible;}
+/* 旋转件的轴心逐个写在行内（各行星位置不同），这里只给 will-change */
+.mech .sun,.mech .carrier,.mech .plOrbit,.mech .plSpin{will-change:transform;}
+.mech .yoke{will-change:transform;}
+
+/* ---------- 青色发光件（2026-10-28） ----------
+   上一版整个齿轮箱是一块黑铁，看着像个塑料模型。加了三种光：
+     ① 装配环：内齿圈里一圈断续的弧，慢慢转，像在自检；
+     ② 四枚指示灯：错拍闪，一亮一灭；
+     ③ 拨叉两端的能量槽：插销一退到位就亮（1.5s），"解锁完成"的信号。
+   三个都只在 .play 之后亮 —— 待机时全暗，门一开才通电。 */
+.mech .glowRing{transform-box:view-box;transform-origin:180px 148px;opacity:.18;}
+/* 蓝光圈的亮起时机 1.15s → 0s（2026-10-29 第八版，用户要的）：
+   原来它等到 1.15s 才亮，那时销已经退完、门都快开了 —— 齿轮转了整整 0.85s
+   这圈还是灰的，"上电"这件事在画面上根本没人看见。
+   现在 **一上电（0s）就开始亮**，0.9s 拉到满，太阳轮 0.30s 才起转 ——
+   顺序是"先通电、后起动"，这才是机器的样子（原来反过来，先转半天才亮灯）。 */
+#scrTech.play .glowRing{animation:ringSpin 26s linear infinite, ringOn .9s ease 0s both;}
+@keyframes ringSpin{to{transform:rotate(360deg);}}
+@keyframes ringOn{from{opacity:.18}to{opacity:.92}}
+.mech .led{opacity:.18;}
+/* 四枚指示灯跟着主环一起上电（原来 1.2s，比主环还晚）—— 一开机就该是亮着的 */
+#scrTech.play .mech .led{animation:ledBlink 2.3s ease-in-out infinite, ringOn .6s ease .12s both;}
+#scrTech.play .mech .led.l1{animation-delay:0s,.55s;}
+#scrTech.play .mech .led.l2{animation-delay:.62s,.7s;}
+#scrTech.play .mech .led.l3{animation-delay:1.15s,.85s;}
+@keyframes ledBlink{0%,100%{opacity:.38} 42%{opacity:1} 58%{opacity:.55} 70%{opacity:.95}}
+.mech .slotL,.mech .slotR{opacity:0;}
+#scrTech.play .mech .slotL,#scrTech.play .mech .slotR{animation:slotOn .45s ease 1.52s both;}
+@keyframes slotOn{from{opacity:0}to{opacity:1}}
+
+/* 门缝下方、下门顶上的两个锁耳：销孔正对插销。
+   耳高 30、孔径 13，插销(14 宽)刚好穿过；销一抽走，上下门才能分。 */
+.ear{
+  /* top 16→8、高 40→34（2026-10-29 第八版）：锁耳要整个**插进**导向套的槽里，
+     耳越靠上，套就能做得越短、退到位时整套越容易缩进机壳下沿（262）里面。
+     8 CSS 是下限：再往上耳顶（268.9）就要撞上门缝那条 9px 的裂缝了。 */
+  position:absolute;top:8px;width:34px;height:34px;z-index:3;
+  border-radius:0 0 6px 6px;
+  background:linear-gradient(180deg,#5B7189 0%,#31414F 30%,#18232D 100%);
+  box-shadow:inset 0 1px 0 rgba(205,235,255,.55),inset 0 -1px 0 rgba(0,0,0,.75),
+             0 2px 10px rgba(0,0,0,.7);
+  /* 销孔要"真的挖穿"（2026-10-28 第六版）。
+     试过两种假做法，都不成立：
+       ① 孔画成实心黑圆 → 销插着时孔还露着，像"销插在座上、底下另开个洞"；
+       ② 孔先隐藏、开锁后再淡入 → 逻辑通了，但关门时看不出销是穿在孔里的。
+     真做法：用 mask 把孔挖空。锁耳在 z5（销前面），挖空之后
+     孔里透出来的就是下面 z4 的插销 —— 销穿过孔这件事不用解释，
+     孔边上那 2.5px 的缝自己也说明白了。销拔走以后孔里自然是门板，还是同一个孔。 */
+  /* 孔的净宽（2026-10-29 第七版）：原来挖穿直径只有 14.4，而销在 324 视口下渲染宽 12.6 ——
+     两边合计才 1.8px，等于塞死，"孔不够宽、没空间"就是这么来的（用户直接指出）。
+     现在挖穿 19、销 14，每边留 2.5，孔壁再给 3px 渐变当暗面。 */
+  -webkit-mask-image:radial-gradient(circle at 50% 52%,transparent 0 9.5px,rgba(0,0,0,.45) 10.6px,#000 12.8px);
+  mask-image:radial-gradient(circle at 50% 52%,transparent 0 9.5px,rgba(0,0,0,.45) 10.6px,#000 12.8px);
+}
+.ear::after{ /* 孔的口沿：只留外圈亮边。
+   ⚠ 千万别在这里加 inset 阴影 —— 孔加 5px 内阴影，等于把孔整个涂黑，
+     销透不过来，又变回"一个黑洞"（2026-10-28 踩过）。孔壁的暗面交给上面 mask 的渐变。
+   尺寸必须 ≥ mask 的挖穿直径（19），否则亮圈画在孔外面，看着像"厚壁小洞"。 */
+  content:'';position:absolute;left:50%;top:52%;width:21px;height:21px;margin:-10.5px 0 0 -10.5px;
+  border-radius:50%;
+  box-shadow:0 0 0 1.2px rgba(174,214,250,.34);
+}
+/* 锁耳必须和插销同 x。
+   ⚠ 不能写固定 px（原来是 61/187，按 360 宽手算的）：插销在 SVG 里跟着 .mech 一起缩放
+   （mech 宽 = 视口的 100%，实际渲染是 325.9 而不是 360），屏幕一窄就错开。
+   实测 360 宽错 3px、324 宽错 9px —— 就是"销没对准孔"的来源。
+   现在改成 mech 的坐标系：插销中心在 viewBox 的 117 / 243，
+   相对 360 宽是 -17.5% / +17.5%，于是 32.5% / 67.5%，减半个耳宽。 */
+.ear.l{left:calc(32.5% - 17px);}
+.ear.r{left:calc(67.5% - 17px);}
+
+/* 锁耳层（2026-10-28 第六版）：高度和贴着底的方式完全等于 .hatch.down，
+   这样 hatchDownSlide 的 translateY(100%) 可以直接复用，位移量和下门逐像素一致，
+   不用另写一套 px 关键帧（写了就得跟着视口高度走，迟早对不上）。
+   z-index 必须高于 .lock-layer(4)：插销要"插进"孔里，而不是压在孔上。
+   ⚠ left/right 用 0 而不是 36：上面的 32.5%/67.5% 是相对整个门的宽度算的。 */
+.ear-layer{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:5;pointer-events:none;  will-change:transform;   /* 跟着门扇平移，且带 mask 挖孔 —— 不提升的话每帧重算遮罩（2026-10-29） */
+}
+#scrTech.play .ear-layer{animation:hatchDownSlide 1.42s cubic-bezier(.36,.02,.40,1) 1.24s both;}
+
+/* ---------- HUD：四角数据 + 顶部自检 ---------- */
+.hud{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:6.5px;letter-spacing:1.5px;color:rgba(126,186,226,.40);
+}
+.hud span{position:absolute;opacity:0;white-space:nowrap;}
+.hud .l1{left:14px;top:42px;}
+.hud .l2{right:14px;top:42px;text-align:right;}
+.hud .l3{left:14px;bottom:42px;}
+.hud .l4{right:14px;bottom:42px;text-align:right;}
+.boot{
+  position:absolute;left:0;right:0;top:46px;z-index:8;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:7.5px;letter-spacing:3.4px;color:rgba(140,200,240,0);
+}
+
+/* 科技版文案 */
+.tech-title{
+  position:absolute;left:0;right:0;top:31%;z-index:9;text-align:center;
+  opacity:0;transform:translateY(16px);
+  /* 先建合成层：`.zi` 带 22px + 60px 两层 text-shadow，不提升的话
+     标题一移动就等于每帧重画一遍带大阴影的文字。 */
+  will-change:transform,opacity;
+}
+.tech-title .zi{
+  font-size:44px;letter-spacing:9px;text-indent:9px;font-weight:600;
+  color:#EAF7FF;text-shadow:0 0 22px rgba(79,216,255,.85),0 0 60px rgba(47,127,209,.6);
+}
+.tech-title .en{
+  margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:9.5px;letter-spacing:4.4px;color:rgba(120,200,240,.78);
+}
+.tech-title .bar{
+  margin:16px auto 0;width:86px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(79,216,255,.9),transparent);
+}
+
+/* 气雾粒子 */
+.vapor{position:absolute;left:50%;top:50%;z-index:7;width:0;height:0;pointer-events:none;}
+.vapor i{
+  position:absolute;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle,rgba(170,225,250,.30),rgba(110,190,235,.10) 55%,transparent 72%);
+  /* 去掉 blur(6px)（2026-10-29）：14 颗气雾同时在动，每颗都单独开一次高斯模糊；
+     而它的径向渐变到 72% 就已经透明，本来就是软边，模糊看不出来、只是白烧 GPU。 */
+  opacity:0;
+}
+/* 门缝爆光：门推到三成时，缝里的光炸出来把整屏短暂过曝一下。
+   这是"里面真的有东西"的唯一证据 —— 没有这股光，门开就是一片黑。 */
+.burst{
+  position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,
+    #FFFFFF 0%, rgba(226,248,255,.92) 14%, rgba(120,214,255,.45) 36%, rgba(47,127,209,0) 66%);
+  mix-blend-mode:screen;
+}
+
+/*#MOCK_START#*/
+/* ================================================================
+   首页模拟层：开屏动画淡出之后露出来的东西
+   —— 动画的最后一帧必须和首页同一个色温，否则淡出时会"闪一下白"。
+   浅色主题的竹门落在米色纸上，深色主题的机甲门落在近黑上。
+   ================================================================ */
+.home-mock{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  transition:background .3s ease;
+  font-family:inherit;
+}
+.home-mock{background:#F7F1E5;}
+.home-mock .hm-body{position:absolute;inset:0;}
+.home-mock .hm-title{
+  position:absolute;left:0;right:0;top:14px;text-align:center;
+  font-size:13px;font-weight:600;color:#5E5344;letter-spacing:.5px;
+}
+.home-mock .hm-card{
+  position:absolute;left:14px;right:14px;top:64px;
+  border-radius:15px;padding:22px 17px 14px;
+  background:#FFFCF4;border:1px solid #E6DAC0;
+  box-shadow:0 1px 2px rgba(90,70,40,.05);
+}
+.home-mock .hm-eyebrow{font-size:11px;letter-spacing:2px;color:#A2947B;font-weight:600;}
+.home-mock .hm-num{
+  margin-top:8px;font-size:46px;line-height:1;font-weight:700;color:#3F3527;letter-spacing:-2px;
+}
+.home-mock .hm-num span{font-size:12px;font-weight:400;letter-spacing:0;color:#9C917E;margin-left:5px;}
+.home-mock .hm-sub{margin-top:6px;font-size:11.5px;color:#9C917E;}
+.home-mock .hm-rows{margin-top:16px;}
+.home-mock .hm-rows div{
+  display:flex;align-items:center;gap:8px;padding:9px 0;font-size:12.5px;color:#5F5443;
+  border-top:1px dashed #EDE3CC;
+}
+.home-mock .hm-rows div:first-child{border-top:none;}
+.home-mock .hm-rows i{width:7px;height:7px;border-radius:50%;background:#D9A441;flex:none;}
+.home-mock .hm-rows div:nth-child(2) i{background:#4E8FD6;}
+.home-mock .hm-rows div:nth-child(3) i{background:#C06A4E;}
+.home-mock .hm-rows b{margin-left:auto;font-size:14px;color:#3F3527;font-variant-numeric:tabular-nums;}
+.home-mock .hm-bar{flex:1;height:9px;margin-left:6px;display:flex;gap:4px;}
+.home-mock .hm-bar u{flex:1;height:9px;background:#EEE4CC;transform:skewX(-17deg);border-radius:1.5px;}
+.home-mock .hm-bar u.on{background:#C9A24A;}
+.home-mock .hm-btn{
+  margin-top:14px;height:46px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;color:#FFF8EA;
+  background:linear-gradient(180deg,#C9843A,#B4702C);
+  box-shadow:0 5px 16px rgba(180,112,44,.28);
+}
+.home-mock .hm-early{
+  margin-top:10px;text-align:center;font-size:11.5px;font-weight:600;
+  color:#B4702C;opacity:.42;
+}
+.home-mock .hm-deco{
+  position:absolute;left:0;right:0;top:392px;bottom:56px;
+  background:radial-gradient(ellipse at 50% 78%,rgba(120,140,150,.35),transparent 68%),
+             linear-gradient(180deg,transparent,#E8E2D4 70%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);
+  mask-image:linear-gradient(180deg,transparent,#000 26%);
+}
+.home-mock.dark .hm-early{color:#D6A268;}
+.home-mock.dark .hm-deco{
+  background:radial-gradient(ellipse at 50% 74%,rgba(70,120,160,.34),transparent 66%),
+             linear-gradient(180deg,transparent,#0C1016 72%);
+}
+.home-mock .hm-foot{
+  position:absolute;left:0;right:0;bottom:70px;text-align:center;
+  font-size:11px;color:#A2947B;letter-spacing:.3px;
+}
+.home-mock .hm-tabs{
+  position:absolute;left:0;right:0;bottom:0;height:56px;
+  display:flex;align-items:center;justify-content:space-around;
+  font-size:10px;color:#8A8172;background:#FBF6EA;border-top:1px solid #EADFC8;
+}
+
+/* ---- 深色主题的同款 ---- */
+.home-mock.dark{background:#12161C;}
+.home-mock.dark .hm-title{color:#C9C3B6;}
+.home-mock.dark .hm-card{background:#1A2028;border-color:#2B3440;box-shadow:none;}
+.home-mock.dark .hm-eyebrow{color:#6E7684;}
+.home-mock.dark .hm-num{color:#EDE7DB;}
+.home-mock.dark .hm-num span{color:#8B8578;}
+.home-mock.dark .hm-sub{color:#8B8578;}
+.home-mock.dark .hm-rows div{color:#B8B2A6;border-top-color:#2B3440;}
+.home-mock.dark .hm-rows b{color:#EDE7DB;}
+.home-mock.dark .hm-bar u{background:#2A323D;}
+.home-mock.dark .hm-bar u.on{background:#D6A268;}
+.home-mock.dark .hm-btn{background:linear-gradient(180deg,#3C7FBF,#2F6AA3);color:#EAF3FF;}
+.home-mock.dark .hm-foot{color:#6E7684;}
+.home-mock.dark .hm-tabs{background:#151A21;border-top-color:#242B36;color:#7A8392;}
+
+/*#MOCK_END#*/
+/* 动画结束 → 淡出，露出首页 */
+.screen.faded{opacity:0;transition:opacity .42s ease;}
+
+/* 暗角：四周压暗，眼睛自然收在中间的核心上 */
+.vig{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 34%,rgba(0,0,0,.5) 96%);
+}
+
+/* 扫描线 */
+.scanline{
+  /* top:0 固定，扫描靠 transform 走（原来是 top:-10%→100% 的动画，
+     top 是布局属性，每帧都要重算几何 —— 机械版掉帧的一处，2026-10-29 改）。 */
+  position:absolute;left:0;right:0;top:0;height:120px;z-index:9;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(79,216,255,.13),transparent);
+  will-change:transform;
+}
+
+/* ================================================================
+   动画运行时序（全部通过 .play 一次性触发）
+   ================================================================ */
+
+/* ---- 竹门 ---- */
+/* ⚠ 父级不要给 .leaves 加 filter / opacity / transform：
+   父级一旦有这些属性，子元素的 preserve-3d 会被强制扁平化，
+   rotateY 退化成水平压缩，两扇门会在开门瞬间直接消失（2026-10-28 踩过）。 */
+@keyframes inkDoorShow{ from{opacity:0;} to{opacity:1;} }
+/* 向内开：正角 = 门缝那条边往屏幕里退。
+   曲线是"沉门"的走法 —— 起手慢（要推动整扇实木）、中段最顺、末端撞到门吸再回弹 2°。
+   旧的 openL 是匀速向外翻，像两片纸，所以没有分量。 */
+/* 向内开：正角 = 门缝那条边往屏幕里退。
+   ⚠ 这里只能有「起点 + 终点」两个关键帧，中间一律不许打点：
+   上一版在 88% 打到 72.5° 再回 69.2°，落到眼睛里就是"开着开着停一下又弹回来"
+   （用户 2026-10-28 直接点出来的）。门的重量感交给曲线，不交给折返。
+
+   角度 71° → 88°（2026-10-28 第五版）：用户「门要完全敞开，不要半遮半掩」。
+   71° 时每侧门扇还盖住约 53px 门洞，看着像只开了一半。
+   ⚠ 不要写 90°：正反两面正好侧对镜头，backface-visibility 会把它们全抹掉，
+     只剩 10px 切边，看着像"门凭空消失"。88° 留 2°，门板还能投影出 6px 的面
+     + 10px 切边 ≈ 16px，既能看出"这是敞开的门"，又不挡门洞。 */
+@keyframes openInL{ from{transform:rotateY(0deg);} to{transform:rotateY(88deg);} }
+@keyframes openInR{ from{transform:rotateY(0deg);} to{transform:rotateY(-88deg);} }
+@keyframes ringSwing{ 0%{transform:translate(-50%,-38%) rotate(0);} 30%{transform:translate(-50%,-38%) rotate(-16deg);} 62%{transform:translate(-50%,-38%) rotate(9deg);} 100%{transform:translate(-50%,-38%) rotate(0);} }
+/* ★ 2026-10-29：标题入场不再用 filter:blur（用户报「词记都显示不出来」）。
+   原因：动 filter 会让浏览器对**整段文字**每帧重新光栅化 + 重新做一次高斯模糊，
+   60fps×0.78s 全在不断重画，而且 `.zi` 自己还带 46px 的 text-shadow —— 手机上直接掉到个位数帧，
+   标题还没清晰就淡出了。改用 translateY + 轻微 scale（"从远处推近"的观感，观感差别很小），
+   全程只有 transform / opacity，走合成层，主线程再忙也不影响。 */
+@keyframes titleUp{
+  from{opacity:0;transform:translate3d(0,16px,0) scale(.985);}
+  to  {opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes sealIn{ 0%{opacity:0;transform:scale(.6) rotate(-10deg);} 60%{opacity:1;transform:scale(1.08) rotate(-5deg);} 100%{opacity:1;transform:scale(1) rotate(-6deg);} }
+@keyframes flashIn{ 0%{opacity:0;} 18%{opacity:.85;} 100%{opacity:0;} }
+@keyframes dustFall{
+  0%{opacity:0;transform:translate3d(0,0,0);}
+  12%{opacity:.9;}
+  100%{opacity:0;transform:translate3d(var(--dx,10px),-140px,0);}
+}
+
+/* 竹门 3.42s 进首页。节拍（2026-10-28 第五版，用户要「门全开之后才看得见陈设」）：
+   0.05 画面亮 → 0.38/0.60 叩门 → 0.79 门闩 → 0.82 起开（1.34s 一气开到 90°，完全敞开）
+   → 2.16 门到墙 → 2.14 起室内陈设逐层亮起 → 2.26/2.34 梅、竹 → 2.20 标题 → 3.16 淡出。
+   ⚠ 顺序是硬要求：陈设和梅竹的 delay 必须 > 开门结束时间（0.82+1.34=2.16），
+     早一帧就会看见"门还没开、屋里东西已经摆在门口"。 */
+#scrInk.play .leaf{animation:inkDoorShow .55s ease-out .05s both;}
+#scrInk.play .leaf.l{animation:inkDoorShow .55s ease-out .05s both,
+                              openInL 1.34s cubic-bezier(.30,.58,.36,.99) .82s both;}
+#scrInk.play .leaf.r{animation:inkDoorShow .55s ease-out .05s both,
+                              openInR 1.34s cubic-bezier(.30,.58,.36,.99) .82s both;}
+#scrInk.play .ring-loop{animation:ringSwing .82s cubic-bezier(.36,.7,.3,1) .38s both;}
+/* 室内陈设：门到墙之后才开始显（错开三拍，别一起"啪"地冒出来） */
+/* ★ 2026-10-29 时间轴重排（用户：「装饰弹出的时机有点慢，都没怎么看清就结束了」）
+   旧账：room 2.14→2.86、plum 2.26→3.14、bamboo 2.34→3.22，而 3.44s 就淡出 ——
+   竹子只有 0.22s 是"完整显示"，印章（2.80→3.38）更惨，只剩 0.06s，几乎一闪而过。
+   现在：入场时长压到 0.52~0.58s（原本 0.72~0.88s，收尾那 30% 几乎不动，压了看不出来），
+   delay 只微调（仍严格晚于门全开的 2.16s），淡出挪到 4.00s —— 每层都留足 1.1s 以上给人看。 */
+#scrInk.play .deco-in .room{animation:decoIn .52s cubic-bezier(.25,.8,.3,1) 2.14s both;}
+#scrInk.play .deco-in .plum{animation:decoIn .58s cubic-bezier(.25,.8,.3,1) 2.22s both;}
+#scrInk.play .deco-in .bamboo{animation:decoIn .58s cubic-bezier(.25,.8,.3,1) 2.30s both;}
+@keyframes decoIn{
+  from{opacity:0;transform:translateY(7px) scale(.985);}
+  to  {opacity:1;transform:translateY(0) scale(1);}
+}
+#scrInk.play .ink-title{animation:titleUp .62s cubic-bezier(.2,.8,.25,1) 2.14s both;}
+/* 印章 2.80→2.52、0.58→0.46s：原来到 3.38 才落定、3.44 就淡出，等于没露过脸。 */
+#scrInk.play .ink-title .seal{animation:sealIn .46s cubic-bezier(.2,.9,.3,1) 2.52s both;}
+#scrInk.play .flash{animation:flashIn .80s ease-out 3.72s both;}
+
+/* ---- 机甲舱门 ---- */
+
+/* 太阳轮转 280°（0.78s）—— 驱动源，其余全是它的下游 */
+@keyframes sunTurn{ from{transform:rotate(0deg);} to{transform:rotate(260deg);} }
+/* 行星架 = 太阳轮 × Rs/(Rs+Rr) = 280×18/69 ≈ 73° */
+@keyframes carrierTurn{ from{transform:rotate(0deg);} to{transform:rotate(68deg);} }
+@keyframes plOrbit{ from{transform:rotate(0deg);} to{transform:rotate(68deg);} }
+/* 行星绝对自转 = 架转角 −（太阳轮−架）×Rs/Rp ≈ −73°（反着转，一眼能看出啮合） */
+@keyframes plSpin{ from{transform:rotate(0deg);} to{transform:rotate(-67.5deg);} }
+/* 拨叉上提量 = 66×(1−cosθ)，按 θ=0/17/34/51/68 打点，和行星架同步 */
+@keyframes yokeLift{
+  0%{transform:translateY(0);}
+  25%{transform:translateY(-2.9px);}
+  50%{transform:translateY(-11.3px);}
+  75%{transform:translateY(-24.5px);}
+  100%{transform:translateY(-41px);}
+}
+/* 闭合门缝：解锁后先淡出，别跟开门的缝抢 */
+@keyframes grooveOut{ 0%{opacity:1;} 45%{opacity:.45;} 100%{opacity:0;} }
+/* 门缝：从 0 裂到 9px，然后随门开而淡出 */
+@keyframes seamCrack{
+  0%{transform:translateY(-50%) scaleY(0);opacity:0;}
+  22%{transform:translateY(-50%) scaleY(.33);opacity:1;}
+  42%{transform:translateY(-50%) scaleY(1);opacity:1;}
+  100%{transform:translateY(-50%) scaleY(1);opacity:0;}
+}
+/* 液压推开：先"顶一下"（建压）→ 匀速推 76% → 撞进槽里回弹 3px。
+   ⚠ 中段必须是**一段**连续位移：拆成两三段会看出"开一半停一下"（2026-10-28 挨批）。 */
+@keyframes hatchUpSlide{
+  0%{transform:translateY(0);}
+  5%{transform:translateY(-4px);}
+  11%{transform:translateY(2px);}
+  16%{transform:translateY(-14px);}
+  92%{transform:translateY(-100%);}
+  96%{transform:translateY(-99.3%);}
+  100%{transform:translateY(-100%);}
+}
+@keyframes hatchDownSlide{
+  0%{transform:translateY(0);}
+  5%{transform:translateY(4px);}
+  11%{transform:translateY(-2px);}
+  16%{transform:translateY(14px);}
+  92%{transform:translateY(100%);}
+  96%{transform:translateY(99.3%);}
+  100%{transform:translateY(100%);}
+}
+/* 缸里那道油光往上跑 */
+/* 光爆：0 → 过曝 → 收 */
+@keyframes burstOut{
+  0%{opacity:0;transform:scale(.55);}
+  22%{opacity:.95;transform:scale(1.02);}
+  46%{opacity:.55;transform:scale(1.1);}
+  100%{opacity:0;transform:scale(1.25);}
+}
+/* 位移按父容器高度折算成 vh（父高 ≈ 100vh - 152px，top/bottom 各 76）：
+   起点 105%×H ≈ 105vh - 160px，终点 -45%×H ≈ -45vh + 68px。
+   油光是柔渐变，几像素误差看不出来。 */
+@keyframes oilRun{
+  0%{transform:translate3d(0,calc(105vh - 160px),0);opacity:0;}
+  16%{opacity:1;}
+  100%{transform:translate3d(0,calc(-45vh + 68px),0);opacity:0;}
+}
+/* 门后核心光炸开 */
+@keyframes coreBurst{
+  0%{opacity:0;transform:scale(.12);}
+  20%{opacity:1;transform:scale(1.55);}
+  100%{opacity:.85;transform:scale(1);}
+}
+/* HUD 淡入 */
+@keyframes hudIn{ from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:none;} }
+/* 同上：机械版标题原来带 blur(6px) 入场，加上 `.zi` 的 22px+60px 两层 text-shadow，
+   是「词记四个字根本看不清就没了」的直接原因。改成纯 transform + opacity。 */
+@keyframes techTitle{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.965);}
+  to  {opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes vaporUp{
+  0%{opacity:0;transform:translate(0,0) scale(.5);}
+  18%{opacity:.8;}
+  100%{opacity:0;transform:translate(var(--vx,0),var(--vy,-90px)) scale(1.7);}
+}
+@keyframes scan{
+  0%{opacity:0;transform:translate3d(0,-10vh,0);}
+  12%{opacity:1;}
+  100%{opacity:0;transform:translate3d(0,100vh,0);}
+}
+
+/* ① 上电 */
+#scrTech.play .hud span{animation:hudIn .55s ease both;}
+#scrTech.play .hud .l1{animation-delay:.05s;}
+#scrTech.play .hud .l2{animation-delay:.12s;}
+#scrTech.play .hud .l3{animation-delay:.19s;}
+#scrTech.play .hud .l4{animation-delay:.26s;}
+
+/* ② 传动：太阳轮 → 行星轮 → 行星架 → 拨叉 → 双插销，一条力路走到底。
+   全部同一个 delay / duration / 曲线，所以看着是"一组东西在动"，不是各转各的。 */
+#scrTech.play .sun{animation:sunTurn .95s cubic-bezier(.36,.10,.30,1) .30s both;}
+#scrTech.play .carrier{animation:carrierTurn .95s cubic-bezier(.36,.10,.30,1) .30s both;}
+#scrTech.play .plOrbit{animation:plOrbit .95s cubic-bezier(.36,.10,.30,1) .30s both;}
+#scrTech.play .plSpin{animation:plSpin .95s cubic-bezier(.36,.10,.30,1) .30s both;}
+#scrTech.play .yoke{animation:yokeLift .95s cubic-bezier(.36,.10,.30,1) .30s both;}
+
+/* ③ 销子退到位（1.06s）→ 门缝 + 泄压 + 开舱。
+   门一到位就直接淡出，中间不留空拍 —— 上一版停在 4.3s 就是因为这里拖了 1.2s。 */
+#scrTech.play .groove{animation:grooveOut .42s ease-out 1.18s both;}
+#scrTech.play .seam{animation:seamCrack .80s cubic-bezier(.3,.8,.3,1) 1.20s both;}
+#scrTech.play .hatch.up{animation:hatchUpSlide 1.42s cubic-bezier(.36,.02,.40,1) 1.24s both;}
+#scrTech.play .hatch.down{animation:hatchDownSlide 1.42s cubic-bezier(.36,.02,.40,1) 1.24s both;}
+/* ⚠ 锁层不能直接用 hatchUpSlide（2026-10-28 第六版修）。
+   百分比位移是相对"元素自身高度"算的：.hatch 高 50% 屏，.lock-layer 是 inset:0 高 100% 屏，
+   同一个 translateY(-100%) 一个走 370px、一个走 740px —— 齿轮箱会滑出门外两倍远，
+   和上扇门当场错开（这就是"开门时锁盘跟门脱节"）。这里把百分比全部减半，px 值照抄。 */
+#scrTech.play .lock-layer{animation:lockUpSlide 1.42s cubic-bezier(.36,.02,.40,1) 1.24s both;}
+@keyframes lockUpSlide{
+  0%{transform:translateY(0);}
+  5%{transform:translateY(-4px);}
+  11%{transform:translateY(2px);}
+  16%{transform:translateY(-14px);}
+  92%{transform:translateY(-50%);}
+  96%{transform:translateY(-49.65%);}
+  100%{transform:translateY(-50%);}
+}
+#scrTech.play .g-left .oil::after,
+#scrTech.play .g-right .oil::after{animation:oilRun 1.42s linear 1.28s both;}
+
+/* ④ 到位 + 收尾：标题在门还没停稳时就出来，衔接不空 */
+#scrTech.play .core-light{animation:coreBurst .95s cubic-bezier(.2,.8,.25,1) 1.72s both;}
+/* ★ 2026-10-29：标题 2.36→2.28 起、0.70→0.62s，配合淡出延到 4.00s，
+   完整可看时间从 0.38s 提到 1.10s（用户：「机械版词记根本显示不出来」）。 */
+#scrTech.play .tech-title{animation:techTitle .62s cubic-bezier(.2,.8,.25,1) 2.28s both;}
+#scrTech.play .burst{animation:burstOut 1.30s cubic-bezier(.2,.5,.3,1) 1.56s both;}
+#scrTech.play .scanline{animation:scan 1.45s linear 1.86s both;}
+
+.bar-ui{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:99;
+}
+@media (max-width:520px){ .bar-ui{bottom:14px;} }
+.bar-ui button{
+  appearance:none;border:1px solid rgba(255,255,255,.18);
+  background:rgba(28,30,36,.82);color:#E8EAEF;backdrop-filter:blur(10px);
+  font-size:12px;padding:8px 16px;border-radius:20px;cursor:pointer;
+  font-family:inherit;letter-spacing:.3px;transition:.18s;
+  white-space:nowrap;flex:0 0 auto;
+}
+.bar-ui button:hover{background:rgba(48,52,62,.92);border-color:rgba(255,255,255,.32);}
+.bar-ui button.on{background:#2F7FD1;border-color:#4A9AE8;color:#fff;}
+.bar-ui button.ghost{background:rgba(28,30,36,.6);}
+/* 浏览器默认禁掉自动播放：不点一下，动画再好看也是静音的。
+   用一层"轻触开始"挡住首帧，点完才播，声音就一定能出来。 */
+.tapstart{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,9,12,.96);color:#EDE7DB;cursor:pointer;
+  font-family:inherit;transition:opacity .45s ease;
+}
+.tapstart.gone{opacity:0;pointer-events:none;}
+.tapstart b{font-size:14px;letter-spacing:3px;font-weight:600;}
+.tapstart small{display:block;margin-top:10px;font-size:10.5px;letter-spacing:1.6px;color:rgba(237,231,219,.45);}
+.tapstart .ring{
+  width:64px;height:64px;margin:0 auto 22px;border-radius:50%;
+  border:1px solid rgba(237,231,219,.35);
+  box-shadow:0 0 0 0 rgba(237,231,219,.18);
+  animation:tapPulse 1.9s ease-out infinite;
+}
+@keyframes tapPulse{
+  0%{box-shadow:0 0 0 0 rgba(237,231,219,.20);}
+  70%{box-shadow:0 0 0 26px rgba(237,231,219,0);}
+  100%{box-shadow:0 0 0 0 rgba(237,231,219,0);}
+}
+/*#B#*/
+.hint{
+  position:fixed;left:50%;top:10px;transform:translateX(-50%);
+  font-size:11px;letter-spacing:.4px;color:rgba(255,255,255,.42);
+  font-family:inherit;z-index:99;white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<!--#H#-->
+<div id="stage">
+    <!--#MH#-->
+    <!-- 开屏动画淡出后露出的首页（模拟层，只为看衔接色温是否连续） -->
+    <div class="home-mock" id="homeMock">
+      <div class="hm-title">今日学习</div>
+      <div class="hm-card">
+        <div class="hm-eyebrow">10 月 28 日 · 星期三</div>
+        <div class="hm-num">51<span>词</span></div>
+        <div class="hm-sub">预计 12 分钟</div>
+        <div class="hm-rows">
+          <div><i></i>昨日遗留<b>20</b><span class="hm-bar"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u><u></u><u></u><u></u></span></div>
+          <div><i></i>今日新词<b>31</b><span class="hm-bar"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></span></div>
+          <div><i></i>到期复习<b>25</b><span class="hm-bar"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u><u></u><u></u></span></div>
+        </div>
+        <div class="hm-btn">开 始 学 习</div>
+        <div class="hm-early">提前复习 0 个未到点的词</div>
+      </div>
+      <div class="hm-deco"></div>
+      <div class="hm-foot">坚持 12 天 · 累计 480 词</div>
+      <div class="hm-tabs"><span>今日</span><span>全部单词</span><span>生词本</span><span>统计</span><span>设置</span></div>
+    </div>
+
+  <!-- ============ 浅色 · 竹门书院 ============ -->
+    <!--#/MH#-->
+  <section class="screen ink on" id="scrInk">
+    <div class="hall">
+      <div class="glow"></div>
+      <div class="lattice"></div>
+      <div class="beam"></div>
+      <div class="floor"></div>
+      <div class="pool"></div>
+      <div class="vig"></div>
+    </div>
+
+    <div class="ink-title">
+      <div class="zi">词　记</div>
+      <div class="sub">一 日 一 词 · 日 久 成 章</div>
+      <div class="seal">词<br>记</div>
+    </div>
+
+    <div class="dust" id="dustInk"></div>
+
+    <div class="leaves">
+      <div class="jamb"><i class="jl"></i><i class="jr"></i><i class="jt"></i><i class="jb"></i><i class="jshade"></i></div>
+      <div class="leaf l">
+        <div class="face front"><svg class="doorSvg" data-seed="7" viewBox="0 0 180 740" preserveAspectRatio="none"></svg></div>
+        <div class="face back"></div>
+        <i class="edge"></i>
+      </div>
+      <div class="leaf r">
+        <div class="face front">
+        <svg class="doorSvg" data-seed="23" viewBox="0 0 180 740" preserveAspectRatio="none"></svg>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 86 114">
+            <defs>
+              <radialGradient id="rgPlate" cx="36%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#EFD39B"/><stop offset="52%" stop-color="#B58A45"/>
+                <stop offset="100%" stop-color="#6E4F24"/>
+              </radialGradient>
+              <linearGradient id="rgLoop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F0D6A2"/><stop offset="45%" stop-color="#B78B46"/>
+                <stop offset="100%" stop-color="#7A5827"/>
+              </linearGradient>
+              <filter id="rgShadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3A2612" flood-opacity=".55"/>
+              </filter>
+            </defs>
+            <g filter="url(#rgShadow)">
+              <!-- 门环座：素面铜片 -->
+              <circle cx="43" cy="27" r="15.5" fill="url(#rgPlate)"/>
+              <circle cx="43" cy="27" r="15.5" fill="none" stroke="rgba(66,44,18,.6)" stroke-width="1.2"/>
+              <circle cx="43" cy="27" r="7.6" fill="none" stroke="rgba(255,244,214,.4)" stroke-width="1.3"/>
+              <rect x="39.8" y="39" width="6.4" height="8.5" rx="3.2" fill="#8A6327"/>
+              <!-- 铜环 -->
+              <circle cx="43" cy="68" r="25" fill="none" stroke="url(#rgLoop)" stroke-width="8"/>
+              <path d="M30 50 A25 25 0 0 1 43 43.2" fill="none" stroke="rgba(255,248,226,.85)"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        </div>
+        <div class="face back"></div>
+        <i class="edge"></i>
+      </div>
+    </div>
+
+    <!-- 门内陈设（z-index 6，压住门扇、被木框压住）。
+         门全开之后才逐层亮起 —— 见 CSS 里 decoIn 的 delay。
+         顺序：挂轴 → 书架 → 书桌/灯 在同一层 .room 里一次显完（它们是一个空间），
+         梅和竹再各晚一拍，像眼睛刚适应屋里的暗。 -->
+    <div class="deco-in">
+      <svg class="room" id="roomSvg" viewBox="0 0 360 740" preserveAspectRatio="none"></svg>
+      <svg class="plum" id="plumSvg" viewBox="0 0 238 250"></svg>
+      <svg class="bamboo" id="bambooSvg" viewBox="0 0 128 470"></svg>
+    </div>
+
+    <div class="frame">
+      <i class="f-top"></i><i class="f-bot"></i><i class="f-left"></i><i class="f-right"></i>
+    </div>
+    <div class="flash"></div>
+  </section>
+
+  <!-- ============ 深色 · 液压机甲舱门 ============ -->
+  <section class="screen tech" id="scrTech">
+    <div class="tech-bg"></div>
+    <div class="radar"></div>
+
+    <div class="interior">
+      <div class="halo h1"></div>
+      <div class="halo h2"></div>
+      <div class="halo h3"></div>
+      <div class="racks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="deck"></div>
+    </div>
+    <div class="core-light" id="coreLight"></div>
+
+    <!-- 两扇门：液压上下平移（不是旋转）。锁耳、锁座、锁盘各归其位 -->
+    <div class="hatch-stage">
+      <div class="hatch up" id="hatchUp">
+        <div class="panels">
+          <div class="armor"><span class="rivets"></span><span class="silk">WN-07 · ACCESS HATCH</span></div>
+          <div class="armor"><span class="rivets"></span><span class="vent"></span><span class="plate-tag"></span><span class="silk">SEAL 04 / UPPER</span></div>
+          <div class="armor"><span class="rivets"></span></div>
+        </div>
+        <div class="teeth"></div>
+        <div class="lockbase"></div>
+      </div>
+      <div class="hatch down" id="hatchDown">
+        <div class="panels">
+          <div class="armor"><span class="rivets"></span><span class="vent"></span><span class="caution"></span></div>
+          <div class="armor"><span class="rivets"></span></div>
+          <div class="armor"><span class="rivets"></span><span class="silk">HYDRAULIC · 18.4MPa</span></div>
+        </div>
+        <div class="teeth"></div>
+      </div>
+    </div>
+
+    <div class="groove" id="groove"></div>
+    <div class="seam" id="seam"></div>
+
+    <!-- 中央齿轮箱：整组零件第一帧就在位，太阳轮转 → 行星架 → 拨叉 → 双插销 -->
+    <div class="lock-layer" id="lockLayer">
+      <div class="mech" id="mech"><svg viewBox="0 0 360 320" id="mechSvg"></svg></div>
+    </div>
+
+    <!-- 锁耳单独一层（2026-10-28 第六版）。
+         原来它在 .hatch.down 里（z3），而齿轮箱是 z4 —— 两根插销于是"盖住"了
+         锁耳的孔：看着不是"销插进孔里"，是两根柱子贴在整张图上。
+         现在本层 z5、几何和 .hatch.down 完全一样，动画也照抄，
+         所以它跟着下门一起滑，位置外观一个像素都不变，只是跑到销前面去了。 -->
+    <div class="ear-layer" id="earLayer">
+      <div class="ear l"></div>
+      <div class="ear r"></div>
+    </div>
+
+    <!-- 门框永远压在最上层，门扇看着像"嵌在框里" -->
+    <div class="gantry">
+      <i class="g-top"></i><i class="g-bot"></i>
+      <i class="g-left"><span class="oil"></span></i>
+      <i class="g-right"><span class="oil"></span></i>
+    </div>
+    <!-- 开舱后亮起的门框灯条（芯片走线风格） -->
+    <div class="framelights">
+      <i class="ft"></i><i class="fb"></i><i class="fl"></i><i class="fr"></i>
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <!-- 从主干分叉出去的短引线：没有它们这圈灯就是个闭合矩形，像网页边框；
+           有了才是"一条总线带几个支路"的板子 -->
+      <i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="t t4"></i>
+    </div>
+    <span class="scr" style="left:9px;top:9px;"></span>
+    <span class="scr" style="right:9px;top:9px;"></span>
+    <span class="scr" style="left:9px;bottom:9px;"></span>
+    <span class="scr" style="right:9px;bottom:9px;"></span>
+    <div class="vig"></div>
+
+    <div class="hud">
+      <span class="l1">SYS · WORDNOTE</span>
+      <span class="l2">BUILD 8.22</span>
+      <span class="l3">CORE · A4</span>
+      <span class="l4" id="prs">18.4 MPa</span>
+    </div>
+    <div class="boot" id="boot">INITIALIZING</div>
+
+    <div class="vapor" id="vapor"></div>
+    <div class="scanline"></div>
+
+    <div class="tech-title">
+      <div class="zi">词　记</div>
+      <div class="en">ACCESS GRANTED</div>
+      <div class="bar"></div>
+    </div>
+  </section>
+</div>
+
+<div class="tapstart" id="tapStart">
+  <div style="text-align:center">
+    <div class="ring"></div>
+    <b>轻 触 屏 幕</b>
+    <small>开启声音 · 播放开屏动画</small>
+  </div>
+</div>
+
+<!--#/H#-->
+<div class="bar-ui">
+  <button id="btnInk" class="on">竹门</button>
+  <button id="btnTech" class="ghost">机甲</button>
+  <button id="btnPlay">重播</button>
+  <button id="btnMute" class="ghost">声音</button>
+</div>
+<div class="hint">浅色主题 → 竹门　·　深色主题 → 机甲门　·　动画结束淡出即首页</div>
+
+<!-- 采样音效包（mp3 → base64）。由 `改进/_build_demo_audio.py` 生成，不入库。
+     ⚠ 只能走 <script src>，不能 fetch：双击打开时 file:// 的 fetch 会被 CORS 拦死，
+       经典 script 标签在 file:// 下是允许的。
+     文件不在时（比如换了机器没重跑脚本）下面的合成音效会自动兜底，不报错。 -->
+<script src="音效素材/demo_pack.js"></script>
+<script>
+//#J#
+/* ================================================================
+   竹门：用 SVG 逐根画竹子
+   为什么不用 CSS 渐变：repeating-linear-gradient 画出来是等距竖条，
+   像卷帘门/格栅；真竹子要「每根粗细明暗不同 + 竹节高度错落」才像。
+   ================================================================ */
+function buildDoors(){
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 180, H = 740;
+  /* 固定种子的伪随机：每次刷新门上的竹节位置都一样，不会看起来在抖 */
+  function rnd(seed){
+    let s = (seed >>> 0) || 1;
+    return () => (s = (s * 1664525 + 1013904223) >>> 0, s / 4294967296);
+  }
+  /* 老竹门不是新竹席那种亮黄：整体压暗、偏褐，再掺几根发青的陈竹 */
+  const PAL = [
+    ['#6B5124','#B69B67','#A48951','#8A6C36','#5E4419'],
+    ['#665024','#AE9462','#9C8149','#82632F','#584017'],
+    ['#705628','#BDA474','#AC9058','#92733B','#62481A'],
+    ['#614B20','#A88E5C','#977C45','#7E5F2B','#523B13'],
+    /* 陈年老竹：灰绿、低饱和，只掺 8%，多了像荧光笔 */
+    ['#4B4A34','#7E7C5E','#6E6C50','#5C5A42','#403F2C']
+  ];
+  document.querySelectorAll('.doorSvg').forEach(svg => {
+    const id = svg.dataset.seed;
+    const r = rnd(+id || 1);
+    let defs = '<defs>';
+    PAL.forEach((p, i) => {
+      defs += '<linearGradient id="bg' + id + i + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="' + p[0] + '"/>' +
+        '<stop offset=".2" stop-color="' + p[1] + '"/>' +
+        '<stop offset=".48" stop-color="' + p[2] + '"/>' +
+        '<stop offset=".76" stop-color="' + p[3] + '"/>' +
+        '<stop offset="1" stop-color="' + p[4] + '"/></linearGradient>';
+    });
+    defs += '<linearGradient id="sh' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#2E1D0A" stop-opacity=".44"/>' +
+      '<stop offset=".16" stop-color="#2E1D0A" stop-opacity="0"/>' +
+      '<stop offset=".8" stop-color="#2E1D0A" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#2E1D0A" stop-opacity=".36"/></linearGradient></defs>';
+
+    let g = '';
+    const SW = 12, n = Math.ceil(W / SW);
+    for(let i = 0; i < n; i++){
+      const x = i * SW;
+      /* 陈竹按固定间隔掺（i % 9 === 4）：随机抽样会连着出两三根，像打了块补丁 */
+      const pi = (i % 9 === 4) ? 4 : Math.floor(r() * 4);
+      g += '<rect x="' + x + '" y="0" width="' + (SW + 0.6) + '" height="' + H +
+           '" fill="url(#bg' + id + pi + ')"/>';
+      /* 竹节：一根竹竿上 5~8 道，高度错开；每道一条暗线 + 一条高光 */
+      let y = 20 + r() * 76;
+      while(y < H - 8){
+        const a = y.toFixed(1), b = (y + 2).toFixed(1), c = (y + 4.4).toFixed(1);
+        const mid = (x + SW / 2).toFixed(1), x2 = (x + SW + 0.4).toFixed(1);
+        g += '<path d="M' + x + ',' + b + ' Q' + mid + ',' + (y - 1.2).toFixed(1) + ' ' + x2 + ',' + b +
+             '" fill="none" stroke="#6B4C21" stroke-width="1.5" opacity=".5"/>' +
+             '<path d="M' + x + ',' + c + ' Q' + mid + ',' + (y + 1.6).toFixed(1) + ' ' + x2 + ',' + c +
+             '" fill="none" stroke="#F5E4BC" stroke-width="1" opacity=".32"/>';
+        y += 88 + r() * 84;
+      }
+    }
+    /* 两道横档 */
+    const rail = (yy, hh) =>
+      '<rect x="0" y="' + yy + '" width="' + W + '" height="' + hh + '" fill="#5A4020"/>' +
+      '<rect x="0" y="' + yy + '" width="' + W + '" height="2" fill="#8B6737" opacity=".75"/>' +
+      '<rect x="0" y="' + (yy + hh - 2) + '" width="' + W + '" height="2" fill="#31200C" opacity=".7"/>';
+    g += rail(58, 15) + rail(H - 98, 15);
+    /* 门板木框（stroke 一半在框外，被 overflow 裁掉，实际露 11px） */
+    g += '<rect x="0" y="0" width="' + W + '" height="' + H +
+         '" fill="none" stroke="#4C3414" stroke-width="22"/>' +
+         '<rect x="11" y="11" width="' + (W - 22) + '" height="' + (H - 22) +
+         '" fill="none" stroke="#7C5A2A" stroke-width="2" opacity=".5"/>';
+    /* 整体上下压暗，避免上下边发白 */
+    g += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#sh' + id + ')"/>';
+    svg.innerHTML = defs + g;
+  });
+}
+buildDoors();
+
+/* ================================================================
+   室内陈设（2026-10-28 第五版）
+   用户：「门里增加书桌等陈设类装饰」。
+   全部线稿现画，不引图 —— 位图在四套主题里没法跟着暖光变色：
+     · 后墙挂轴：一幅远山，上下两根轴头，右下角一枚朱印；
+     · 左墙书架：三层，书脊宽窄高低都不一样（等宽等高立刻像瓷砖）；
+     · 书桌：桌面带一点透视（后沿比前沿窄），桌腿 + 横枨，桌上书堆/砚/笔筒；
+     · 烛灯：整屋唯一的暖光源，靠一圈 radial 光晕把"这是屋里"说清楚。
+   坐标直接按 360×740 画（和舞台同一套坐标），不用换算。
+   ================================================================ */
+function buildInkRoom(){
+  const svg = document.getElementById('roomSvg');
+  if(!svg) return;
+  const L = 'rgba(62,42,18,';          /* 线稿主色：墨褐，靠不透明度分层 */
+
+  let h = '<defs><radialGradient id="lampGlow">' +
+    '<stop offset="0%" stop-color="rgba(255,234,176,.66)"/>' +
+    '<stop offset="42%" stop-color="rgba(255,214,132,.22)"/>' +
+    '<stop offset="100%" stop-color="rgba(255,200,110,0)"/>' +
+  '</radialGradient></defs>';
+
+  /* ---- 后墙挂轴（居中，正好落在标题上方，不跟「词 记」打架） ----
+     画心不要画成两座三角：三角一眼就是"图标"。真水墨是一层层压过去的，
+     越远越淡、越近越实，所以这里叠三道脊线 + 一条水线。 */
+  h += '<g>' +
+    '<rect x="134" y="82" width="96" height="8" rx="4" fill="' + L + '.70)"/>' +
+    '<rect x="140" y="88" width="84" height="140" fill="rgba(242,230,204,.50)"/>' +
+    '<rect x="140" y="88" width="84" height="140" fill="none" stroke="' + L + '.38)" stroke-width="1.3"/>' +
+    '<path d="M140 211 C150 197 158 190 168 194 C176 197 182 206 190 203 C198 200 208 196 218 205 L224 211 Z" fill="' + L + '.13)"/>' +
+    '<path d="M140 218 C152 208 162 202 172 206 C182 210 190 214 200 209 C208 205 216 210 224 217 Z" fill="' + L + '.19)"/>' +
+    '<path d="M142 221 C158 218 176 222 192 219 C204 217 214 220 222 219" stroke="' + L + '.15)" stroke-width=".9" fill="none"/>' +
+    '<rect x="200" y="206" width="9" height="9" rx="1.4" fill="rgba(168,52,36,.42)"/>' +
+  '</g>';
+
+  /* ---- 左墙书架 ---- */
+  h += '<g>' +
+    '<rect x="26" y="296" width="5" height="204" fill="' + L + '.52)"/>' +
+    '<rect x="90" y="296" width="5" height="204" fill="' + L + '.52)"/>' +
+    [296, 362, 428, 498].map(function(y){
+      return '<rect x="26" y="' + y + '" width="69" height="4" fill="' + L + '.56)"/>';
+    }).join('') +
+  '</g>';
+  /* 书脊：宽 4~7、顶高错开 6~16、深浅四档。
+     全用坐标算，不用 Math.random —— 重播必须一模一样，否则每次刷新书架都换一批书。 */
+  [[306, 358], [372, 424], [438, 494]].forEach(function(row, si){
+    let x = 32;
+    h += '<g>';
+    while (x < 86){
+      const w = 4 + ((x * 7 + si * 5) % 4);
+      const top = row[0] + 4 + ((x * 3 + si * 9) % 11);
+      const a = (0.34 + ((x + si * 3) % 4) * 0.09).toFixed(2);
+      h += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' +
+           (row[1] - top) + '" fill="' + L + a + ')"/>';
+      x += w + 1;
+    }
+    h += '</g>';
+  });
+
+  /* ---- 墙脚线：没有这道线，墙和地是一整块，纵深就废了 ---- */
+  h += '<path d="M18 512 H342" stroke="' + L + '.20)" stroke-width="1.2" fill="none"/>';
+
+  /* ---- 书桌 ---- */
+  h += '<g>' +
+    '<ellipse cx="146" cy="690" rx="104" ry="9" fill="' + L + '.16)"/>' +
+    '<path d="M56 546 L236 546 L244 561 L48 561 Z" fill="rgba(76,54,26,.62)"/>' +
+    '<path d="M56 546 L236 546 L236.6 549.4 L55.4 549.4 Z" fill="rgba(255,228,174,.34)"/>' +
+    '<rect x="48" y="561" width="196" height="9" fill="' + L + '.50)"/>' +
+    '<rect x="60" y="570" width="9" height="118" fill="' + L + '.52)"/>' +
+    '<rect x="223" y="570" width="9" height="118" fill="' + L + '.52)"/>' +
+    '<rect x="69" y="650" width="154" height="6" fill="' + L + '.38)"/>' +
+  '</g>';
+
+  /* ---- 桌上：书堆 / 砚 / 笔筒 ---- */
+  h += '<g>' +
+    '<rect x="150" y="534" width="54" height="12" fill="' + L + '.58)"/>' +
+    '<rect x="154" y="522" width="48" height="12" fill="rgba(76,54,26,.56)"/>' +
+    '<rect x="152" y="510" width="46" height="12" fill="' + L + '.60)"/>' +
+    '<rect x="152" y="510" width="46" height="2" fill="rgba(246,232,204,.34)"/>' +
+    '<rect x="154" y="522" width="48" height="2" fill="rgba(246,232,204,.26)"/>' +
+    '<ellipse cx="110" cy="543" rx="15" ry="4.6" fill="rgba(58,40,18,.44)"/>' +
+    '<ellipse cx="110" cy="541" rx="11" ry="2.8" fill="rgba(30,20,8,.42)"/>' +
+    '<line x1="216" y1="512" x2="211" y2="470" stroke="' + L + '.58)" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<line x1="222" y1="512" x2="224" y2="466" stroke="' + L + '.52)" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<line x1="228" y1="512" x2="234" y2="474" stroke="' + L + '.46)" stroke-width="2" stroke-linecap="round"/>' +
+    '<rect x="210" y="506" width="24" height="41" rx="3" fill="' + L + '.62)"/>' +
+    '<rect x="210" y="506" width="6" height="41" rx="3" fill="rgba(255,228,174,.18)"/>' +
+  '</g>';
+
+  /* ---- 烛灯：先铺光晕再压灯身，光才像从灯里出来的，而不是糊在灯上 ---- */
+  h += '<g>' +
+    '<circle cx="78" cy="482" r="62" fill="url(#lampGlow)"/>' +
+    '<ellipse cx="78" cy="546" rx="13" ry="3.2" fill="' + L + '.46)"/>' +
+    '<rect x="75" y="508" width="6" height="38" fill="' + L + '.54)"/>' +
+    '<rect x="72" y="484" width="12" height="26" rx="2" fill="rgba(248,236,208,.82)"/>' +
+    '<rect x="72" y="484" width="4.5" height="26" rx="2" fill="rgba(255,252,238,.55)"/>' +
+    '<ellipse cx="78" cy="477" rx="3.6" ry="7.4" fill="rgba(255,226,150,.92)"/>' +
+    '<ellipse cx="78" cy="479" rx="1.7" ry="4" fill="rgba(255,255,244,1)"/>' +
+  '</g>';
+
+  svg.innerHTML = h;
+}
+buildInkRoom();
+
+/* ================================================================
+   门内陈设：梅 + 竹（2026-10-28）
+   用户原话「开门那个画面不够高级，背景加些梅花竹子」。所以不是贴两张素材：
+     · 梅枝必须是「折」的 —— 梅枝硬，用贝塞尔画成有棱角的折线才像树枝，
+       画成平滑弧线立刻变成柳条；
+     · 梅花五瓣，瓣要往里收（尖端朝外），花心两点：深红蕊 + 一点高光；
+     · 竹竿一节一节（节处略粗一圈），叶子是两头尖的梭形，三片一组朝一边垂。
+   全部用半透明的墨色，交给 .deco-in 的模糊和 .hall 的暖光去"融"，不描边不上色。
+   ================================================================ */
+function buildInkDeco(){
+  /* ---- 梅 ---- */
+  const plum = document.getElementById('plumSvg');
+  if(plum){
+    /* 主干一条（粗）+ 三根分枝（细）。坐标是照着 238×250 的框手摆的，
+       花点全部落在枝上，不能飘在半空 —— 飘一朵整枝就假了。 */
+    const B = [
+      ['M-8 42 C28 50 46 68 74 70 C98 72 110 88 140 86 C164 84 178 98 198 94', 5.4],
+      ['M74 70 C88 62 96 48 118 40', 2.4],
+      ['M140 86 C148 102 143 118 154 132', 2.2],
+      ['M112 80 C106 60 110 40 101 24', 2.0],
+      ['M46 60 C40 48 44 34 38 22', 1.8]
+    ];
+    let h = '';
+    B.forEach(([d, w]) => {
+      h += '<path d="' + d + '" fill="none" stroke="#43301C" stroke-width="' + w +
+           '" stroke-linecap="round" opacity=".88"/>';
+    });
+    const SPOT = [[74,70,.98],[118,40,.74],[154,132,.66],[101,24,.60],[46,60,.82],[198,94,.56],[140,86,.52]];
+    SPOT.forEach(([x, y, s]) => {
+      let petals = '';
+      for(let k = 0; k < 5; k++){
+        const a = -Math.PI/2 + k * Math.PI*2/5, deg = a * 180/Math.PI;
+        petals += '<ellipse cx="' + (Math.cos(a)*5.6).toFixed(2) + '" cy="' + (Math.sin(a)*5.6).toFixed(2) +
+          '" rx="4.8" ry="3.7" transform="rotate(' + (deg + 90).toFixed(1) + ')" fill="rgba(178,66,46,.80)"/>';
+      }
+      h += '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + petals +
+           '<circle r="1.9" fill="rgba(104,32,22,.72)"/>' +
+           '<circle r="1" fill="rgba(240,220,196,.62)"/></g>';
+    });
+    plum.innerHTML = h;
+  }
+
+  /* ---- 竹 ---- */
+  const bamboo = document.getElementById('bambooSvg');
+  if(bamboo){
+    /* 一竿竹 = 一串节。节与节之间留 3px 空隙，节处补一条略宽的横档，
+       远看就是"竹节"，近看也不是一根光溜溜的棍子。 */
+    const stalk = (x, top, bot, w, tilt) => {
+      let s = '<g transform="rotate(' + tilt + ' ' + x + ' ' + bot + ')">', y = bot;
+      while(y > top){
+        const t = Math.max(top, y - 76);
+        s += '<rect x="' + (x - w/2).toFixed(1) + '" y="' + t.toFixed(1) + '" width="' + w +
+             '" height="' + Math.max(1, y - t - 3).toFixed(1) + '" rx="' + (w/2).toFixed(1) +
+             '" fill="rgba(48,54,30,.80)"/>';
+        s += '<rect x="' + (x - w/2 - 1.3).toFixed(1) + '" y="' + (t - 3.4).toFixed(1) + '" width="' + (w + 2.6) +
+             '" height="3.4" rx="1.7" fill="rgba(36,42,24,.86)"/>';
+        y -= 79;
+      }
+      return s + '</g>';
+    };
+    /* 叶子：两头尖的梭形，绕根部转一个角度，三片一组朝同一边垂 */
+    const leaf = (x, y, len, ang) =>
+      '<path d="M0 0 C' + (len*.34).toFixed(1) + ' ' + (-len*.13).toFixed(1) + ' ' +
+      (len*.74).toFixed(1) + ' ' + (-len*.10).toFixed(1) + ' ' + len + ' 0 C' +
+      (len*.70).toFixed(1) + ' ' + (len*.15).toFixed(1) + ' ' + (len*.30).toFixed(1) + ' ' +
+      (len*.14).toFixed(1) + ' 0 0 Z" fill="rgba(44,50,30,.80)" transform="translate(' +
+      x + ' ' + y + ') rotate(' + ang + ')"/>';
+    bamboo.innerHTML =
+      stalk(44, 30, 470, 11, -1.5) +
+      stalk(86, 96, 470, 8, 2.2) +
+      leaf(44, 150, 62, -128) + leaf(44, 176, 54, -108) + leaf(44, 206, 46, -146) +
+      leaf(86, 232, 58, -122) + leaf(86, 258, 50, -98)  + leaf(86, 288, 42, -140) +
+      leaf(44, 330, 48, -118) + leaf(86, 372, 44, -132);
+  }
+}
+buildInkDeco();
+
+/* ================================================================
+   锁盘：齿形全部现场算（手写 16 齿的 path 必错，而且改齿数就废）
+   ro = 齿顶半径，ri = 齿根半径；ri > ro 时齿朝内（内齿圈就这么画）
+   ================================================================ */
+function gearD(cx, cy, ro, ri, n, phase){
+  const s = Math.PI * 2 / n, pts = [];
+  for(let i = 0; i < n; i++){
+    const a = i * s + (phase || 0);
+    [[ri, a], [ro, a + s * 0.16], [ro, a + s * 0.34], [ri, a + s * 0.50]].forEach(([r, ang]) => {
+      pts.push((cx + Math.cos(ang) * r).toFixed(2) + ' ' + (cy + Math.sin(ang) * r).toFixed(2));
+    });
+  }
+  return 'M' + pts.join(' L') + ' Z';
+}
+/* 内齿圈：外圆 + 内齿两条轮廓，fill-rule:evenodd 挖空中间。
+   ⚠ 只用 gearD 会填成一整块黑饼（把门缝、锁耳全糊住），必须挖空。 */
+function ringGearD(cx, cy, rOut, rTip, rRoot, n){
+  const c = 'M' + (cx - rOut) + ' ' + cy +
+            ' A' + rOut + ' ' + rOut + ' 0 1 0 ' + (cx + rOut) + ' ' + cy +
+            ' A' + rOut + ' ' + rOut + ' 0 1 0 ' + (cx - rOut) + ' ' + cy + ' Z';
+  return c + ' ' + gearD(cx, cy, rTip, rRoot, n, 0);
+}
+/* ================================================================
+   齿轮箱：整组画出来（不是几个漂亮零件拼的，是一条力路）
+   坐标见 CSS 注释：viewBox 360×320，y=260 是门缝。
+   ================================================================ */
+function buildMech(){
+  const svg = document.getElementById('mechSvg');
+  if(!svg) return;
+  /* 坐标系：viewBox 360×320，y=260 就是门缝（见 CSS 注释）。
+     ⚠ 不要给机壳挖圆窗 —— 试过，圆窗会把插销上收时的顶端切在窗沿上，
+     看着像插销半截悬空（2026-10-28）。齿轮直接露在壳面上，靠倒角/投影做厚度。 */
+  const CX = 180, CY = 148;
+  const RING = { out:82, tip:66, root:72, n:46 };
+  const SUN  = { out:19.5, root:15, n:12 };
+  const PL   = { out:28.5, root:24, n:17, orbit:44.5 };
+  /* 三枚行星摆在上半圈：下半圈要空出来给行星架的尾臂和偏心销 */
+  const ANG  = [30, 150, 270];
+
+  let planets = '';
+  ANG.forEach(a => {
+    const rad = a * Math.PI / 180;
+    const px = CX + Math.cos(rad) * PL.orbit;
+    const py = CY + Math.sin(rad) * PL.orbit;
+    planets +=
+      '<g class="plOrbit" style="transform-origin:' + CX + 'px ' + CY + 'px">' +
+        '<g class="plSpin" style="transform-origin:' + px.toFixed(2) + 'px ' + py.toFixed(2) + 'px">' +
+          '<path d="' + gearD(px, py, PL.out, PL.root, PL.n, 0) + '" fill="url(#mtGear)" stroke="rgba(6,11,17,.92)" stroke-width="1.2"/>' +
+          '<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="10" fill="rgba(5,9,14,.92)" stroke="rgba(150,200,240,.34)" stroke-width="1"/>' +
+          '<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="3.8" fill="#0A1119" stroke="rgba(170,215,250,.40)" stroke-width=".9"/>' +
+        '</g>' +
+      '</g>';
+  });
+
+  let arms = '';
+  ANG.forEach(a => {
+    arms += '<rect x="174" y="142" width="12" height="' + PL.orbit + '" rx="5" fill="url(#mtSteel)" ' +
+            'transform="rotate(' + a + ' ' + CX + ' ' + CY + ')" opacity=".95"/>';
+  });
+
+  /* 机壳螺栓：贴着壳边摆一圈（避开齿轮） */
+  let bolts = '';
+  [[62,56],[180,44],[298,56],[44,150],[316,150],[62,244],[298,244],[180,252]].forEach(([x,y]) => {
+    bolts += '<circle cx="' + x + '" cy="' + y + '" r="4.8" fill="#1A2531" stroke="rgba(150,200,240,.32)" stroke-width="1"/>' +
+             '<circle cx="' + x + '" cy="' + y + '" r="2.3" fill="#71899E" opacity=".9"/>' +
+             '<path d="M' + (x-2.4) + ' ' + y + ' h4.8" stroke="rgba(6,10,15,.85)" stroke-width="1.2"/>';
+  });
+
+  svg.innerHTML =
+    '<defs>' +
+      '<linearGradient id="mtPlate" x1="0" y1="0" x2="0.22" y2="1">' +
+        '<stop offset="0%" stop-color="#3A4A58"/><stop offset="34%" stop-color="#1B2530"/>' +
+        '<stop offset="100%" stop-color="#070C11"/></linearGradient>' +
+      '<linearGradient id="mtFrame" x1="0" y1="0" x2="0.2" y2="1">' +
+        '<stop offset="0%" stop-color="#46586A"/><stop offset="30%" stop-color="#222E3A"/>' +
+        '<stop offset="100%" stop-color="#0A0F15"/></linearGradient>' +
+      '<linearGradient id="mtSteel" x1="0" y1="0" x2="0.3" y2="1">' +
+        '<stop offset="0%" stop-color="#E4F1FC"/><stop offset="30%" stop-color="#93ACC2"/>' +
+        '<stop offset="72%" stop-color="#3E4F60"/><stop offset="100%" stop-color="#1A2531"/></linearGradient>' +
+      '<linearGradient id="mtGear" x1="0.2" y1="0" x2="0.8" y2="1">' +
+        '<stop offset="0%" stop-color="#5F778C"/><stop offset="48%" stop-color="#2A3846"/>' +
+        '<stop offset="100%" stop-color="#0F171F"/></linearGradient>' +
+      /* 插销的金属感用**横向**渐变（2026-10-29 第七版）。
+         原来是左上→右下（x2=0.35），等于一个"越往下越黑"的垂直过渡 ——
+         而销要看的那一段（穿进锁耳孔的部分）正好落在渐变的 76%~100%，
+         也就是最暗的两档（#2E3E4D → #131C26），进孔之后跟孔里的暗底糊成一团，
+         看着就是"销到孔口就没了"。横向渐变没有这个问题：上下一样亮，
+         左反射→左中高光→右暗面→右边缘反光，一根完整的圆柱，进孔也认得出来。 */
+      '<linearGradient id="mtRod" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#44586B"/><stop offset="13%" stop-color="#93ADC3"/>' +
+        '<stop offset="33%" stop-color="#CFE2F0"/><stop offset="60%" stop-color="#5E778C"/>' +
+        '<stop offset="86%" stop-color="#243141"/><stop offset="100%" stop-color="#3F5265"/></linearGradient>' +
+      '<radialGradient id="mtWell" cx="50%" cy="40%" r="62%">' +
+        '<stop offset="0%" stop-color="#0A1219"/><stop offset="100%" stop-color="#04070B"/></radialGradient>' +
+      '<filter id="mtShadow" x="-20%" y="-30%" width="140%" height="160%">' +
+        '<feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#000" flood-opacity=".72"/></filter>' +
+      /* 青光：叠两遍模糊再压回原图，手机上也能看出"这块是亮的"。
+         只给发光件用（环、槽、指示灯），金属件不许加 —— 一加整箱就糊了。 */
+      '<filter id="mtGlow" x="-70%" y="-70%" width="240%" height="240%">' +
+        '<feGaussianBlur stdDeviation="3.4" result="b"/>' +
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '</defs>' +
+
+    /* ① 机壳：一块厚板，四角圆、上沿一道亮棱、下沿压死 */
+    '<rect x="44" y="36" width="272" height="226" rx="15" fill="url(#mtPlate)"/>' +
+    '<rect x="44" y="36" width="272" height="226" rx="15" fill="none" stroke="rgba(0,0,0,.9)" stroke-width="2"/>' +
+    '<rect x="45.5" y="37.5" width="269" height="223" rx="14" fill="none" stroke="rgba(176,218,255,.16)" stroke-width="1.2"/>' +
+    '<rect x="50" y="42" width="260" height="214" rx="11" fill="url(#mtWell)"/>' +
+
+    /* ② 内齿圈（固定件）：行星轮咬在它里面，所以它必须是死的 */
+    '<circle cx="' + CX + '" cy="' + CY + '" r="90" fill="none" stroke="rgba(0,0,0,.85)" stroke-width="7"/>' +
+    '<path d="' + ringGearD(CX, CY, RING.out, RING.tip, RING.root, RING.n) + '" ' +
+      'fill="rgba(20,30,40,.98)" fill-rule="evenodd" stroke="rgba(138,198,240,.30)" stroke-width="1.2"/>' +
+    '<circle cx="' + CX + '" cy="' + CY + '" r="62" fill="rgba(4,8,12,.46)"/>' +
+
+    /* ②.5 青光装配环（2026-10-28 用户：不要全黑，加点蓝色发光体）。
+       画在内齿圈里侧、行星轮外面：一圈断续的弧 ＝ "这台机器在通电"，
+       断口是故意的 —— 整圈连续会变成霓虹灯圈，太塑料。 */
+    '<g class="glowRing" filter="url(#mtGlow)" opacity=".85">' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="57" fill="none" ' +
+        'stroke="rgba(120,230,255,.80)" stroke-width="1.7" ' +
+        'stroke-dasharray="26 15 8 15" stroke-linecap="round"/>' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="48" fill="none" ' +
+        'stroke="rgba(79,216,255,.34)" stroke-width="1"/>' +
+    '</g>' +
+    /* 四枚指示灯：环外四个方向，一亮一灭，钱花得最少、最像机器 */
+    [[180,66],[180,230],[98,148],[262,148]].map(([x,y],i) =>
+      '<circle class="led l' + i + '" cx="' + x + '" cy="' + y + '" r="3" ' +
+      'fill="#9BEBFF" filter="url(#mtGlow)"/>').join('') +
+
+    planets +
+
+    /* ③ 行星架（随动）：三条臂撑住行星轮，尾部带偏心销 */
+    '<g class="carrier" style="transform-origin:' + CX + 'px ' + CY + 'px">' +
+      arms +
+      '<rect x="174" y="142" width="12" height="72" rx="5" fill="url(#mtSteel)" opacity=".95"/>' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="31" fill="rgba(8,14,20,.60)" stroke="rgba(150,200,240,.20)" stroke-width="1"/>' +
+      '<circle cx="180" cy="214" r="7" fill="url(#mtSteel)" stroke="rgba(8,14,20,.95)" stroke-width="1.2"/>' +
+      '<circle cx="180" cy="214" r="2.6" fill="#0A1119"/>' +
+    '</g>' +
+
+    /* ④ 太阳轮（输入）：转 260°，是整台机器唯一的驱动源 */
+    '<g class="sun" style="transform-origin:' + CX + 'px ' + CY + 'px">' +
+      '<path d="' + gearD(CX, CY, SUN.out, SUN.root, SUN.n, 0) + '" fill="url(#mtSteel)" stroke="rgba(7,12,17,.95)" stroke-width="1.2"/>' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="11" fill="rgba(4,9,14,.96)" stroke="rgba(160,212,250,.46)" stroke-width="1.3"/>' +
+      '<path d="M' + CX + ' ' + (CY - 6) + ' L' + (CX + 6) + ' ' + CY + ' L' + CX + ' ' + (CY + 6) + ' L' + (CX - 6) + ' ' + CY + ' Z" fill="none" stroke="rgba(196,242,255,.66)" stroke-width="1.2"/>' +
+    '</g>' +
+
+    /* ⑤ 导轨座（2026-10-28 第六版）：拨叉原来是 98~262，而机壳内壁在 50~310 ——
+       两端各悬空 48px，看着像一片浮在齿轮前面的板子，不接任何结构，这就是"不衔接"。
+       现在壳面两侧各加一条固定导轨（两端上用螺栓拧在壳上），
+       拨叉两端伸进导轨的凹槽里、在其中上下滑 41px。导轨不跟 .yoke 动，所以画在它前面。 */
+    '<g class="rails">' +
+      '<rect x="52" y="148" width="40" height="94" rx="5" fill="url(#mtFrame)" stroke="rgba(6,10,15,.95)" stroke-width="1.2"/>' +
+      '<rect x="62" y="156" width="22" height="78" rx="3" fill="#04080D"/>' +
+      '<rect x="62" y="156" width="22" height="2.6" fill="rgba(150,200,240,.18)"/>' +
+      '<circle cx="72" cy="154" r="2.6" fill="#1A2531" stroke="rgba(150,200,240,.30)" stroke-width=".8"/>' +
+      '<circle cx="72" cy="236" r="2.6" fill="#1A2531" stroke="rgba(150,200,240,.30)" stroke-width=".8"/>' +
+      '<rect x="268" y="148" width="40" height="94" rx="5" fill="url(#mtFrame)" stroke="rgba(6,10,15,.95)" stroke-width="1.2"/>' +
+      '<rect x="276" y="156" width="22" height="78" rx="3" fill="#04080D"/>' +
+      '<rect x="276" y="156" width="22" height="2.6" fill="rgba(150,200,240,.18)"/>' +
+      '<circle cx="288" cy="154" r="2.6" fill="#1A2531" stroke="rgba(150,200,240,.30)" stroke-width=".8"/>' +
+      '<circle cx="288" cy="236" r="2.6" fill="#1A2531" stroke="rgba(150,200,240,.30)" stroke-width=".8"/>' +
+    '</g>' +
+
+    /* ⑥ 拨叉（压板形态，压在齿轮前面）+ 两根插销：整体上提 41px。
+       ⚠ 长槽宽度 108 → 144（2026-10-29 第八版，用户指着截图说"插销跑出框外面"）：
+         那枚偏心销在半径 66 的圆上走，行星架转 68° → 横向 ±61.2，
+         销本身半宽 6，所以销的两条外缘会到 112.8 / 247.2；
+         而槽只有 126~234（108 宽）—— **销转到两头时整枚滑出槽外 13 个单位**。
+         这就是"插销出框"的全部来源，跟转速无关，是槽画窄了。
+         现在槽 108~252：两端各留 4.7 的余量，销全程在槽里。
+         拨叉本体还是 74~286，槽两侧各剩 34 宽的实体段，看着不空。 */
+    '<g class="yoke" filter="url(#mtShadow)">' +
+      '<path d="M79 206 H281 A5 5 0 0 1 286 211 V223 A5 5 0 0 1 281 228 H79 ' +
+              'A5 5 0 0 1 74 223 V211 A5 5 0 0 1 79 206 Z ' +
+              'M112 211 H248 A6 6 0 0 1 254 217 A6 6 0 0 1 248 223 H112 ' +
+              'A6 6 0 0 1 106 217 A6 6 0 0 1 112 211 Z" ' +
+             'fill="url(#mtFrame)" fill-rule="evenodd" stroke="rgba(160,210,250,.30)" stroke-width="1"/>' +
+      /* 厚度（2026-10-28 第六版）：原来只有一圈描边，整根杆是平的，
+         压在齿轮上就像一片贴纸 —— 没有厚度，压板就不成立。
+         只加两条：上沿吃光、下沿压暗。多了会变成糖果条。 */
+      '<rect x="80" y="207.2" width="200" height="1.6" rx=".8" fill="rgba(196,230,255,.26)"/>' +
+      '<rect x="80" y="224.6" width="200" height="2.6" rx="1.3" fill="rgba(0,0,0,.55)"/>' +
+      /* 两端的凸台跟着长槽加宽一起外移（78 / 268），不能再压在槽口上 */
+      '<rect x="78" y="207" width="14" height="20" rx="3" fill="rgba(190,228,255,.10)"/>' +
+      '<rect x="268" y="207" width="14" height="20" rx="3" fill="rgba(190,228,255,.10)"/>' +
+      '<rect x="106" y="211" width="148" height="12" rx="6" fill="none" stroke="rgba(120,180,225,.26)" stroke-width="1"/>' +
+      /* 拨叉两端的能量槽：销子退到位时这里会亮（跟着 .yoke 一起动，像真的通上了电） */
+      '<rect class="slotL" x="83" y="210" width="4" height="15" rx="2" fill="#7FE2FF" filter="url(#mtGlow)"/>' +
+      '<rect class="slotR" x="273" y="210" width="4" height="15" rx="2" fill="#7FE2FF" filter="url(#mtGlow)"/>' +
+      /* 插销长 73（228→301）。这个数由"孔"和"机壳下沿"两头夹出来（2026-10-29 第八版）：
+         锁耳 top 8 / 高 34 → 耳顶 268.9、孔心 288.5、孔半径 10.55 → **孔底 299.1**。
+         下限：销尖必须 ≥ 孔底，孔里才"从上到下都是销"；301 = 孔底再深 1.9，被耳肉吞掉。
+         上限：上提 41 之后销尖 = 260，而**机壳面框下沿在 262** —— 必须退到 262 以上，
+         否则销尖就挂在机壳外面（用户 2026-10-29：「插销不能出下面那个框外面」）。
+         301 - 41 = 260，只余 2 个单位，这个长度基本是唯一解。
+         ⚠ 改上提量（yokeLift 的 -41px）、耳的 top / height、孔的 52% 时，必须重算。 */
+      '<rect x="110" y="228" width="14" height="73" rx="3" fill="url(#mtRod)"/>' +
+      '<rect x="236" y="228" width="14" height="73" rx="3" fill="url(#mtRod)"/>' +
+      '<rect x="112" y="228" width="3.2" height="73" fill="rgba(210,235,255,.26)"/>' +
+      '<rect x="238" y="228" width="3.2" height="73" fill="rgba(210,235,255,.26)"/>' +
+      '<path d="M110 297 h14 l-2.5 4 h-9 z" fill="url(#mtRod)"/>' +
+      '<path d="M236 297 h14 l-2.5 4 h-9 z" fill="url(#mtRod)"/>' +
+
+      /* ⑦ 锁座（门形夹座）：跨过门缝、中间留槽让销穿过去，底端压在下面锁耳顶面上。
+         ⚠ 必须画在 .yoke **里面**（2026-10-29 第七版修），这是"脱节"的真凶：
+         夹座和插销是同一块上升门上的刚体，销上提 41，夹座也得跟着上提 41。
+         原来它画在 .yoke 外面，销一个人往上走 —— 销就从夹座的槽里被"抽"出去一截，
+         槽里空着、销尖悬在锁耳上方，看着就是两截东西各走各的。
+         现在整体上提，销相对槽一点不动，夹座和销才是一体的。
+         画在销之后（同一组内靠后）：销是从槽里穿过去的，不是浮在座上。 */
+      '<g class="clamps">' +
+        [99, 225].map(x0 =>
+          '<rect x="' + x0 + '" y="240" width="36" height="7" rx="2.5" fill="url(#mtFrame)" stroke="rgba(6,10,15,.95)" stroke-width=".9"/>' +
+          /* 座 36 宽（99~135）、槽 20（107~127）：销 14（110~124），每边留 3。
+             上一版槽只有 18，销在槽里是"塞满"；现在留 3 个单位，看得出销是穿过去的。
+             座宽由锁耳定：锁耳 98.1~135.9（34 CSS），座 99~135 正好压在耳左右两条棱上，
+             而孔是 106.5~127.6 —— 两条腿（99~107 / 127~135）不会盖住孔口。
+             腿高 48→62（240→302）：座底现在是**销尖的止口**，
+             销尖 301 ≤ 座底 302，销从头到尾都在座里，绝不会有一截挂在框外面；
+             上提 41 后座底 261 < 机壳下沿 262，整套连座带销一起缩进壳内。 */
+          '<rect x="' + x0 + '" y="240" width="8" height="62" rx="2.5" fill="url(#mtFrame)" stroke="rgba(6,10,15,.95)" stroke-width=".9"/>' +
+          '<rect x="' + (x0 + 28) + '" y="240" width="8" height="62" rx="2.5" fill="url(#mtFrame)" stroke="rgba(6,10,15,.95)" stroke-width=".9"/>' +
+          '<rect x="' + (x0 + 8) + '" y="247" width="2.2" height="52" fill="rgba(150,205,245,.16)"/>' +
+          '<rect x="' + (x0 + 25.8) + '" y="247" width="2.2" height="52" fill="rgba(150,205,245,.16)"/>'
+          /* 槽底面那道暗影条删了（2026-10-29 第七版）：它只有写在 289（腿底）才叫"槽底阴影"，
+             而 289 正好横在锁耳孔的上口（孔顶 286.9）—— 透过孔看见一条黑杠，像孔被横切一刀。
+             腿底本身有 stroke 收边，不需要这条。 */
+        ).join('') +
+      '</g>' +
+    '</g>' +
+
+    bolts +
+
+    /* ⑧ 两根电缆往叶板里走 + 一根油管接右液压柱 */
+    '<path d="M150 36 C146 20 146 6 150 -8" stroke="rgba(6,10,15,.95)" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+    '<path d="M150 36 C146 20 146 6 150 -8" stroke="rgba(126,172,212,.22)" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+    '<rect x="142" y="28" width="16" height="12" rx="2.5" fill="url(#mtSteel)" stroke="rgba(6,10,15,.95)" stroke-width="1"/>' +
+    '<path d="M316 190 C334 196 336 214 334 232" stroke="rgba(5,9,14,.95)" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+    '<path d="M316 190 C334 196 336 214 334 232" stroke="rgba(92,132,172,.32)" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+    '<rect x="308" y="182" width="16" height="16" rx="3" fill="url(#mtSteel)" stroke="rgba(6,10,15,.95)" stroke-width="1"/>' +
+
+    /* 铭牌（2026-10-28 第六版）：原来横排在 x=53~138 / y=255，而左插销在 x=110~124 ——
+       一行字直接把销和它的夹座横穿过去，这是"文字骑在零件上"，最刺眼的一处。
+       改成竖排贴右壳面（壳面 270~310，字只占 297~303），不压任何零件，也像真机铭牌。 */
+    '<text transform="translate(303 98) rotate(90)" font-family="ui-monospace,monospace" ' +
+      'font-size="6.5" letter-spacing="1.7" fill="rgba(138,188,228,.32)">WN-07 / LOCKDRIVE</text>';
+}
+buildMech();
+
+/* ================================================================
+   门扇上的浅黄灯条（Bee 风格，2026-10-28）
+   用 JS 插进去而不是写死在两段 HTML 里：上下两扇要的量完全一样，
+   写两份迟早会有一份漏改（锁座/齿条那边已经吃过这个亏）。
+   ================================================================ */
+function buildBeeLights(){
+  ['hatchUp', 'hatchDown'].forEach(function(id){
+    const h = document.getElementById(id);
+    if (!h || h.querySelector('.beelights')) return;
+    const d = document.createElement('div');
+    d.className = 'beelights';
+    d.innerHTML = '<i class="rail l"></i><i class="rail r"></i><i class="rail m"></i>' +
+                  '<i class="emit a"></i><i class="emit b"></i><i class="emit c"></i>';
+    h.appendChild(d);
+  });
+}
+buildBeeLights();
+
+/* ================================================================
+   音效：合成 + 真实录音混用
+   ----------------------------------------------------------------
+   · 合成（Web Audio 现场算）：锁盘/棘轮/插销/金属撞击/上电嗡鸣/气声 —— 这些
+     "机械细节"合成比找素材快，而且长度完全可控。
+   · 采样（mixkit 真实录音，见下面的"采样音效层"）：门本身的声音。竹门吱呀、
+     工业滑门、液压泄气 —— 门这件事合成怎么调都像电子音（2026-10-28 用户拍板）。
+   ================================================================ */
+let AC = null, MASTER = null, MUTED = false;
+
+function ac(){
+  if(!AC){
+    const C = window.AudioContext || window.webkitAudioContext;
+    AC = new C();
+    MASTER = AC.createGain();
+    MASTER.gain.value = 0.9;
+    MASTER.connect(AC.destination);
+  }
+  if(AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function noiseBuf(ctx, dur){
+  const n = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+function tone(t0, {type='sine', f0=440, f1=null, dur=0.4, vol=0.2, curve='exp'}={}){
+  const c = ac(), o = c.createOscillator(), g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t0);
+  if(f1 && f1 !== f0){
+    if(curve === 'exp') o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t0 + dur);
+    else o.frequency.linearRampToValueAtTime(f1, t0 + dur);
+  }
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.02, dur * 0.25));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(MASTER);
+  o.start(t0); o.stop(t0 + dur + 0.02);
+  return o;
+}
+/* ================================================================
+   竹门木轴「咿呀」（2026-10-28 重写）
+   上一版是「带通噪声扫频」，出来的是"呼——"的一阵风，不是门轴声。
+   门轴的咿呀是粘滑摩擦（stick-slip）：两块木头先咬死 → 攒够扭力 →
+   突然滑动一小段 → 再咬死。所以它本质上是一串**音高不规则的短嗝**，
+   不是噪声。合成上必须用「有谐波的振荡器 + 频率曲线 + 幅度疙瘩」，
+   噪声只能当毛刺，不能当主体。
+
+   实测口径（照着真门录音的包络调的）：
+     · 基频 200~420Hz，随机游走 ±40Hz，偶尔一次大跳（粘连被扯断）；
+     · 幅度 10Hz 上下的不规则脉冲，深的时候近乎断掉；
+     · 两个共振峰：760Hz（木头腔体）+ 1900Hz（干涩感）。
+   ================================================================ */
+function creak(t0, dur = 1.75){
+  const c = ac();
+  const N = 192;
+  const fc = new Float32Array(N), ga = new Float32Array(N);
+  let f = 230, drift = 0;
+  for(let i = 0; i < N; i++){
+    const u = i / (N - 1);
+    /* 门越开角速度越慢，基频整体先升后平 */
+    const aim = 205 + 135 * Math.sin(Math.min(1, u * 1.25) * Math.PI * 0.62);
+    drift += (Math.random() - 0.5) * 20;
+    drift *= 0.82;                                   /* 随机游走，但有回归 */
+    f = f * 0.5 + aim * 0.5 + drift;
+    if(Math.random() < 0.05) f += 45 + Math.random() * 80;   /* 扯断的那一下 */
+    fc[i] = Math.max(150, Math.min(560, f));
+    /* 疙瘩：10Hz 上下的不规则脉冲 */
+    const ph = Math.sin(u * Math.PI * 10.2 + Math.sin(u * 19.0) * 2.4);
+    const rough = Math.pow(Math.max(0, ph), 0.55);
+    const env = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.02)), 0.5);  /* 头尾都收 */
+    ga[i] = Math.max(0.0015, 0.255 * env * (0.34 + 0.66 * rough));
+  }
+  const o = c.createOscillator(); o.type = 'sawtooth';
+  o.frequency.setValueCurveAtTime(fc, t0, dur);
+  const bp1 = c.createBiquadFilter(); bp1.type = 'bandpass';
+  bp1.frequency.value = 760; bp1.Q.value = 3.6;
+  const bp2 = c.createBiquadFilter(); bp2.type = 'bandpass';
+  bp2.frequency.value = 1900; bp2.Q.value = 6.5;
+  const g1 = c.createGain(); g1.gain.value = 1.0;
+  const g2 = c.createGain(); g2.gain.value = 0.42;
+  const g  = c.createGain();
+  g.gain.setValueCurveAtTime(ga, t0, dur);
+  o.connect(bp1).connect(g1).connect(g);
+  o.connect(bp2).connect(g2).connect(g);
+  g.connect(MASTER);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+  /* 纤维毛刺：很薄的高频噪声，只在起手和收尾（两头蹭得最狠） */
+  const n = c.createBufferSource(); n.buffer = noiseBuf(c, dur);
+  const hp = c.createBiquadFilter(); hp.type = 'bandpass';
+  hp.frequency.value = 2600; hp.Q.value = 1.2;
+  const ng = c.createGain();
+  ng.gain.setValueAtTime(0.0001, t0);
+  ng.gain.linearRampToValueAtTime(0.026, t0 + dur * 0.18);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  n.connect(hp).connect(ng).connect(MASTER);
+  n.start(t0); n.stop(t0 + dur + 0.05);
+}
+/* 低频「咚」：门闩 / 门框落位 */
+function thud(t0, f0 = 118, vol = 0.5, dur = 0.42){
+  const c = ac(), o = c.createOscillator(), g = c.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(f0, t0);
+  o.frequency.exponentialRampToValueAtTime(f0 * 0.42, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(MASTER); o.start(t0); o.stop(t0 + dur + 0.02);
+  /* 木头闷响的噪声层 */
+  const n = c.createBufferSource(); n.buffer = noiseBuf(c, 0.12);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+  const ng = c.createGain();
+  ng.gain.setValueAtTime(0.16, t0);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+  n.connect(lp).connect(ng).connect(MASTER); n.start(t0); n.stop(t0 + 0.14);
+}
+/* 铜环轻响 */
+function chime(t0, vol = 0.075){
+  tone(t0, {type:'triangle', f0:1780, f1:1740, dur:0.62, vol});
+  tone(t0 + 0.005, {type:'sine', f0:2460, f1:2400, dur:0.45, vol:vol * 0.65});
+  tone(t0 + 0.01, {type:'sine', f0:3320, f1:3260, dur:0.3, vol:vol * 0.35});
+}
+/* 一小段带通噪声：木头摩擦、金属擦碰都用它 */
+function noiseBurst(t0, dur, f, vol, q){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, dur);
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.value = f; bp.Q.value = q || 2.2;
+  const g = c.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp).connect(g).connect(MASTER);
+  src.start(t0); src.stop(t0 + dur + 0.02);
+}
+/* 液压气声：白噪 + 高通扫频 + 缓释 */
+function hiss(t0, dur = 1.15, vol = 0.19){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, dur);
+  const hp = c.createBiquadFilter(); hp.type = 'highpass';
+  hp.frequency.setValueAtTime(760, t0);
+  hp.frequency.linearRampToValueAtTime(2600, t0 + dur * 0.42);
+  hp.frequency.linearRampToValueAtTime(1100, t0 + dur);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 8200;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.055);
+  g.gain.exponentialRampToValueAtTime(vol * 0.16, t0 + dur * 0.62);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(hp).connect(lp).connect(g).connect(MASTER);
+  src.start(t0); src.stop(t0 + dur + 0.05);
+  /* 气压泄放的震动：原来是 74→46Hz，手机扬声器这个频段根本放不出来，
+     只会把功放推到失真、听着像"噗"一下。抬到 126→88，短一点。 */
+  tone(t0 + 0.02, {type:'sine', f0:126, f1:88, dur:0.34, vol:0.10});
+}
+/* 金属锁定「咔」 */
+function clack(t0, vol = 0.16){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, 0.06);
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.value = 3400; bp.Q.value = 3.2;
+  const g = c.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+  src.connect(bp).connect(g).connect(MASTER); src.start(t0); src.stop(t0 + 0.07);
+  tone(t0, {type:'square', f0:920, f1:640, dur:0.055, vol:0.055});
+}
+/* 机甲待机低频嗡鸣 */
+function hum(t0, dur = 3.2, vol = 0.05){
+  const c = ac(), o = c.createOscillator(), o2 = c.createOscillator();
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 190;
+  const g = c.createGain();
+  o.type = 'sawtooth'; o.frequency.value = 55;
+  o2.type = 'sine'; o2.frequency.value = 82.5;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + 0.6);
+  g.gain.linearRampToValueAtTime(vol * 0.7, t0 + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(lp); o2.connect(lp); lp.connect(g).connect(MASTER);
+  o.start(t0); o2.start(t0); o.stop(t0 + dur); o2.stop(t0 + dur);
+}
+/* 解锁瞬间的锐利上行音 */
+function lock(t0){
+  tone(t0, {type:'sine', f0:520, f1:1240, dur:0.26, vol:0.12, curve:'exp'});
+  tone(t0 + 0.03, {type:'triangle', f0:1040, f1:2480, dur:0.2, vol:0.06});
+  clack(t0, 0.14);
+}
+/* 空气流动的铺底（竹门） */
+function air(t0, dur = 2.4, vol = 0.03){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, dur);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + 0.8);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(lp).connect(g).connect(MASTER); src.start(t0); src.stop(t0 + dur + 0.05);
+}
+
+/* ================================================================
+   采样音效层（2026-10-28 夜，第二轮）
+   ----------------------------------------------------------------
+   用户听完 20 条候选后拍的板：
+     · 竹门 ＝ A7「被风吹开的门」#1163，并且「加一丢丢音量」；
+     · 机甲 ＝ 锁盘那套（ratchet/latch/boltSlide/lock）**保留**，
+       扭完锁之后的门声换成 B4 工业滑门 #200（滑动那段）
+       → 到位后接 B5 液压门 #2709（那声泄气）。
+   为什么不再自己合成：真实录音在"门"这件事上赢太多，合成怎么调都像电子音。
+   体积代价只在 demo 里（整段 mp3 进包，播放时靠 offset/duration 裁）；
+   真进 App 时裁静音、转单声道，一条 20~40KB。
+   ================================================================ */
+const SAMP = {};          /* id -> AudioBuffer（解码完才有） */
+let SAMP_BUS = null;
+/* 采样总线：只做峰值保险。阈值 -8dB / ratio 3 —— 它只削掉"吱"那一下的尖，
+   不会像 -12dB 那样把整段纹理压扁（声音的质感全在瞬态上）。 */
+function sampBus(){
+  if(!SAMP_BUS){
+    const c = ac();
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -8; comp.knee.value = 10; comp.ratio.value = 3;
+    comp.attack.value = 0.005; comp.release.value = 0.12;
+    SAMP_BUS = c.createGain(); SAMP_BUS.gain.value = 1;
+    SAMP_BUS.connect(comp); comp.connect(MASTER);
+  }
+  return SAMP_BUS;
+}
+/* 解码（异步）。必须在时间轴开跑之前就开始，所以 play() 里一拿到 ac() 就调。 */
+function loadSamples(){
+  const P = window.SFX_DEMO;
+  if(!P) return false;
+  const c = ac();
+  Object.keys(P).forEach(id => {
+    if(SAMP[id]) return;
+    try{
+      const bin = atob(P[id].b64), u8 = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const p = c.decodeAudioData(u8.buffer);
+      if(p && p.then) p.then(b => { SAMP[id] = b; }).catch(() => {});
+    }catch(e){}
+  });
+  return true;
+}
+/* 放一段采样。返回 false = 还没解码好，调用方自己回退到合成音。
+   dur 是**素材时间**（不受 playbackRate 影响），fadeOut 用来抹掉硬切。 */
+function samp(id, t0, opt){
+  const buf = SAMP[id], m = (window.SFX_DEMO || {})[id];
+  if(!buf || !m) return false;
+  const c = ac();
+  const o = Object.assign({ off: 0, dur: null, gain: m.gain, rate: 1, fadeIn: 0.02, fadeOut: 0.06 }, opt || {});
+  const left = Math.max(0, buf.duration - o.off);
+  const dur = Math.min(o.dur == null ? left : o.dur, left);
+  if(dur <= 0.02) return false;
+  const src = c.createBufferSource(); src.buffer = buf; src.playbackRate.value = o.rate;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(o.gain, t0 + o.fadeIn);
+  if(o.fadeOut > 0){
+    g.gain.setValueAtTime(o.gain, t0 + Math.max(o.fadeIn, dur - o.fadeOut));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  }
+  src.connect(g).connect(sampBus());
+  src.start(t0, o.off, dur);
+  return true;
+}
+
+/* ================================================================
+   机甲专属音效（2026-10-28 新增）
+   全部现场合成，没有采样。真实舱门的声音是三层叠起来的：
+   金属脱扣的"咔"（宽频瞬态） + 液压泵的"呜"（低频锯齿扫频）
+   + 气密泄压的"嘶"（带通噪声）。少一层就听着像塑料玩具。
+   ================================================================ */
+
+/* 金属脱扣：两声，第二声更闷更低，像两段锁舌先后脱开 */
+function latch(t0, k = 1){
+  const c = ac();
+  [[0.000, 0.115*k, 2100], [0.085, 0.088*k, 1180]].forEach(([d, v, f]) => {
+    const src = c.createBufferSource(); src.buffer = noiseBuf(c, 0.10);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = f; bp.Q.value = 4.2;
+    const g = c.createGain();
+    g.gain.setValueAtTime(v, t0 + d);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.08);
+    src.connect(bp).connect(g).connect(MASTER);
+    src.start(t0 + d); src.stop(t0 + d + 0.11);
+  });
+  tone(t0, {type:'triangle', f0:820, f1:430, dur:0.11, vol:0.055});
+}
+
+/* 伺服/液压泵：锯齿波升调 + 低通 + 17Hz 抖动（摩擦不匀的味道） */
+function servo(t0, dur = 1.0){
+  const c = ac();
+  const o = c.createOscillator(), o2 = c.createOscillator();
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
+  const g = c.createGain();
+  /* ⚠ 2026-10-28 用户：「后面那段像放屁，太低沉」。
+     病灶就在这里：56~138Hz 的锯齿 + 17Hz 的深度颤音 ——
+     低频 + 快速颤音 = 放屁的教科书配方，手机小喇叭还专挑这个频段放大。
+     改法不是调小音量，是整条搬上去：118~246Hz（电机转速该在的地方），
+     颤音降到 6.5Hz、幅度 8→4（这是"摩擦不匀"，不是"打嗝"），
+     低通 540→1200（原来把谐波全滤掉了，只剩一个肉乎乎的低频核）。 */
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(118, t0);
+  o.frequency.linearRampToValueAtTime(186, t0 + dur * 0.58);
+  o.frequency.linearRampToValueAtTime(246, t0 + dur);
+  o2.type = 'square';
+  o2.frequency.setValueAtTime(59, t0);
+  o2.frequency.linearRampToValueAtTime(123, t0 + dur);
+  /* 抖动：让音高一直在抖，不像电子滑音 */
+  const lfo = c.createOscillator(), lg = c.createGain();
+  lfo.frequency.value = 6.5; lg.gain.value = 4;
+  lfo.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(0.040, t0 + 0.16);
+  g.gain.linearRampToValueAtTime(0.032, t0 + dur * 0.78);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(lp); o2.connect(lp); lp.connect(g).connect(MASTER);
+  [o, o2, lfo].forEach(x => { x.start(t0); x.stop(t0 + dur + 0.03); });
+}
+
+/* 门撞到位（2026-10-28 重写）
+   原来是 thud(92Hz, 0.58, 0.52) —— 一个 92→39Hz 的长下坠。那是电影里
+   "轰"的一声的条件：得有大喇叭。手机扬声器在 60Hz 以下基本是聋的，
+   只剩下纸盆被推到底的那点"噗"，用户听到的就是这个。
+   真舱门到位的动静其实是「金属先撞、低频后到、余振很久」：
+     ① 三下极短的宽频"咔"（牙齿一格格咬上，间隔 18ms）；
+     ② 一片窄带金属余振（三角波 1.4k，比噪声更"钢"）；
+     ③ 一个 150→104Hz、只有 90ms 的实心冲击 —— 够重，但没有长尾巴。 */
+function slam(t0){
+  const c = ac();
+  [0, 0.018, 0.042].forEach((d, i) => {
+    const src = c.createBufferSource(); src.buffer = noiseBuf(c, 0.05);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 2600 - i * 420; bp.Q.value = 3.4;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.19 - i * 0.05, t0 + d);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.05);
+    src.connect(bp).connect(g).connect(MASTER);
+    src.start(t0 + d); src.stop(t0 + d + 0.06);
+  });
+  tone(t0 + 0.010, {type:'triangle', f0:1460, f1:1150, dur:0.34, vol:0.055});
+  tone(t0 + 0.022, {type:'sine',     f0:2210, f1:1960, dur:0.24, vol:0.032});
+  tone(t0 + 0.012, {type:'sine',     f0:150,  f1:104,  dur:0.10, vol:0.26});
+}
+
+/* 棘轮一格：短促的高频金属齿 + 一记闷芯。
+   主盘转 5 顿就放 5 声，一顿一声 —— 这是"机械"最便宜的来源。 */
+function ratchet(t0, k = 1){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, 0.06);
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.value = 2400 + Math.random() * 900; bp.Q.value = 5.5;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.085 * k, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+  src.connect(bp).connect(g).connect(MASTER);
+  src.start(t0); src.stop(t0 + 0.07);
+  tone(t0, {type:'square', f0:300 + Math.random() * 70, f1:190, dur:0.05, vol:0.035});
+}
+
+/* 锁销抽出：一段金属在孔里滑的摩擦 + 到位的"嗒" */
+function boltSlide(t0){
+  const c = ac();
+  const src = c.createBufferSource(); src.buffer = noiseBuf(c, 0.34);
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.7;
+  bp.frequency.setValueAtTime(1900, t0);
+  bp.frequency.exponentialRampToValueAtTime(430, t0 + 0.30);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.33);
+  src.connect(bp).connect(g).connect(MASTER);
+  src.start(t0); src.stop(t0 + 0.35);
+  tone(t0 + 0.30, {type:'triangle', f0:250, f1:120, dur:0.16, vol:0.10});
+  clack(t0 + 0.30, 0.07);
+}
+
+/* ================================================================
+   时间轴
+   ================================================================ */
+const TL = {
+  ink: [
+    [0.00, () => air(ac().currentTime + 0.02, 2.2, 0.03)],
+    /* 叩门两下：铜环打在木门上，第二下轻一点 */
+    [0.36, () => { const n = ac().currentTime; thud(n, 150, 0.34, 0.26); chime(n + 0.02, 0.085); }],
+    [0.60, () => { const n = ac().currentTime; thud(n, 138, 0.22, 0.22); chime(n + 0.015, 0.055); }],
+    /* 门闩抽开：一小段木头摩擦 */
+    [0.79, () => { const n = ac().currentTime;
+                   for(let i = 0; i < 3; i++)
+                     noiseBurst(n + i * 0.045, 0.06, 900 + i * 260, 0.05); }],
+    /* 两扇门往里推：木轴吱呀 —— 用户选的是 A7「被风吹开的门」#1163（真实录音）。
+       素材从头 0.45s 起（前面是它自己的渐入，太轻），裁 1.38s 正好盖住门 0.82→2.16；
+       尾巴 0.18s 淡出，再让 2.18 那记闷响把断口盖住 —— 硬切是最容易"露馅"的地方。 */
+    [0.84, () => { const n = ac().currentTime;
+                   if(!samp('1163', n + 0.01, {off:0.45, dur:1.38, fadeIn:0.05, fadeOut:0.18}))
+                     creak(n, 1.40); }],
+    /* 门撞到门吸：闷响 + 铜环余振（2.16 门到墙） */
+    [2.18, () => { const n = ac().currentTime; thud(n, 92, 0.30, 0.5); chime(n, 0.05); }],
+    [2.28, () => tone(ac().currentTime, {type:'sine', f0:392, f1:588, dur:0.8, vol:0.028})]
+  ],
+  tech: [
+    /* 上电：低频哼鸣铺底 */
+    [0.00, () => hum(ac().currentTime, 3.3, 0.045)],
+    /* 电机起转 + 扫频自检 */
+    [0.20, () => tone(ac().currentTime, {type:'sine', f0:210, f1:520, dur:0.40, vol:0.030, curve:'lin'})],
+    [0.34, () => tone(ac().currentTime, {type:'sine', f0:620, f1:1180, dur:0.55, vol:0.024, curve:'lin'})],
+    /* 齿轮咬合：4 声啮合点（对应四分之三圈的行星轮） */
+    [0.38, () => { const n = ac().currentTime;
+                   for(let i = 0; i < 4; i++) ratchet(n + i * 0.235, 0.9 - i * 0.07); }],
+    /* 插销退出锁耳 —— 用户点名"扭开锁那段不错，保留"，这一块和 lock/ratchet 一个字没动 */
+    [1.06, () => { const n = ac().currentTime; latch(n, 0.7); boltSlide(n + 0.02); }],
+    /* 锁开完的第一口气压（原来是主戏，现在退成引子：0.14→0.10，给后面的真实录音让路） */
+    [1.20, () => hiss(ac().currentTime, 0.9, 0.10)],
+    /* 门开始平移：B4 工业滑门 #200（用户："滑动打开的时候是工业阀门"）。
+       素材 0~1.42s 正好是"起滑→加速→到顶"那一段，1.2s 处它自己有个到位的重音，
+       跟门 2.66 撞到位对得上，所以不用另加撞击声。 */
+    [1.24, () => { const n = ac().currentTime;
+                   if(!samp('200', n + 0.01, {off:0, dur:1.42, fadeIn:0.05, fadeOut:0.10}))
+                     servo(n, 1.42); }],
+    /* 咬合到位 */
+    [2.66, () => slam(ac().currentTime)],
+    /* 舱门压紧后的泄气：B5 液压门 #2709（用户："然后后面就是液压门，那种泄气的感觉"）。
+       它开头 0.1~0.35s 实测过零率 1100+，就是那声"嘶"，落在 slam 之后正好。 */
+    [2.72, () => { const n = ac().currentTime;
+                   if(!samp('2709', n + 0.01, {off:0.02, dur:0.66, fadeIn:0.02, fadeOut:0.15}))
+                     hiss(n, 0.9, 0.13); }],
+    /* 完成提示（挪到 3.02：原来 2.78 会跟泄气叠成一团） */
+    [3.02, () => { const n = ac().currentTime; chime(n, 0.05);
+                   tone(n + 0.04, {type:'sine', f0:392, f1:784, dur:0.34, vol:0.028}); }]
+  ]
+};
+
+/* 自检字幕：跟着时间轴一段段换，让"门在开机"这件事有解释 */
+const BOOT_SEQ = [
+  [0.06, 'INITIALIZING',        'rgba(140,200,240,.55)'],
+  [0.30, 'DRIVE ENGAGED',       'rgba(165,228,255,.72)'],
+  [0.80, 'UNCLAMP · 68°',       'rgba(198,240,255,.90)'],
+  [1.20, 'BOLTS RETRACTED',     'rgba(220,246,255,.96)'],
+  [1.32, 'HATCH OPEN',          'rgba(120,200,240,.48)'],
+  [2.90, '',                    'rgba(140,200,240,0)']
+];
+function bootSeq(){
+  const el = qs('#boot');
+  if(!el) return;
+  el.textContent = '';
+  BOOT_SEQ.forEach(([t, txt, col]) => {
+    timers.push(setTimeout(() => { el.textContent = txt; el.style.color = col; }, t * 1000));
+  });
+  /* 右下角的油压表：锁销抽出后压力掉下去，看着像真的在泄压 */
+  const p = qs('#prs');
+  if(p){
+    [[0.08,'18.4'],[0.32,'17.6'],[0.80,'8.2'],[1.22,'1.1'],[2.66,'0.0']].forEach(([t,v]) => {
+      timers.push(setTimeout(() => { p.textContent = v + ' MPa'; }, t * 1000));
+    });
+  }
+}
+
+let timers = [];
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+function play(which){
+  clearTimers();
+  const el = which === 'ink' ? qs('#scrInk') : qs('#scrTech');
+  el.classList.remove('play');
+  el.classList.remove('faded');  /* 重播时首页要重新被盖住 */
+  void el.offsetWidth;           /* 强制重排，动画能重放 */
+  if(!MUTED){ try{ ac(); loadSamples(); }catch(e){} }
+  el.classList.add('play');
+  if(!MUTED){
+    (TL[which] || []).forEach(([t, fn]) => {
+      timers.push(setTimeout(() => { if(!MUTED){ try{ fn(); }catch(e){} } }, t * 1000));
+    });
+  }
+  spawnParticles(which);
+  if(which === 'tech') bootSeq();
+  /* 动画收尾 → 淡出，露出首页。
+     真实 App 里这一步是 WebView 内切换视图；这里用 opacity 过渡演示色温衔接。 */
+  timers.push(setTimeout(() => {
+    el.classList.add('faded');
+    const hm = qs('#homeMock'); if(hm) hm.classList.toggle('dark', which === 'tech');
+    try{ if(typeof window.__wnSplashDone === 'function') window.__wnSplashDone(); }catch(e){}
+  }, (which === 'tech' ? 4000 : 4000)));   /* 3.44 → 4.00（2026-10-29）：给装饰和标题留出可看时间 */
+}
+
+/* ---------- 粒子 ---------- */
+function spawnParticles(which){
+  if(which === 'ink'){
+    const box = qs('#dustInk'); box.innerHTML = '';
+    for(let i = 0; i < 16; i++){
+      const d = document.createElement('i');
+      d.style.left = (10 + Math.random() * 80) + '%';
+      d.style.top = (35 + Math.random() * 45) + '%';
+      d.style.setProperty('--dx', (Math.random() * 26 - 13) + 'px');
+      const dur = 2.4 + Math.random() * 2.2;
+      /* infinite → 2（2026-10-29）：开屏只有 4 秒，粒子却无限循环，
+         16 个永远在跑的合成动画会一直占着渲染器。跑两轮正好盖满开屏时长。 */
+      d.style.animation = `dustFall ${dur}s linear ${(1.3 + Math.random() * 1.6).toFixed(2)}s 2`;
+      d.style.opacity = 0;
+      box.appendChild(d);
+    }
+  }else{
+    const box = qs('#vapor'); box.innerHTML = '';
+    for(let i = 0; i < 14; i++){
+      const v = document.createElement('i');
+      const left = (Math.random() * 200 - 100);
+      v.style.left = left + 'px';
+      v.style.top = (-14 - Math.random() * 10) + 'px';
+      v.style.setProperty('--vx', (Math.random() * 40 - 20) + 'px');
+      v.style.setProperty('--vy', (-60 - Math.random() * 70) + 'px');
+      const dur = 1.2 + Math.random() * 0.9;
+      v.style.animation = `vaporUp ${dur}s ease-out ${(2.1 + Math.random() * 0.35).toFixed(2)}s both`;
+      box.appendChild(v);
+    }
+  }
+}
+
+/* ================================================================
+   开关：show(variant) 是唯一入口。
+   demo 里由按钮调用；进 App 后由「当前主题」调用（见 _build_splash.py 注入的那段）。
+   ================================================================ */
+function qs(s){ return document.querySelector(s); }
+const S_INK = qs('#scrInk'), S_TECH = qs('#scrTech');
+let cur = 'ink';
+
+function show(which){
+  cur = which;
+  S_INK.classList.toggle('on', which === 'ink');
+  S_TECH.classList.toggle('on', which === 'tech');
+  /* 另一套的 .play 要清掉：两套动画同时在跑，切换时能明显感到掉帧 */
+  if(which !== 'ink') S_INK.classList.remove('play');
+  if(which !== 'tech') S_TECH.classList.remove('play');
+  /* 首页配色跟着主题走：浅色主题配竹门、深色主题配机甲门 */
+  const hm = qs('#homeMock'); if(hm) hm.classList.toggle('dark', which === 'tech');
+  const bi = qs('#btnInk'), bt = qs('#btnTech');
+  if(bi){ bi.classList.toggle('on', which === 'ink'); bi.classList.toggle('ghost', which !== 'ink'); }
+  if(bt){ bt.classList.toggle('on', which === 'tech'); bt.classList.toggle('ghost', which !== 'tech'); }
+  const root = qs('#stage'); if(root) root.setAttribute('data-v', which);
+  setTimeout(() => play(which), 60);
+}
+
+//#/J#
+/* ================================================================
+   Demo 专用 UI（按钮 / 静音 / 缩放 / 轻触开始）—— 不进 App
+   ================================================================ */
+qs('#btnInk').onclick = () => show('ink');
+qs('#btnTech').onclick = () => show('tech');
+qs('#btnPlay').onclick = () => play(cur);
+qs('#btnMute').onclick = e => {
+  MUTED = !MUTED;
+  e.target.textContent = MUTED ? '🔇 静音' : '🔊 声音';
+  e.target.classList.toggle('on', !MUTED);
+  e.target.classList.toggle('ghost', MUTED);
+  if(MUTED && MASTER) { try{ MASTER.gain.setTargetAtTime(0.0001, AC.currentTime, 0.05); }catch(err){} }
+  else if(MASTER) { try{ MASTER.gain.setTargetAtTime(0.9, AC.currentTime, 0.05); }catch(err){} }
+};
+qs('#btnMute').classList.add('on');
+
+/* 舞台缩放：窗口矮时整体缩，保证完整可见 */
+function fit(){
+  const s = Math.min(1, (window.innerHeight - 70) / 740, (window.innerWidth - 24) / 360);
+  qs('#stage').style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+
+/* 采样提前解码：别等时间轴跑到 1.2s 才去解 —— 那时如果还没解完，
+   samp() 会返回 false 回退成合成音，用户听到的就是"改了跟没改一样"。
+   这里建出来的 AudioContext 是 suspended 状态，点"轻触开始"时才 resume。 */
+try{ loadSamples(); }catch(e){}
+
+/* 首帧：先放一层"轻触开始"，点了才真正播 —— 这样声音不会被浏览器拦掉 */
+qs('#tapStart').addEventListener('click', () => {
+  qs('#tapStart').classList.add('gone');
+  try{ ac(); }catch(e){}
+  setTimeout(() => play(cur), 120);
+});
+</script>
+</body>
+</html>

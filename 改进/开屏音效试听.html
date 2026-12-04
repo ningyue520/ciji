@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开屏音效候选 · 竹门 10 + 机甲 10（真实录音）</title>
+<style>
+  :root{
+    --bg:#0f1216; --card:#171c22; --card2:#1d242d; --bd:#28313b;
+    --tx:#e6ebf0; --tx2:#8b98a6; --tx3:#5f6b78;
+    --blue:#4aa3ff; --green:#46d39a; --ink:#c89a63; --tech:#5fb8d8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;background:var(--bg);color:var(--tx);
+    font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    padding:20px 16px 70px;
+  }
+  .wrap{max-width:940px;margin:0 auto;}
+  h1{font-size:19px;margin:0 0 8px;font-weight:650;letter-spacing:.3px;}
+  .sub{color:var(--tx2);font-size:12.5px;margin-bottom:16px;line-height:1.8;}
+  .sub b{color:var(--tx);font-weight:600;}
+  .sub code{font:11.5px ui-monospace,Menlo,monospace;background:#1b232c;padding:1px 5px;border-radius:4px;color:#9fc7ff;}
+
+  .bar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    position:sticky;top:0;z-index:9;background:linear-gradient(var(--bg) 74%,transparent);
+    padding:10px 0 12px;margin-bottom:4px;
+  }
+  .tabs{display:flex;gap:6px;background:#12171d;border:1px solid var(--bd);border-radius:10px;padding:4px;}
+  .tabs button{border:0;background:transparent;color:var(--tx2);font:inherit;font-size:13px;padding:7px 16px;border-radius:7px;cursor:pointer;}
+  .tabs button.on{background:var(--blue);color:#06121f;font-weight:650;}
+  .btn{
+    border:1px solid var(--bd);background:#171d24;color:var(--tx);font:inherit;font-size:12.5px;
+    padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s;
+  }
+  .btn:hover{background:#202832;border-color:#3a4552;}
+  .btn.main{background:var(--blue);color:#06121f;border-color:transparent;font-weight:650;}
+  .btn.main:hover{filter:brightness(1.08);}
+  .vol{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--tx2);font-size:12px;}
+  .vol input{width:92px;accent-color:var(--blue);}
+  .picked{font-size:12.5px;color:var(--tx2);}
+  .picked b{color:var(--green);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:11px;}
+  .card{
+    background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 14px 11px;
+    display:flex;flex-direction:column;gap:7px;transition:.15s;position:relative;
+  }
+  .card:hover{border-color:#3a4552;background:var(--card2);}
+  .card.picked{border-color:var(--green);box-shadow:0 0 0 1px rgba(70,211,154,.35) inset;}
+  .card.playing{border-color:var(--blue);}
+  .hd{display:flex;align-items:baseline;gap:8px;}
+  .no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#06121f;background:var(--blue);padding:4px 6px;border-radius:5px;letter-spacing:.5px;}
+  .card.picked .no{background:var(--green);}
+  .nm{font-size:14.5px;font-weight:600;letter-spacing:.2px;}
+  .len{margin-left:auto;font:11px/1 ui-monospace,monospace;color:var(--tx3);}
+  .len i{font-style:normal;font-size:9.5px;color:#c89a63;border:1px solid #4a3a26;border-radius:3px;padding:0 3px;margin-left:4px;}
+  canvas.wave{width:100%;height:46px;display:block;border-radius:6px;background:#12171d;}
+  .en{font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--tx3);letter-spacing:.1px;}
+  .ds{color:var(--tx2);font-size:12.5px;line-height:1.6;min-height:40px;}
+  .ops{display:flex;gap:7px;margin-top:2px;}
+  .ops .btn{flex:1;text-align:center;}
+  .ops .pick{flex:0 0 72px;}
+
+  .foot{margin-top:30px;}
+  details{background:#12171d;border:1px solid var(--bd);border-radius:10px;padding:0 14px;}
+  details[open]{padding-bottom:14px;}
+  summary{cursor:pointer;color:var(--tx2);font-size:12.5px;padding:12px 0;list-style:none;outline:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary:before{content:"▸ ";color:var(--tx3);}
+  details[open] summary:before{content:"▾ ";}
+  .foot .body{color:var(--tx2);font-size:12.5px;line-height:1.85;}
+  .foot .body b{color:var(--tx);}
+  .foot a{color:var(--blue);}
+  .lic{margin-top:18px;color:var(--tx3);font-size:11.5px;line-height:1.8;}
+  .empty{color:var(--tx3);font-size:12.5px;padding:16px 2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>开屏音效候选</h1>
+  <div class="sub">
+    竹门 10 个 + 机甲 10 个，全部是 <b>真实录音</b>（Mixkit 免费商用库），不是合成的。<br>
+    已做<b>响度补偿</b>：每条都拉到同一个听感水平，所以“听着响”不代表“设计得猛”，按喜好挑。<br>
+    波形图画的就是<b>开屏实际会用的那一段</b>；右上角标了<span style="color:#c89a63">「裁」</span>的，
+    表示原曲更长、只放前面 2.25 秒（开屏动画就 2.2 秒左右）。<br>
+    挑好告诉我编号，比如 <b style="color:var(--green)">A3 / B5</b>，我把它接进开屏动画。
+  </div>
+
+  <div class="bar">
+    <div class="tabs">
+      <button id="tabInk" class="on">竹门 10</button>
+      <button id="tabTech">机甲 10</button>
+    </div>
+    <button class="btn main" id="allBtn">▶ 连播这一组</button>
+    <span class="picked" id="picked"></span>
+    <label class="vol">音量 <input id="vol" type="range" min="0" max="100" value="78"></label>
+  </div>
+
+  <div class="grid" id="grid"><div class="empty">正在解码音频…</div></div>
+
+  <div class="foot">
+    <details>
+      <summary>关于音源、体积和接进 App 的方式</summary>
+      <div class="body">
+        <b>来源</b>：Mixkit（<a href="https://mixkit.co/free-sound-effects/" target="_blank">mixkit.co</a>）的免费音效库，
+        Free License 允许在 App 里免费商用，只是不能把这个音频文件本身单独拿去分发或转卖。放进 App 里当开屏音效是允许的。<br>
+        <b>体积</b>：这些原始 mp3 一共 1.6MB。真正进 APK 的只有你挑中的两条，
+        可以裁掉静音段、转成单声道，每条压到 20~40KB，等于没有成本。<br>
+        <b>怎么接</b>：放进 <code>assets/sfx/ink.mp3</code> 和 <code>assets/sfx/tech.mp3</code>，
+        WebView 用 <code>file:///android_asset/</code> 加载同源文件，不走网络。
+        这个页面里的 base64 只是为了让试听页双击就能跑，进 App 不需要。<br>
+        <b>长度</b>：开屏动画 2.2 秒左右，超过 2.2 秒的我只放前 2.2 秒（波形图上就是这么画的），
+        所以长的那几条实际听起来会短一截 —— 以试听为准。<br>
+        <b>不满意的话</b>：之前我自己合成的 20 个在 <code>开屏音效_合成版.html</code>，
+        更干净、长度完全可控，但真实感不如这些。
+      </div>
+    </details>
+    <div class="lic">
+      Mixkit Free License · 音效 ID 见每条英文名 · 本页仅用于挑选，未接入主程序
+    </div>
+  </div>
+</div>
+
+<script src="音效素材/sfx_pack.js"></script>
+<script>
+/* =========================================================
+   编组
+   ========================================================= */
+const GROUPS = {
+  ink:  ['195','199','190','193','189','203','1163','3157','188','1924'],
+  tech: ['2527','183','1534','200','2709','201','2856','2858','1637','187']
+};
+const PREFIX = { ink:'A', tech:'B' };
+const CUT = 2.25;            /* 开屏动画能给的时长上限 */
+
+let MASTER = 0.78;
+let GROUP = 'ink';
+let AC = null;
+const DEC = {};              /* id -> AudioBuffer */
+let LIVE = [];
+let curGain = null;
+let allTimer = null;
+let playingId = null;
+let playToken = 0;           /* 异步解码回来后用它判断这次播放是否已经作废 */
+
+function ac(){
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+
+/* base64 -> ArrayBuffer（不经 fetch，file:// 下也稳） */
+function b64buf(b64){
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8.buffer;
+}
+
+async function load(id){
+  if (DEC[id]) return DEC[id];
+  const buf = await ac().decodeAudioData(b64buf(SFX_PACK[id].b64));
+  DEC[id] = buf;
+  return buf;
+}
+
+/* 实际播放用的区间：[head, head + min(len, CUT, 剩余)] */
+function span(id, buf){
+  const m = SFX_PACK[id];
+  const off = Math.min(m.head, Math.max(0, buf.duration - 0.05));
+  const want = Math.min(m.len, CUT, buf.duration - off - 0.01);
+  return { off, dur: Math.max(0.05, want) };
+}
+
+/* =========================================================
+   播放
+   ========================================================= */
+function stopAll(){
+  playToken++;                       /* 作废还在解码路上的那次播放 */
+  for (const n of LIVE){ try { n.stop(0); } catch(e){} }
+  LIVE = [];
+  if (curGain){
+    try {
+      const c = ac(), t = c.currentTime;
+      curGain.gain.cancelScheduledValues(t);
+      curGain.gain.setValueAtTime(curGain.gain.value, t);
+      curGain.gain.linearRampToValueAtTime(0, t + 0.02);
+      const g = curGain;
+      setTimeout(function(){ try { g.disconnect(); } catch(e){} }, 60);
+    } catch(e){}
+    curGain = null;
+  }
+  playingId = null;
+  document.querySelectorAll('.card.playing').forEach(function(el){ el.classList.remove('playing'); });
+}
+
+async function play(id){
+  const c = ac();
+  stopAll();
+  const myToken = ++playToken;
+  const m = SFX_PACK[id];
+  let buf;
+  try { buf = await load(id); }
+  catch(e){ console.warn('decode fail', id, e); return; }
+
+  /* 解码是异步的，回来后可能已经切组或换播了 —— 用播放令牌作废这次 */
+  if (playToken !== myToken) return;
+  const sp = span(id, buf);
+  const g = c.createGain();
+  const t0 = c.currentTime + 0.05;
+  const v = MASTER * m.gain;
+  g.gain.setValueAtTime(v, t0);
+  g.gain.setValueAtTime(v, t0 + Math.max(0, sp.dur - 0.10));
+  g.gain.linearRampToValueAtTime(0, t0 + sp.dur);
+  const s = c.createBufferSource();
+  s.buffer = buf;
+  s.connect(g).connect(c.destination);
+  s.start(t0, sp.off, sp.dur);
+  LIVE.push(s);
+  curGain = g;
+  playingId = id;
+
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (card) card.classList.add('playing');
+  s.onended = function(){
+    if (playingId === id){
+      playingId = null;
+      if (card) card.classList.remove('playing');
+    }
+  };
+}
+
+/* =========================================================
+   波形
+   ========================================================= */
+function drawWave(cv, buf, sp){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth || 240, h = 46;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, w, h);
+
+  const d = buf.getChannelData(0);
+  const sr = buf.sampleRate;
+  const a = Math.floor(sp.off * sr), b = Math.min(d.length, a + Math.floor(sp.dur * sr));
+  const N = Math.max(40, Math.floor(w / 2));
+  const step = Math.max(1, Math.floor((b - a) / N));
+  const peaks = [];
+  let max = 0;
+  for (let i = 0; i < N; i++){
+    let p = 0;
+    const s0 = a + i * step;
+    for (let j = 0; j < step && s0 + j < b; j++){
+      const v = Math.abs(d[s0 + j]);
+      if (v > p) p = v;
+    }
+    peaks.push(p);
+    if (p > max) max = p;
+  }
+  if (max <= 0) max = 1;
+  const mid = h / 2;
+  const bar = w / N;
+  for (let i = 0; i < N; i++){
+    const hh = Math.max(1, (peaks[i] / max) * (h / 2 - 2));
+    const x = i * bar;
+    g.fillStyle = 'rgba(74,163,255,.62)';
+    g.fillRect(x, mid - hh, Math.max(1, bar - 1), hh * 2);
+  }
+  /* 中线 */
+  g.fillStyle = 'rgba(255,255,255,.10)';
+  g.fillRect(0, mid - .5, w, 1);
+}
+
+/* =========================================================
+   UI
+   ========================================================= */
+const PICK_KEY = 'wordnote_sfx_choice_v2';
+function getPick(){ try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch(e){ return {}; } }
+function setPick(k, v){ const p = getPick(); p[k] = v; localStorage.setItem(PICK_KEY, JSON.stringify(p)); paint(); }
+function paint(){
+  const p = getPick();
+  document.getElementById('picked').innerHTML =
+    '已选 <b>' + (p.ink || '—') + '</b> · <b>' + (p.tech || '—') + '</b>';
+  document.querySelectorAll('.card').forEach(function(el){
+    const id = el.dataset.id, code = el.dataset.code;
+    const on = p.ink === code || p.tech === code;
+    el.classList.toggle('picked', on);
+    const b = el.querySelector('.pick');
+    if (b) b.textContent = on ? '✓ 已选' : '选它';
+  });
+}
+
+function codeOf(group, i){ return PREFIX[group] + (i + 1); }
+
+async function build(){
+  if (!window.SFX_PACK) return;
+  const ids = GROUPS[GROUP];
+  const grid = document.getElementById('grid');
+  grid.innerHTML = ids.map(function(id, i){
+    const m = SFX_PACK[id];
+    const playLen = Math.min(m.len, CUT);
+    const cutMark = m.len > CUT + 0.01
+      ? '<i title="原长 ' + m.len.toFixed(2) + 's，只放前 ' + CUT + 's">裁</i>' : '';
+    return '<div class="card" data-id="' + id + '" data-code="' + codeOf(GROUP, i) + '">' +
+      '<div class="hd"><span class="no">' + codeOf(GROUP, i) + '</span>' +
+        '<span class="nm">' + m.cn + '</span>' +
+        '<span class="len">' + playLen.toFixed(2) + 's' + cutMark + '</span></div>' +
+      '<canvas class="wave"></canvas>' +
+      '<div class="en">' + m.en + ' · #' + id + '</div>' +
+      '<div class="ds">' + m.note + '</div>' +
+      '<div class="ops"><button class="btn play-t">▶ 试听</button>' +
+        '<button class="btn pick">选它</button></div></div>';
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(function(el){
+    const id = el.dataset.id, code = el.dataset.code;
+    el.querySelector('.play-t').onclick = function(e){ e.stopPropagation(); play(id); };
+    el.querySelector('.pick').onclick = function(e){
+      e.stopPropagation();
+      setPick(GROUP, code);
+      play(id);
+    };
+    el.onclick = function(){ play(id); };
+  });
+
+  paint();
+
+  /* 逐个解码 + 画波形，不阻塞 */
+  for (const id of ids){
+    try {
+      const buf = await load(id);
+      const sp = span(id, buf);
+      const card = document.querySelector('.card[data-id="' + id + '"] canvas');
+      if (card) drawWave(card, buf, sp);
+    } catch(err){ console.warn(id, err); }
+  }
+}
+
+document.getElementById('tabInk').onclick = function(){
+  if (GROUP === 'ink') return;
+  GROUP = 'ink'; stopAll();
+  this.classList.add('on'); document.getElementById('tabTech').classList.remove('on');
+  build();
+};
+document.getElementById('tabTech').onclick = function(){
+  if (GROUP === 'tech') return;
+  GROUP = 'tech'; stopAll();
+  this.classList.add('on'); document.getElementById('tabInk').classList.remove('on');
+  build();
+};
+
+document.getElementById('allBtn').onclick = function(){
+  const btn = this;
+  if (allTimer){ clearTimeout(allTimer); allTimer = null; stopAll(); btn.textContent = '▶ 连播这一组'; return; }
+  const g = GROUP, ids = GROUPS[g].slice();
+  btn.textContent = '■ 停止';
+  let i = 0;
+  (function next(){
+    if (GROUP !== g || i >= ids.length){ allTimer = null; btn.textContent = '▶ 连播这一组'; return; }
+    const id = ids[i++];
+    play(id);
+    const m = SFX_PACK[id];
+    allTimer = setTimeout(next, (Math.min(m.len, CUT) + 0.55) * 1000);
+  })();
+};
+
+document.getElementById('vol').oninput = function(){ MASTER = this.value / 100; };
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ stopAll(); document.getElementById('allBtn').textContent = '▶ 连播这一组'; if (allTimer){ clearTimeout(allTimer); allTimer = null; } } });
+window.addEventListener('resize', function(){ build(); });
+
+if (window.SFX_PACK){
+  build();
+} else {
+  document.getElementById('grid').innerHTML =
+    '<div class="empty">数据包没生成 —— 在项目根目录跑 ' +
+    '<code>python 改进/_build_sfx_pack.py</code> 生成 ' +
+    '<code>改进/音效素材/sfx_pack.js</code>，再刷新本页。</div>';
+}
+</script>
+</body>
+</html>

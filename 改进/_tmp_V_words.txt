@@ -1,0 +1,125 @@
+video|n.|视频
+view|n.|景色
+value|n.|价值
+vote|v.|投票
+voice|n.|声音
+vice|adj.|副的
+volunteer|n.|志愿者
+voluntary|adj.|自愿的
+voyage|n.|航行
+vest|n.|背心
+vinegar|n.|醋
+various|a.|不同的, 各种的, 多方面的, 许多的, 个别的, 杂色的
+version|n.|一种描述, 版本, 译文
+visit|n.|拜访, 访问, 游览, 视察
+village|n.|村庄
+van|n.|货车, 篷车, 先锋, 前驱, 前卫
+vehicle|n.|交通工具, 车辆, 传播媒介
+volume|n.|册, 卷, 体积, 容量, 大量, 许多, 份量, 音量
+variety|n.|多样, 种类, 变种, 杂耍
+violence|n.|猛烈, 暴力, 暴虐, 暴行
+victory|n.|胜利, 战胜, 克服
+valley|n.|山谷, 溪谷, 流域, 凹地
+vision|n.|视觉, 眼光, 视力, 幻想
+victim|n.|受害人, 牺牲者, 牺牲品
+valuable|a.|有价值的, 贵重的, 宝贵的, 可估价的
+visual|a.|视觉的
+vast|a.|巨大的, 广大的, 非常的, 大量的
+violent|a.|暴力的, 猛烈的, 激烈的, 极端的, 凶暴的
+virus|n.|病毒, 滤过性病毒, 毒害
+vacation|n.|假期, 休假
+visible|a.|看得见的, 明显的, 显然的
+valid|a.|有确实根据的, 有法律效力的, 正当的, 正确的
+vital|a.|生命的, 重要的, 充满活力的, 生死攸关的, 致命的
+virgin|n.|处女
+versus|prep.|对...
+virtual|a.|实际上起作用的, 虚的, 实质的, 有效的, 事实上生效的
+vessel|n.|船, 容器, 脉管
+venture|n.|冒险, 风险
+virtually|adv.|事实上
+vary|vt.|改变, 使多样化
+veteran|n.|老手, 退伍军人, 老兵, 老树
+vulnerable|a.|易受伤害的, 有弱点的, 易受影响的, 脆弱的, 成局的
+villa|n.|别墅
+verse|n.|诗, 韵文, 诗句
+vocal|a.|嗓音的, 声音的, 有声的, 歌唱的
+vertical|a.|垂直的, 直立的
+violation|n.|违反, 违背, 妨碍
+valve|n.|活瓣, 阀, 活门
+visa|n.|签证
+variable|n.|易变的事物, 变数, 可变物, 变量
+vacuum|n.|真空, 空间, 真空吸尘器
+variation|n.|变更, 变化, 变种, 变奏
+verdict|n.|裁决, 判决, 判断性意见, 定论, 结论
+voltage|n.|电压, 伏特数
+visitor|n.|参观者, 游客, 访客
+vitamin|n.|维生素
+void|n.|空虚, 空间, 空白, 空隙, 空虚感
+vector|n.|矢量, 传病媒介
+vegetable|n.|蔬菜, 植物, 无精打采之人
+virtue|n.|德行, 美德, 优点, 功效, 效力
+velocity|n.|速度, 迅速
+verbal|a.|用言辞的, 言语的, 口头的, 逐字的, 动词的
+vault|n.|拱顶, 窖, 地下室, 撑竿跳, 穹窿
+verify|vt.|证明, 查证, 证实, 检验, 校验
+vague|a.|含糊的, 不清楚的, 茫然的
+volleyball|n.|排球
+vanilla|n.|香草, 香子兰
+violet|n.|堇菜, 紫罗兰
+vicious|a.|邪恶的, 堕落的, 品性不端的, 恶毒的, 恶性的, 有错误的
+vocabulary|n.|词汇(量), 词汇表
+Venus|n.|维纳斯(爱与美的女神), 金星
+vacant|a.|空的, 空白的, 空虚的, 空闲的, 茫然的, 空缺的
+vent|n.|排气口, 出口, 通风孔, 发泄
+vicinity|n.|附近, 邻近, 附近地区, 近处
+vegetarian|n.|素食者, 食草动物
+vegetation|n.|植物
+vein|n.|血管, 静脉, 纹理, 气质, 情绪
+velvet|n.|天鹅绒
+viewer|n.|观察者, 看电视者, 视察员, 观察器
+volcano|n.|火山
+violate|vt.|违犯, 亵渎, 违反, 侵犯, 妨碍
+vivid|a.|生动的, 鲜明的, 鲜艳的, 活泼的, 逼真的, 清晰的
+vain|a.|无价值的, 徒然的, 空虚的, 自负的, 愚蠢的
+vanity|n.|虚荣心, 虚无, 自负, 空虚, 时髦的小摆饰
+violin|n.|小提琴
+vine|n.|藤本植物, 葡萄, 藤, 蔓
+verb|n.|动词
+validity|n.|有效性, 正确性
+vengeance|n.|复仇, 报仇
+verge|n.|边缘, 边界, 起始点
+veil|n.|面纱, 面罩, 借口, 幕, 帐, 遮蔽物
+versatile|a.|多才多艺的, 万用的, 万向的
+veto|n.|否决权
+vocational|a.|职业的
+viewpoint|n.|观点
+violently|adv.|猛烈地, 激烈地, 极端地
+vibration|n.|振动, 颤动
+victorious|a.|胜利的, 得胜的, 战胜的
+vow|n.|誓约, 誓言, 许愿
+vase|n.|花瓶, 瓶
+vulgar|a.|粗俗的, 庸俗的, 普通的, 通俗的, 方言的
+vigorous|a.|精力充沛的, 元气旺盛的, 茁壮的, 有力的
+vanish|vi.|消失, 不见, 成为零
+vowel|n.|元音
+volt|n.|伏特
+visualize|vt.|使看得见, 使具体化, 想象, 设想
+vividly|adv.|鲜艳, 强烈, 明亮, 鲜明, 活泼, 有生气, 生动, 清晰, 逼真
+vocation|n.|职业, 天命, 天职, 才能, 行业
+violinist|n.|小提琴演奏者, 小提琴家
+veal|n.|小牛肉
+videotape|n.|录相磁带
+vibrate|vi.|振动, 颤动, 激动, 摇摆, 踌躇
+vigor|n.|精力, 活力
+vapour|n.|汽, 蒸气
+viscous|a.|粘的, 粘性的
+vitally|adv.|与生命有关地, 致命地, 紧要地
+villager|n.|村民
+vigour|n.|精力, 活力, 力量, 效力, 气势
+vex|vt.|使烦恼, 使苦恼
+vaccinate|v.|预防接种
+virtuosity|n.|精湛技巧, 对古董等的爱好
+ventilate|vt.|使空气流通, 使通风, 公开讨论, 公开
+vcd|n.|影碟机 (Video Compact Disc)
+videophone|n.|电视电话
+vitamine|n.|维生素, 维他命

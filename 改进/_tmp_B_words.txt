@@ -1,0 +1,356 @@
+board|v/n|上（车、船、飞机）
+battle|n/v|战役
+brand|n/v|品牌
+benefit|n/v|好处
+budget|n/v/adj|预算
+bay|n|海湾
+blame|v/n|责备
+bomb|n/v|炸弹
+bond|n/v|纽带
+button|n/v|按钮
+ban|v/n|禁止
+burn|v/n|燃烧
+blind|adj/v/n|瞎的
+bound|adj/n|必定的
+breast|n|胸部
+bang|n/v|巨响
+bow|v/n|鞠躬
+burden|n/v|负担
+burst|v/n|爆裂
+beam|n/v|光束
+bend|v/n|弯曲
+bounce|v/n|弹跳
+behave|v|表现
+bargain|n/v|便宜货
+bark|v/n|吠叫
+butcher|n/v|屠夫
+bleed|v|流血
+broom|n/v|扫帚
+back|adj/v/adv/n|后面的
+better|adj/adv|较好的
+big|adj/adv|大的, 重要的
+business|n|生意, 事情, 业务, 商业
+bad|adj/n/adv|坏的
+believe|v|相信
+black|n/adj|黑色, 黑颜料
+book|n/v|书, 书籍, 帐簿, 名册,
+become|v|变成, 变得
+bit|n/v|少量, 马嚼子, 辅币
+buy|v/n|买, 获得
+building|n|建筑物, 建筑
+bring|v|带来, 产生, 促使, 提出
+baby|n|婴孩
+beautiful|adj|美丽的
+break|n/v|休息, 中断, 破裂处, 绝
+British|adj/n|英国的
+boy|n|男孩
+bank|n|银行, 堤, 岸
+bill|n/v|帐单, 清单, 钞票, 鸟嘴
+blue|n/adj/v|蓝色
+brother|n|兄弟
+blood|n/v|血, 血统, 流血, 气质,
+born|adj|天生的
+bed|n/v|床, 睡眠处, 河床, 底座
+base|n/v/adj|底部, 垒, 基础, 基地
+ball|n/v|球, 舞会, 球状物
+box|n/v|盒子, 箱, 方框, 一巴掌
+build|v/n|建立, 建筑
+beat|n/v/adj|心跳(声), 打, 敲打声,
+brown|n/adj/v|褐色
+beginning|n|开始
+bar|n/v|条, 棒, 酒吧, 栅, 障
+brain|n/v|脑
+by-product|n|副产品, 额外收获, 意外收
+band|n/v|带子, 队, 乐队
+beach|n|海滩
+basic|n/adj|基本原理, 要素, 基本规律
+block|n/v|街区, 木块, 石块, 块
+broken|adj|坏掉的, 打破的, 断掉的
+begin|v|开始
+bottom|n/adj/v|底部
+bus|n|公共汽车
+basis|n|基础, 主要成分
+bag|n/v|袋子, 袋状物
+bet|n/v|打赌, 赌注
+background|n|背景, 背景资料
+birth|n|出生, 起源
+bridge|n/v|桥, 舰桥, 桥梁, 桥牌
+balance|n/v|平衡, 差额
+birthday|n|生日
+boss|n/v|老板, 上司, 岩瘤, 浮雕
+beauty|n|美, 美人
+billion|num|十亿, 十亿个
+busy|adj/v|忙碌的, 热闹的, 没空的
+Britain|n|英国
+bear|n/v|熊
+boat|n/v|船
+beer|n|啤酒
+border|n/v|边缘, 边境, 边界, 花坛
+behavior|n|行为, 举止
+basically|adv|基本上, 主要地
+besides|prep/adv|除...之外
+bird|n/v|鸟, 羽毛球
+bowl|n/v|碗, 木球, 大酒杯
+breakfast|n|早餐
+bright|adj/adv|明亮的, 聪明的, 鲜明的,
+bell|n|铃, 钟
+blow|n/v|吹, 打击, 殴打, 花开
+branch|n/v|树枝, 支店, 支流, 分部
+bottle|n/v|瓶子, 酒瓶
+bunch|n|串, 束
+basketball|n|篮球
+brilliant|adj|光辉的, 灿烂的, 有才气的
+baseball|n|棒球
+bathroom|n|浴室, 厕所
+bible|n|圣经
+broad|adj/adv/n|宽广的, 辽阔的, 广大的,
+battery|n|电池, 殴打
+breath|n|呼吸, 气息, 瞬间
+brief|n/adj/v|摘要, 简报
+bread|n/v|面包, 生计, 食物
+barely|adv|几乎不
+bush|n|矮树丛
+bone|n/v|骨头, 骨, 骨制品
+bedroom|n|卧室
+belief|n|信念, 相信, 信仰
+bonus|n|奖金, 红利
+badly|adv|严重地, 恶劣地, 极度地
+bath|n|沐浴, 浴室
+boring|adj|烦人的, 无聊的, 无趣的
+behalf|n|利益, 方面
+belt|n|带子, 地带
+boost|n/v|推进, 吹捧
+bureau|n|局, 办公处
+bid|n/v|出价
+butter|n/v|奶油, 黄油
+bench|n|长椅子
+broadcast|n/adj/v/adv|广播, 传播
+bye||再会, 回头见
+belong|v|属于, 合适
+bishop|n|主教, (国际象棋中的)象,
+behaviour|n|行为, 举止
+bull|n|公牛
+boom|n/v|繁荣, 隆隆声
+brave|adj/n/v|勇敢的, 美好的, 华丽的
+blast|n/v|一阵风, 爆炸, 枯萎病
+bite|n/v|咬, 一口
+bat|n/v|蝙蝠, 球棒
+beast|n|畜生, 动物, 野兽, 兽性
+beef|n/v|牛肉, 肌肉
+bloody|adj|血腥的, 嗜杀的, 有血的
+butt|n|粗大的一头, 烟头, 靶, 
+bold|adj/n|大胆的
+breathe|v|呼吸, 生存, 低语
+brick|n/adj/v|砖块, 积木
+beneath|prep/adv|在...下方
+bullet|n|子弹
+brush|n/v|刷子, 毛笔, 争吵
+bearing|n|举止, 轴承, 忍受, 关系
+bin|n|(贮存谷物等的)容器, 箱子
+biology|n|生物学
+bitter|adj/adv/v|苦的, 痛苦的, 怀恨的
+bored|adj|无聊的
+bronze|n/adj|青铜, 铜像
+bug|n/v|错误, 虫, 病菌, 缺陷,
+bacteria||细菌
+blade|n|叶片, 刀锋, 刀口, 剑
+boot|n/v|长靴, 踢, 解雇, 效用
+bulk|n/v|大小, 体积, 大块, 大多
+bare|adj/v|赤裸的, 缺少的, 无遮蔽的
+basement|n|地下室, 墙脚
+bias|n/adj/adv/v|偏见, 斜纹
+barrel|n/v|桶
+beloved|adj/n|心爱的
+bless|v|祝福, 祈佑, 使神圣化
+boxing|n|拳击
+bubble|n/v|泡沫
+bacon|n|熏猪肉
+barrier|n|障碍, 栅栏
+Belgium|n|比利时
+blank|n/adj/v|空格, 空白
+buffalo|n|水牛
+boundary|n|边界, 分界线
+breach|n/v|裂口, 违背, 破坏, 违反
+banner|n/adj|旗帜
+bankruptcy|n|破产者
+belly|n/v|腹部, 食欲
+booth|n|亭, 摊棚
+breakdown|n|崩溃, 故障
+brutal|adj|残忍的, 野蛮的, 不讲理的
+bee|n|蜜蜂, 聚会
+basin|n|盆, 盆地
+beneficial|adj|有益的, 受益的
+breed|n/v|种类, 品种
+bride|n|新娘
+bud|n/v|芽, 花蕾
+basket|n/v|篮, 篮子
+beard|n/v|胡须
+blanket|n/v/adj|毛毯, 毯子
+bucket|n|桶
+ballot|n/v|投票, 投票用纸, 抽签
+beg|v|乞求, 乞讨, 请求
+bowling|n|保龄球戏
+brass|n/adj/v|黄铜, 黄铜制品
+buzz|n/v|嗡嗡声, 流言
+bolt|n/v/adv|门闩, 螺钉, 筛子, 闪电
+badge|n|徽章, 标记
+bizarre|adj|奇异的
+banana|n|香蕉
+borrow|v|借, 借入, 借用
+barn|n|谷仓
+bent|adj/n|弯曲的, 决心的
+bean|n|豆子
+bicycle|n|自行车
+bump|n/v|撞击, 肿块
+bachelor|n|单身汉, 学士
+berry|n/v|浆果
+ballet|n|芭蕾舞
+blend|v/n|混合
+brake|n/v|刹车, 阻碍, 丛林
+businessman|n|商人, 实业家, 工商业家
+bloom|n/v|花, 开花, 青春, 钢块
+bore|n/v|令人讨厌的人, 激浪, 枪膛
+bundle|n/v|捆, 束
+butterfly|n|蝴蝶
+bake|v/n|烘焙, 烤
+batch|n/v|一次所烘的面包, 一次所制之
+balloon|n/v|气球
+blunt|adj|钝的, 坦率的, 麻痹的
+burial|n|埋葬, 葬礼
+biography|n|传记
+bury|v|埋葬, 埋藏
+baron|n|男爵
+bully|n/v/adj/adv|欺凌弱小者, 土霸
+breeze|n/v|微风, 煤屑, 轻而易举的事
+bait|n/v|饵
+brotherhood|n|手足情谊, 兄弟关系
+Buddhist|n/adj|佛教徒
+bracket|n/v|支架, 括弧, 托架
+bald|adj/v|秃头的, 光秃的, 单调的,
+boil|n/v|煮沸, 沸腾, 疖
+breakthrough|n|突破
+bibliography|n|参考书目
+barber|n|理发师
+boycott|n/v|联合抵制
+bulletin|n|公告, 布告, 公报
+balcony|n|阳台, 戏院楼厅
+banker|n|银行家, 庄家
+biased|adj|有偏见的
+bypass|n/v|旁路
+bind|v|绑, 约束, 装订, 包扎,
+baggage|n|行李
+brook|n/v|小溪
+bankrupt|n/adj/v|破产者
+blink|v/n|眨眼, 闪亮
+brace|n/v|支柱, 曲柄, 支撑, 一对
+backward|adv/adj|向后地, 相反地
+bingo|n|宾戈(一种赌博游戏), 烈酒
+boiler|n|煮器, 汽锅, 锅炉
+beware|v|小心, 谨防
+beverage|n|饮料
+blaze|n/v|火焰, 烈火, 光辉
+bakery|n|面包店
+brewery|n|啤酒厂, 酿酒厂
+bulb|n|球茎, 电灯泡
+bamboo|n|竹子
+Buddhism|n|佛教
+barbecue|n/v|烤肉
+beforehand|adv|预先
+blossom|n/v|花, 花开的状态, 兴旺期
+banquet|n|宴会
+bravery|n|勇敢
+browse|v/n|浏览, 吃草
+brightness|n|光亮, 明亮, 聪明
+blush|v/n|脸红, 羞愧
+bun|n|小面包
+blond|adj/n|金发的
+blur|v|使模糊, 弄脏
+bowel|n/v|肠, 内脏, 内部
+brow|n|眉毛, 额
+bureaucracy|n|官僚, 官吏
+buffet|n/v|自助餐, 小卖部, 碗橱, 
+burner|n|火炉, 烧火的人
+backbone|n|脊椎, 志气, 骨干, 支柱
+beetle|n/v|甲虫, 大槌
+beginner|n|初学者
+benign|adj|善良的, 良性的
+bleach|v/n|漂白
+boast|n/v|吹牛
+brandy|n|白兰地酒
+barge|n/v|驳船
+bribe|n/v|贿赂
+barley|n|大麦
+botanical|adj/n|植物学的
+blueprint|n/v|蓝图, 设计图, (周详的)
+breadth|n|宽度
+brunch|n|早午餐
+bathtub|n|浴缸
+biscuit|n|饼干
+bitterness|n|苦味, 悲痛, 怨恨
+bead|n/v|珠子, 滴
+blackmail|n/v|勒索
+bleak|adj|萧瑟的, 荒凉的, 阴冷的
+betray|v|出卖, 背叛, 辜负, 暴露
+bookstore|n|书店
+brute|n/adj|畜生, 残忍或好色之人
+barren|adj/n|不育的, 贫瘠的
+bourgeois|n/adj|中产阶级分子, 商人, 资产
+bureaucratic|adj|官僚的
+blouse|n|宽松的上衣
+botany|n|植物学
+bandit|n|强盗
+bazaar|n|集市, 市场, 义卖市场
+beneficiary|n/adj|受惠者, 受益人
+birthplace|n|诞生地
+brochure|n|小册子, 小册
+biochemistry|n|生物化学
+bungalow|n|平房
+burglar|n|窃贼
+boating|n|划船
+broaden|v|变宽, 扩大
+bitterly|adv|怨恨地, 悲痛地, 残酷地
+badminton|n|羽毛球运动
+brittle|adj|易碎的, 脆弱的, 易坏的
+blacksmith|n|铁匠
+brighten|v|变亮, 活跃
+brood|n/v|一窝, 一伙
+bandage|n|绷带
+bathe|v|沐浴, 用水洗
+brisk|adj/v|强烈的, 寒冷而干燥的, 活
+breathless|adj|喘不过气来的, 屏气的, 气
+barometer|n|气压计
+bruise|n/v|青肿, 挫伤, 擦伤
+beggar|n/v|乞丐
+biotech|n|生物技术
+blunder|n/v|大错, 大失策
+bookshop|n|书店
+briefcase|n|公事包
+battleground|n|战场, 战地
+bluntly|adv|坦率地, 率直地
+brim|n/v|边, 边缘, (河)边
+bacterium|n|细菌
+bosom|n/v|胸部, 胸, 胸怀, 内部,
+bookmark|n|书签
+blackboard|n|黑板
+barbershop|n|理发店
+bestow|v|授予, 使用, 贮藏, 留宿
+businesswoman|n|商人, 办理实务的人, 经商
+bookshelf|n|书架
+bugle|n/v|喇叭, 号角
+beehive|n|蜂窝, 蜂箱
+bushel|n/v|蒲式耳(容量单位)
+bookcase|n|书架, 书柜
+bridle|n|马勒, 约束
+bridegroom|n|新郎
+bristle|n/v|刚毛, 猪鬃
+bough|n|大树枝
+baffle|v/n|困惑, 为难, 使挫折
+bathrobe|n|浴衣
+ballpoint|n|圆珠笔
+birdcage|n|鸟笼
+bipedal|adj|两足行走的
+backache|n|背痛
+bedclothes|n|铺盖, 床上用品
+bewilder|v|使迷惑, 使不知所措
+beddings|n/adj/v|寝具
+beancurd|n|豆腐

@@ -1,0 +1,334 @@
+found|v|建立
+following|adj/n|下列的
+fight|v/n|打架
+force|n/v|力量
+follow|v|跟随
+figure|n/v|数字
+female|adj/n|女性的
+focus|v/n|集中
+fair|adj/n|公平的
+fear|n/v|害怕
+fan|n/v|粉丝
+fresh|adj|新鲜的
+firm|n/adj|公司
+function|n/v|功能
+fellow|n/adj|家伙
+fix|v|修理
+festival|n|节日
+flat|adj/n|平坦的
+forest|n/v|森林
+feed|v/n|喂养
+fox|n/v|狐狸
+finance|n/v|财政
+false|adj|错误的
+familiar|adj|熟悉的
+flag|n/v|旗帜
+finger|n/v|手指
+flash|n/v|闪光
+fancy|adj/v/n|花哨的
+flood|n/v|洪水
+fundamental|adj/n|基本的
+frequent|adj/v|频繁的
+folk|n/adj|人们
+fence|n/v|栅栏
+freeze|v|结冰
+forecast|n/v|预报
+fold|v/n|折叠
+flame|n/v|火焰
+fork|n/v|叉子
+fur|n|毛皮
+feast|n/v|盛宴
+frost|n/v|霜
+fare|n/v|车费
+float|v/n|漂浮
+fog|n/v|雾
+fist|n/v|拳头
+fry|v/n|油炸
+fade|v/n|褪色
+flee|v|逃走
+feather|n/v|羽毛
+fetch|v|去取来
+frighten|v|使惊吓
+fasten|v|系紧
+find|v/n|发现, 感到, 找到, 认为
+feel|v/n|感觉, 觉得, 触摸, 以为
+family|n/adj|家庭, 家人, 族
+free|adj/v/adv|自由的, 享受政治权力的, 
+full|n/adj/adv/v|全部, 完整
+far|adj/adv|远的, 久远的, 遥远的
+face|n/v|脸, 面容, 正面, 外观
+fact|n|事实, 真实性, 真相, 细
+food|n|食物, 养料
+friend|n|朋友, 支持者, 赞助者
+future|n/adj|未来, 将来
+form|n/v|形状, 形体, 类型, 方式
+further|adj/v/adv|更远的, 此外的, 更多的
+fire|n/v|火, 炉火, 电炉, 火灾,
+fun|n/v/adj|乐趣, 玩笑, 娱乐
+final|n/adj|期末考试, 结局, 决赛
+former|adj/n|从前的, 前者的
+front|n/v|前面, 开头, 前线, 阵线
+father|n/v|父亲, 祖先, 长辈, 神父
+field|n/v/adj|领域, 田地, 场地, 战场
+fine|n/adj/v/adv|罚款, 罚金, 晴天, 精细
+film|n/v|软片, 薄膜, 胶卷, 电影
+finally|adv|最后, 终于
+fall|n/v/adj|落下, 瀑布, 采伐量, 下
+fast|adj/adv/n/v|快速的, 紧的
+federal|adj|联邦的, 联合的, 同盟的
+feeling|n/adj|摸, 触觉, 知觉, 感觉,
+forward|adj/v/adv|向前的, 早的, 迅速的, 
+football|n|足球, 橄榄球
+first-rate|adj/adv|第一流的, 最上等的, 非常
+French|n/adj|法国人, 法文, 法式
+F|n|字母 F
+financial|adj|财政的, 金融的
+foreign|adj|外国的, 外交的, 外省的,
+forget|v|忘记, 忽略, 忘
+father-in-law|n|公公, 岳父
+February|n|二月
+funny|adj/n|好笑的, 有趣的, 滑稽的
+favorite|n/adj|喜欢的事物, 幸运儿
+Friday|n|星期五
+fit|n/adj/v|适宜, 合身, 发作, 痉挛
+floor|n/v|地板, 楼层, 底部, 底价
+France|n|法国
+finish|n/v|完成, 结束, 末道漆, 磨
+fish|n/v|鱼, 鱼肉, 鱼类, 接合板
+foot|n/v|脚, 步调, 英尺, 底部,
+flight|n/v|飞行, 射程, 逃走, 飞跃
+freedom|n|自由, 坦率, 特权
+fat|n/adj|脂肪, 脂油, 肥肉
+fell|v/n/adj|击倒
+finding|n|发现, 发现物, 决定, 裁
+famous|adj|出名的, 极好的
+fourth|num|第四, 四分之一
+faith|n|信心, 信任, 忠实, 保证
+fashion|n/v|流行, 风尚, 时样
+feature|n/v|面孔的一部分(如眼、口等),
+fund|n/v|基金, 资金, 存款, 财源
+foundation|n|基础, 根据, 建立
+fifth|num|第五, 五分之一
+farm|n/v|农场, 农田
+file|n/v|档案, 公文箱, 文件夹, 
+fly|n/v/adj|苍蝇, 两翼昆虫, 飞行
+frank|adj/v/n|坦白的, 率直的, 老实的
+forever|adv|永远
+failure|n|失败, 失败者, 不足, 缺
+fuel|n/v|燃料, 木炭
+fantastic|adj|奇妙的, 稀奇的, 空想的
+flow|n/v|流程, 流动, 流量, 洋溢
+factor|n|因素, 因数, 系数, 基因
+fake|n/adj/v|假货, 欺骗, 诡计
+fault|n/v|过错, 故障, 毛病
+fill|v/n|装满, 填充, 弥漫, 供给
+friendly|adj/adv|友好的, 亲切的, 互助的
+funding|n|资金, 拨款, 资助
+fail|v/n|失败, 缺乏, 中断, 衰退
+facility|n|容易, 灵巧, 设备
+favor|n/v|好意, 喜爱
+frame|n/v|框, 结构, 体格
+favourite|n/adj|喜欢的事物
+fruit|n|水果, 果类, 结果
+frequently|adv|频繁, 经常地
+factory|n|工厂, 产生地, 代理店
+fantasy|n|幻想, 想象的产物
+fee|n/v|费用, 小费, 封地, 所有
+fairly|adv|美观地, 公平地, 相当地,
+formation|n|形成, 构造, 编队
+format|n/v|开本, 版式, 形式, 格式
+formal|adj/n|正式的, 形式的, 礼仪的,
+formula|n|客套语, 公式, 准则
+fort|n/v|堡垒, 要塞, 易货站
+fiction|n|小说, 虚构故事
+flower|n/v|花, 开花植物, 精华, 盛
+forth|adv|往前, 以后, 向外
+fitness|n|适合, 合宜, 合理, 恰当
+friendship|n|友谊, 友爱, 友善
+forum|n|论坛, 公开讨论的广场, 法
+fraud|n|欺骗, 欺诈, 诡计, 骗子
+funeral|n|葬礼, 出殡
+fate|n/v|命运, 运气
+frequency|n|频率, 频数
+fame|n|名望, 名声, 传说
+fleet|n/adj/adv/v|舰队, 港湾, 小河
+foster|adj/v|收养的, 养育的
+faculty|n|才能, 能力, 全体教员, 
+feedback|n|反馈, 反应
+fighter|n|斗士, 战士, 好战者, 战
+favour|n/v|好感, 偏爱, 喜爱, 相信
+fortune|n|财富, 运气, 兴隆, 大量
+fifty|num|五十, 五十个
+fool|n/v/adj|愚人, 受骗者, 奶油拌水果
+framework|n|结构, 骨架, 参照标准, 
+furniture|n|家具, 帆具
+filter|n/v|滤波器, 过滤器, 滤光器,
+federation|n|联邦, 联合, 联盟
+forgive|v|原谅, 宽恕, 免除
+formerly|adv|从前, 以前
+furthermore|adv|此外, 而且
+fever|n|发烧, 发热, 热病
+fluid|n/adj|液体, 分泌液, 流体
+flesh|n/v|肉, 肉体, 肉欲, 人性,
+forty|num|四十, 四十个
+farmer|n|农夫, 农场主
+fifteen|num|十五, 十五个
+fascinating|adj|迷人的, 吸引人的, 使人神
+flexible|adj|易曲的, 灵活的, 柔顺的,
+facial|n/adj|美颜, 脸部按摩
+faithful|adj/n|忠实的, 详确的, 可靠的
+fatal|adj|致命的, 重大的, 命运注定
+fitting|adj/n|适宜的
+fabric|n|织物, 布, 结构, 构造,
+fabulous|adj|传说的, 寓言般的, 难以置
+fairy|n/adj|仙女, 精灵
+freely|adv|自由地, 随意地, 无拘束地
+fiber|n|纤维, 构造, 纤维制品
+fried|adj|油炸的
+foul|adj/v/adv/n|污秽的, 邪恶的, 恶臭的,
+freezing|adj|冰冻的, 冷冻用的, 严寒的
+flavor|n/v|滋味, 调味品
+ferry|n|渡船, 渡口
+fridge|n|电冰箱
+firmly|adv|坚固, 坚定, 断然
+flour|n|面粉, 粉沫, 碎粉
+facilitate|v|使容易, 促进, 帮助
+feat|n/adj|壮举, 功绩, 技艺表演
+fossil|n/adj|化石, 古物
+founding|adj/n|创始的, 创立的
+freight|n/v|船货, 运费, 货运
+furious|adj|狂怒的, 激烈的, 吵闹的
+fortunate|adj|幸运的, 幸福的
+fortunately|adv|幸运地, 幸亏
+frontier|n|边界, 边境
+flu|n|流感, 流行性感冒
+fraction|n|小部分, 破片, 分数
+fierce|adj|凶猛的, 猛烈的, 热烈的,
+feminine|adj|女性的, 阴性的, 柔弱的
+fountain|n|水源, 源, 喷泉, 泉水,
+fury|n|愤怒, 狂暴, 狂怒的人
+farewell|n|辞别, 再见, 再会
+fond|adj|喜欢的, 宠爱的, 温柔的
+foolish|adj|愚蠢的, 傻的
+frog|n|青蛙
+fourteen|num|十四, 十四个
+forehead|n|额, 前额, 前部
+fatigue|n/v/adj|疲乏, 疲劳
+fellowship|n|伙伴关系, 共同参与, 团体
+fragile|adj|易碎的, 脆的
+fringe|n/v/adj|边缘, 端, 流苏, 穗, 
+fulfill|v|实践, 履行, 实行, 完成
+farther|adj/adv|更远的, 进一步的
+favorable|adj|有利的, 赞许的, 良好的
+flush|n/adj/adv/v|流溢, 面红, 旺盛, 发烧
+faction|n|小派系, 内讧
+faint|n/adj/v|昏厥, 昏倒
+foam|n/v|泡沫, 水沫, 泡沫材料
+foremost|adj/adv|最初的, 最重要的
+forge|n/v|熔炉, 铁工厂
+fairness|n|晴朗, 光明正大, 美丽
+fortress|n/v|城堡, 要塞
+foil|n/v|箔, 烘托, 衬托
+finite|adj/n|有限的, 有穷的, 限定的
+forthcoming|adj/n|即将来临的
+flavour|n/v|味, 调味香料, 滋味, 香
+feasible|adj|能实行的, 可行的, 适宜的
+friction|n|摩擦, 摩擦治疗, 不和
+fracture|n/v|破碎, 骨折
+flock|n/v|兽群, 鸟群, 一群人, 大
+fibre|n|纤维, 构造, 纤维制品
+fixture|n|固定(状态), 固定物, 设
+forbid|v|禁止, 不准, 妨碍
+fashionable|adj|时髦的, 上流社会的, 流行
+formidable|adj|巨大的, 优秀的, 可怕的,
+furnished|adj|家具, 有家具的
+flank|n/v|侧面, 侧腹, 胁, 腰窝肉
+flare|n/v|闪光, 闪耀
+faulty|adj|有过失的, 有缺点的, 不完
+fertile|adj|可繁殖的, 肥沃的, 生产多
+furnace|n/v|火炉, 熔炉, 考验
+fuse|n/v|保险丝, 导火线
+fuss|n/v|大惊小怪, 小题大作, 忙乱
+famine|n|饥荒, 缺乏, 饥饿
+freeway|n|高速公路
+flaw|n|缺点, 裂纹, 瑕疵, 一阵
+fearful|adj|可怕的, 恐怕的, 担心的
+flux|n/v|流出, 涨潮, 变迁
+follower|n|从者, 属下, 追补者
+fearless|adj|大胆的, 勇敢的, 无畏的
+fragment|n|碎片, 破片, 片段
+fulfil|v|实践, 履行, 实行, 完成
+fireplace|n|壁炉
+favourable|adj|有用的, 良好的, 赞成的,
+flourish|v/n|繁荣, 茂盛, 活跃, 手舞
+finely|adv|雅致地, 仔细地, 敏锐地,
+fluent|adj|流利的, 流畅的
+fore|adj/adv/prep|在前的, 以前的
+fisherman|n|渔夫, 钓鱼者, 渔船
+flap|n/v|飘, 摆动, 拍打, 拍打声
+fabrication|n|制造, 建造, 虚构的谎言
+foreigner|n|外国人, 外地人
+formulation|n|系统陈述, 公式化, 配制
+flashlight|n|手电筒, 闪光信号灯
+flaming|adj|燃烧的, 热烈的, 色彩鲜明
+fertilizer|n|肥料, 促进发展者, 受精媒
+filth|n|污秽, 不洁, 猥亵
+fortnight|n|两星期
+futile|adj|无用的, 琐细的, 不重要的
+firefighter|n|<美>消防队员
+fluorescent|n/adj|荧光
+feudal|adj|封建制度的, 封地的, 领地
+foreseeable|adj|可预知的, 能预测的
+Frenchman|n|法国人
+fling|n/v|投掷, 急冲, 嘲弄
+forfeit|n/v/adj|没收物, 罚金, 丧失
+fro|adv|向那边, 向后
+fright|n|惊骇, 吃惊
+fruitful|adj|结果实的, 多实的, 产量多
+frail|adj/n|脆弱的, 虚弱的, 意志薄弱
+flatter|v|奉承, 阿谀, 使高兴
+fret|n/v|烦躁, 磨损, 焦急, 网状
+frown|n/v|皱眉
+fahrenheit|adj/n|华氏温度计的
+formulate|v|用公式表示, 明确叙述, 制
+fishery|n|渔业
+feeble|adj|微弱的, 衰弱的, 无效的
+flake|n/v|小薄片, 扁薄的一层, 火星
+fragrant|adj|芬香的, 馥郁的, 愉快的
+fireman|n|救火队员, 消防队员
+flask|n|细颈瓶, 烧瓶, 小水瓶
+foggy|adj|雾深的, 模糊的
+facet|n|(多面体的)面, 方面, 琢
+flannel|n|法兰绒, 法兰绒衣服
+foresee|v|预见, 预知
+fable|n/v|寓言, 神话, 谎言
+firewood|n|木柴
+furnish|v|供给, 提供, 装设
+fission|n|裂开, 分裂, 分体
+franc|n|法郎
+filament|n|细丝, 细线, 灯丝, 单纤
+flutter|n/v|摆动, 鼓翼, 烦扰
+fluency|n|流畅, 雄辩, 善辩
+fowl|n/v|鸟, 飞禽, 家禽
+fluctuate|v|变动, 起伏, 动摇
+footpath|n|步道, 人行道, 小路
+frustrate|v/adj|挫败, 击败, 破坏
+flatten|v|使...不活跃, 变平
+firework|n|烟火具, 烟火, 烟火信号弹
+futility|n|无用, 无益, 无价值
+forsake|v|放弃, 断念, 抛弃
+fabricate|v|制造, 建造, 装配, 伪造
+fluctuation|n|变动, 波动, 动摇
+frock|n|女礼服, 连衣裙, 工装, 
+forgetful|adj|健忘的, 易忘的
+freshen|v|(使)显得新鲜, (使)精神
+falter|v/n|支吾地说
+frightful|adj|可怕的, 惊人的, 丑的, 
+firmness|n|坚固, 坚牢, 坚定
+ferrous|adj|铁的, 含铁的, 亚铁的
+fingernail|n|手指甲
+fume|n/v|臭气, 烟, 激怒
+faultless|adj|完美的, 无缺点的
+fastener|n|结扎工, 使系牢之物
+fascinate|v|令人入神, 使着迷
+footstep|n|脚步, 脚步声, 足迹

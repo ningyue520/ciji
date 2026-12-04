@@ -1,0 +1,140 @@
+natural|adj|自然的
+normal|adj/n|正常的
+notice|v/n|注意到
+northern|adj|北方的
+net|n/adj/v|网
+native|adj/n|本地的
+neck|n/v|脖子
+novel|n/adj|小说
+nearby|adj/adv/prep|附近的
+narrow|adj/v|狭窄的
+noble|adj/n|高尚的
+nail|n|钉子
+northwest|n/adj/adv|西北
+nowadays|adv/n|现今
+nest|n/v|巢
+northeast|n/adj/adv|东北
+neat|adj|整洁的
+needle|n/v|针
+nod|v/n|点头
+no.|n|号码, 编号
+new|adj|新的, 陌生的, 最近的, 
+next|n/adj/adv|下一个
+number|n/v|数, 数字, 数目, 号码
+name|n/v/adj|名字, 名称, 姓名, 名义
+night|n|夜, 夜晚, 晚上, 黑暗,
+nothing|n/adv|无, 不关紧要之事, 零
+national|adj|国家的, 国立的, 全国性的
+news|n|新闻, 消息, 报导
+nice|adj|美好的, 和蔼的, 正派的,
+North|n/adj/adv|北方, 北
+November|n|十一月
+note|n/v|笔记, 记录, 注解, 票据
+network|n|网络, 广播网, 网状物
+nearly|adv|几乎, 密切地
+nature|n|自然, 大自然, 本性, 性
+nobody|n/pron|小人物, 无名小卒
+none|adv/pron/adj|一点也不, 毫不
+necessary|adj|必要的
+nation|n|国家, 民族
+negative|n/adj|否定, 否定语, 负数, 底
+nuclear|adj|核子的, 原子能的, 核的,
+noted|adj|著名的, 显著的, 扬名的
+numerous|adj|很多的, 数目众多的, 多数
+newspaper|n|报纸
+navy|n|海军, 海军人员, 海军军力
+normally|adv|正规地, 合规则, 正常地
+noise|n/v|噪音, 杂音, 响声, 喧闹
+nose|n/v|鼻子, 突出部分, 嗅觉
+neighborhood|n|附近, 邻近
+naturally|adv|自然地, 以自然力, 天生地
+necessarily|adv|必然地, 必须地, 必要地
+naked|adj|裸体的, 无装饰的, 无保护
+nervous|adj|神经紧张的, 不安的, 神经
+newly|adv|重新, 最近
+nowhere|adv|无处, 到处都无
+nurse|n/v|护士, 保姆, 奶妈
+narrative|n/adj|叙述, 故事
+nursing|n|看护, 养育
+nevertheless|adv/conj|然而, 虽然如此
+naval|adj|海军的, 军舰的, 有舰队的
+neutral|n/adj|中立者, 中立国, 非彩色,
+nasty|adj|污秽的, 下流的, 险恶的
+nonsense|n|无意义的事, 荒谬言行, 荒
+nerve|n/v|精神, 勇气, 叶脉, 神经
+nightmare|n|梦魇, 恶梦, 可怕的事物(
+notion|n|概念, 观念, 想法, 打算
+neighbor|n/v/adj|邻居
+noon|n|正午, 中午, 全盛期
+nutrition|n|营养, 营养学
+nationwide|adj|全国性的
+ninth|num|第九, 九分之一
+notable|n/adj|著名人士, 值得注意之事物
+nonetheless|conj/adv|然而, 尽管, 不过
+nut|n|坚果, 核心, 螺帽
+navigation|n|航行, 航海, 导航
+namely|adv|即, 就是, 换句话说
+nephew|n|侄子, 外甥
+negotiate|v|商议, 谈判, 交涉
+neighbourhood|n|邻接, 周围, 附近一带, 
+norm|n|基准, 模范, 标准, 准则
+notification|n|通知, 通告, 告示
+necessity|n|需要, 必需品, 必然
+nickname|n/v|绰号, 昵称
+nursery|n|托儿所, 苗圃, 温床
+necklace|n|项链
+naughty|adj|顽皮的, 没规矩的, 不适当
+notorious|adj|声名狼藉的, 臭名昭著的, 
+nap|n/v|小睡, 稍睡, 细毛, 孤注
+nickel|n/v|镍, 镍币, 五分镍币
+niece|n|侄女, 甥女
+neglect|n/v|疏忽, 忽略, 漏做
+negotiation|n|谈判, 磋商, 交涉
+neighbouring|adj|邻近的, 接壤的, 附近的
+nitrogen|n|氮
+naive|adj|天真的, 纯真的, 幼稚的
+noticeable|adj|显而易见的, 显著的, 值得
+notebook|n|笔记本, 手册, 期票簿
+negro|n/adj|黑人
+notify|v|通知, 通告, 报告
+nationality|n|国籍, 国家, 民族性
+ninety|num|九十, 九十个
+neighbour|n/adj/v|邻居, 邻接的东西, 邻国,
+noisy|adj|嘈杂的, 喧闹的
+needless|adj|不需要的, 不必要的
+novelty|n|新奇, 新鲜, 新奇的事物
+numerical|adj|数字的, 数值的, 以数字表
+nun|n|修女, 尼姑
+noun|n|名词
+novelist|n|小说家
+nominal|adj/n|名义上的, 名字的, 有名无
+nineteen|num|十九, 十九个
+nucleus|n|核心, 核子, 原子核, 起
+nominate|v|提名, 任命, 命名
+numb|adj/v|麻木的, 失去知觉的
+nutrient|adj/n|营养的, 滋养的
+nuisance|n|讨厌的东西, 讨厌的人, 损
+noteworthy|adj|值得注目的, 显著的
+notwithstanding|adv/prep/conj|虽然, 尽管
+notation|n|记号, 符号表示法, 注释
+neutron|n|中子
+noodle|n|面条, 笨蛋
+nylon|n|尼龙
+negligible|adj|可以忽略的, 不足取的, 无
+negligent|adj|疏忽的, 粗心的, 不在意的
+narration|n|叙述, 故事, 叙述文
+nurture|n/v|养育, 营养物, 培育
+neurology|n|神经病学
+northward|n/adj/adv|北方, 北
+napkin|n|餐巾, 餐巾纸, 尿布
+neuron|n|神经原, 轴索, 神经细胞
+nave|n|(教堂)中殿, 中央广场, 
+nourishment|n|滋养品, 养料, 营养
+normalization|n|常态化, 正常化, 正规化
+nourish|v|滋养, 使健壮, 怀有
+necessitate|v|迫使, 使成为必需, 需要
+narrate|v|说故事, 说明, 叙述
+northwards|adv|向北方
+necktie|n|领带
+nought|n|没有, 零, 无
+noisily|adv|吵闹地

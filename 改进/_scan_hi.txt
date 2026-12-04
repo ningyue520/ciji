@@ -1,0 +1,374 @@
+  1 access        | accessible      | -ible   | 通道                     | 易接近的, 可进入的, 可使用的, 易受影响的,
+  2 access        | accessary       | -ary    | 通道                     | 附属的, 附带的, 从犯的
+  3 account       | accountant      | -ant    | 报告, 解释, 估价, 理由, 利润, 算账 | 会计人员, 会计师
+  4 achieve       | achievement     | -ment   | 实现                     | 完成, 成就, 功业
+  5 act           | actually        | -ually  | 行动, 行为, 幕, 法案          | 事实上, 竟然, 如今, 现在
+  6 act           | react           | re-     | 行动, 行为, 幕, 法案          | 起反应, 起作用, 反攻
+  7 act           | interact        | inter-  | 行动, 行为, 幕, 法案          | 互相影响, 交互作用
+  8 act           | counteract      | counter- | 行动, 行为, 幕, 法案          | 抵消, 阻碍, 中和
+  9 action        | interaction     | inter-  | 行动                     | 交互作用, 交感
+ 10 advent        | adventure       | -ure    | 来到, 来临                 | 冒险, 冒险经历
+ 11 advise        | advisable       | -able   | 建议                     | 适当的, 明智的
+ 12 affect        | affective       | -ive    | 影响                     | 情感的, 表达感情的
+ 13 age           | postage         | post-   | 年龄, 老年, 成年, 寿命, 时代, 时期 | 邮资
+ 14 announce      | announcement    | -ment   | 宣布                     | 公告, 发表, 告知
+ 15 apart         | apartment       | -ment   | 成零碎, 成距离, 分别地, 分离着     | 房间, 公寓
+ 16 appear        | disappear       | dis-    | 出现, 显得, 来到             | 消失, 不见
+ 17 appearance    | disappearance   | dis-    | 出现, 露面, 外观, 外表, 出版     | 看不见, 失踪, 消失
+ 18 apply         | appliance       | -ance   | 申请                     | 器械, 用具, 应用
+ 19 appoint       | disappoint      | dis-    | 任命, 指定, 下令             | 使失望
+ 20 appointment   | disappointment  | dis-    | 约会, 委任的职位, 委派          | 失望
+ 21 approve       | disapprove      | dis-    | 批准                     | 不赞成
+ 22 arch          | archive         | -ive    | 拱门, 拱形, 足弓             | 把...存档
+ 23 associate     | association     | -ion    | 联想                     | 协会
+ 24 awe           | awfully         | -fully  | 敬畏                     | 恶劣地, 非常地, 极端地
+ 25 bag           | baggage         | -age    | 袋子, 袋状物                | 行李
+ 26 bill          | billion         | -ion    | 帐单, 清单, 钞票, 鸟嘴, 广告, 法案 | 十亿, 十亿个
+ 27 bound         | boundary        | -ary    | 必定的                    | 边界, 分界线
+ 28 box           | postbox         | post-   | 盒子, 箱, 方框, 一巴掌         | 邮筒
+ 29 break         | outbreak        | out-    | 休息, 中断, 破裂处, 绝交, 破晓, 突 | 爆发, 暴动
+ 30 breathe       | breathless      | -less   | 呼吸, 生存, 低语             | 喘不过气来的, 屏气的, 气喘吁吁的, 无风的,
+ 31 busy          | business        | -ness   | 忙碌的, 热闹的, 没空的          | 生意, 事情, 业务, 商业, 商行, 职责
+ 32 cab           | cabbage         | -age    | 出租车, 出租汽车, 出租马车        | 卷心菜
+ 33 cap           | capability      | -ability | 帽子                     | 能力, 性能, 约束力
+ 34 cap           | caption         | -tion   | 帽子                     | 说明, 字幕, 标题
+ 35 cap           | capable         | -able   | 帽子                     | 有能力的, 能的, 能干的
+ 36 cape          | capability      | -ability | 岬, 海角, 披肩, 斗蓬          | 能力, 性能, 约束力
+ 37 cape          | caption         | -tion   | 岬, 海角, 披肩, 斗蓬          | 说明, 字幕, 标题
+ 38 cape          | capable         | -able   | 岬, 海角, 披肩, 斗蓬          | 有能力的, 能的, 能干的
+ 39 capital       | capitalism      | -ism    | 首都                     | 资本主义
+ 40 car           | career          | -eer    | 汽车, 客车                 | 事业, 生涯, 成功
+ 41 car           | caress          | -ess    | 汽车, 客车                 | 爱抚, 拥抱
+ 42 card          | discard         | dis-    | 卡片, 纸牌, 节目单, 明信片, 梳棉机  | 丢弃, 抛弃
+ 43 care          | career          | -eer    | 小心, 照料, 忧虑             | 事业, 生涯, 成功
+ 44 care          | caress          | -ess    | 小心, 照料, 忧虑             | 爱抚, 拥抱
+ 45 case          | casual          | -ual    | 情形, 情况, 箱, 容器, 事实, 病例, | 随意的
+ 46 cast          | forecast        | fore-   | 演员阵容                   | 预报
+ 47 cent          | recent          | re-     | 分                      | 最近的, 近代的, 最新的
+ 48 charge        | discharge       | dis-    | 收费                     | 卸下, 放出, 解雇, 拔染, 履行, 放电
+ 49 cheer         | cheerful        | -ful    | 欢呼                     | 快活的, 高兴的, 兴高采烈的
+ 50 chief         | mischief        | mis-    | 领袖, 酋长, 长官, 主要部分       | 损害, 伤害, 灾祸, 恶作剧, 淘气
+ 51 cite          | recite          | re-     | 引用, 引证, 表彰             | 背诵, 朗读, 叙述
+ 52 civil         | civilize        | -ize    | 市民的, 公民的, 有礼貌的         | 使开化, 使文明
+ 53 claim         | reclaim         | re-     | 要求, 要求权, 断言, 权利        | 开垦, 改造, 感化, 纠正, 回收
+ 54 class         | classical       | -ical   | 班级, 阶级, 种类, 课          | 古典的, 正统派的, 经典的
+ 55 close         | disclose        | dis-    | 结束, 完结                 | 揭露, 透露
+ 56 coal          | coalition       | -ition  | 煤                      | 结合体, 结合, 联合
+ 57 collect       | recollect       | re-     | 收集                     | 回忆, 回想, 忆起
+ 58 come          | comment         | -ment   | 过来, 来, 到达, 出现, 开始      | 评论
+ 59 come          | overcome        | over-   | 过来, 来, 到达, 出现, 开始      | 克服
+ 60 compass       | compassion      | -ion    | 指南针                    | 同情, 怜悯
+ 61 compete       | competence      | -ence   | 竞争, 对抗                 | 胜任, 职称, 能力
+ 62 compete       | competent       | -ent    | 竞争, 对抗                 | 能干的, 胜任的, 有效的, 足够的
+ 63 comply        | compliment      | -ment   | 顺从, 依从                 | 称赞, 恭维, 敬意
+ 64 confer        | conference      | -ence   | 授予, 带来                 | 会议
+ 65 conserve      | conservation    | -ation  | 蜜饯, 果酱                 | 保护, 保存
+ 66 conserve      | conservative    | -ative  | 蜜饯, 果酱                 | 保守的, 守旧的, 有保存力的
+ 67 consider      | considerable    | -able   | 考虑, 思考, 认为             | 相当的, 可观的, 重要的
+ 68 consult       | consultant      | -ant    | 查阅                     | 顾问, 征询意见者
+ 69 content       | contention      | -ion    | 内容                     | 争论, 争辩, 所持的论点
+ 70 convene       | convention      | -tion   | 集合, 召集, 召唤             | 大会, 协定, 惯例, 约定
+ 71 converse      | conversation    | -ation  | 相反的事物, 倒, 逆向           | 会话, 说话, 交谈
+ 72 converse      | conversion      | -ion    | 相反的事物, 倒, 逆向           | 转变, 转换, 改变宗教信仰, 换位法
+ 73 cord          | record          | re-     | 绳索, 束缚                 | 记录
+ 74 count         | discount        | dis-    | 数                      | 折扣
+ 75 course        | discourse       | dis-    | 课程                     | 谈话, 演讲
+ 76 course        | intercourse     | inter-  | 课程                     | 交往, 交流
+ 77 court         | courteous       | -eous   | 法庭                     | 彬彬有礼, 谦恭的
+ 78 cover         | recover         | re-     | 盖子, 封面, 藉口             | 康复
+ 79 cover         | uncover         | un-     | 盖子, 封面, 藉口             | 揭露, 揭开, 暴露, 脱帽致敬
+ 80 cover         | discover        | dis-    | 盖子, 封面, 藉口             | 发现
+ 81 cure          | curious         | -ious   | 治愈                     | 好奇的, 求知的, 古怪的
+ 82 current       | recurrent       | re-     | 涌流, 趋势, 流              | 再发生的, 定期重复的, 循环的
+ 83 cycle         | cyclist         | -ist    | 循环                     | 骑脚踏车的人
+ 84 dam           | damage          | -age    | 水坝                     | 损害
+ 85 defend        | defendant       | -ant    | 防护, 辩护, 防卫             | 被告
+ 86 depart        | department      | -ment   | 离开, 出发, 背离, 违反, 去世     | 部门, 系, 机关
+ 87 depend        | dependant       | -ant    | 靠, 视...而定, 信赖          | 家眷, 侍从, 食客
+ 88 deposit       | deposition      | -ion    | 存款                     | 免职, 作证, 沉淀
+ 89 derive        | derivation      | -ation  | 得自                     | 推论, 推导, 来历
+ 90 descend       | descendant      | -ant    | 下降, 世代相传, 屈尊, 袭击       | 后裔, 子孙
+ 91 design        | designate       | -ate    | 设计                     | 指定, 指明, 称呼
+ 92 destine       | destination     | -ation  | 注定, 预定                 | 目的地, 目标, 目的
+ 93 die           | diary           | -ary    | 死亡, 消逝, 平息, 熄灭, 漠然, 渴望 | 日记
+ 94 direct        | direction       | -ion    | 直接的                    | 方向, 指导, 趋势
+ 95 direct        | redirect        | re-     | 直接的                    | 重新寄送, 使改道, 使改方向
+ 96 disc          | discern         | -ern    | 圆盘, 唱片                 | 辨别, 看清楚, 了解
+ 97 distinct      | distinction     | -ion    | 清楚的, 显著的, 不同的          | 区别
+ 98 diverse       | diversion       | -ion    | 不同的, 变化多的              | 转移
+ 99 document      | documentary     | -ary    | 文件                     | 记录片
+100 door          | outdoor         | out-    | 门                      | 户外的, 屋外的, 露天的
+101 dorm          | dormant         | -ant    | 宿舍                     | 睡眠状态的, 静止的
+102 due           | subdue          | sub-    | 到期的                    | 使服从, 压制, 减弱, 抑制, 克制
+103 ease          | disease         | dis-    | 容易                     | 疾病, 弊病
+104 edit          | edition         | -ion    | 编辑, 编校, 修订, 剪辑         | 版本, 版, 翻版
+105 effect        | effective       | -ive    | 影响                     | 有效的, 有力的, 实际的
+106 efficient     | coefficient     | co-     | 有效率的, 能干的              | 系数
+107 element       | elementary      | -ary    | 元件, 元素, 要素             | 初步的, 基本的
+108 empire        | empirical       | -ical   | 帝国, 帝权                 | 完全跟据经验的, 经验主义的
+109 end           | endure          | -ure    | 结束, 终点, 目标, 末端, 梢, 死亡, | 忍受, 忍耐, 容忍, 耐
+110 end           | endless         | -less   | 结束, 终点, 目标, 末端, 梢, 死亡, | 不停的, 无穷尽的, 无尽的
+111 engine        | engineer        | -eer    | 发动机                    | 工程师
+112 enjoy         | enjoyable       | -able   | 享受, 喜欢, 欣赏             | 可从中得到乐趣的, 令人愉快的
+113 eve           | event           | -ent    | 前夕, 前夜                 | 事件, 结果, 事情的进程, 竞赛项目
+114 event         | eventually      | -ually  | 事件, 结果, 事情的进程, 竞赛项目    | 最后, 终于
+115 exhaust       | exhaustion      | -ion    | 排气, 排气装置, 废气           | 抽空, 耗尽, 疲惫, 筋疲力尽
+116 exploit       | exploitation    | -ation  | 利用                     | 开发, 开采, 剥削
+117 expose        | exposition      | -ition  | 使暴露, 使曝光, 揭穿, 陈列       | 阐述, 讲解, 说明, 博览会, 展览会
+118 face          | faction         | -tion   | 脸, 面容, 正面, 外观          | 小派系, 内讧
+119 face          | preface         | pre-    | 脸, 面容, 正面, 外观          | 序, 绪言, 前言
+120 fact          | faction         | -ion    | 事实, 真实性, 真相, 细节, 论据    | 小派系, 内讧
+121 fair          | fairness        | -ness   | 公平的                    | 晴朗, 光明正大, 美丽
+122 fault         | faultless       | -less   | 过错, 故障, 毛病             | 完美的, 无缺点的
+123 fault         | default         | de-     | 过错, 故障, 毛病             | 违约, 不履行责任, 缺席, 默认值
+124 fear          | fearless        | -less   | 害怕                     | 大胆的, 勇敢的, 无畏的
+125 feat          | feature         | -ure    | 壮举, 功绩, 技艺表演           | 面孔的一部分(如眼、口等), 特征, 容貌, 特
+126 feat          | defeat          | de-     | 壮举, 功绩, 技艺表演           | 击败
+127 fence         | defence         | de-     | 栅栏                     | 防卫, 防卫设备
+128 fine          | finance         | -ance   | 罚款, 罚金, 晴天, 精细         | 财政
+129 fine          | finish          | -ish    | 罚款, 罚金, 晴天, 精细         | 完成, 结束, 末道漆, 磨光, 完美
+130 fine          | finally         | -ally   | 罚款, 罚金, 晴天, 精细         | 最后, 终于
+131 fine          | define          | de-     | 罚款, 罚金, 晴天, 精细         | 定义, 规定, 使明确
+132 firm          | firmness        | -ness   | 公司                     | 坚固, 坚牢, 坚定
+133 fit           | outfit          | out-    | 适宜, 合身, 发作, 痉挛         | 用具, 配备, 机构
+134 flour         | flourish        | -ish    | 面粉, 粉沫, 碎粉             | 繁荣, 茂盛, 活跃, 手舞足蹈
+135 fold          | unfold          | un-     | 折叠                     | 展开, 打开, 披露, 开展, 挑明
+136 forge         | forgive         | -ive    | 熔炉, 铁工厂                | 原谅, 宽恕, 免除
+137 form          | reform          | re-     | 形状, 形体, 类型, 方式, 表格, 形式 | 改革
+138 fresh         | refresh         | re-     | 新鲜的                    | 使恢复精神
+139 fund          | refund          | re-     | 基金, 资金, 存款, 财源, 贮藏     | 偿还
+140 fur           | furious         | -ious   | 毛皮                     | 狂怒的, 激烈的, 吵闹的
+141 fuse          | refuse          | re-     | 保险丝, 导火线               | 拒绝
+142 general       | generalize      | -ize    | 总的                     | 一般化, 概括, 推广
+143 generate      | degenerate      | de-     | 产生, 发生, 导致             | 堕落的
+144 govern        | government      | -ment   | 统治, 支配, 管理             | 政府, 内阁
+145 grace         | disgrace        | dis-    | 优雅, 风度, 慈悲, 恩惠, 体面, 赦免 | 耻辱, 不名誉
+146 grade         | gradually       | -ually  | 等级, 年级, 阶段, 成绩, 程度, 坡度 | 逐渐地
+147 grade         | gradual         | -ual    | 等级, 年级, 阶段, 成绩, 程度, 坡度 | 逐渐的, 渐增的
+148 grave         | gravity         | -ity    | 墓穴, 坟墓, 终结, 死亡         | 地心引力, 重力
+149 gust          | disgust         | dis-    | 突然一阵, 趣味, 爱好           | 厌恶, 嫌恶
+150 hare          | harness         | -ness   | 野兔                     | 马具, 挽具状带子, 甲胄
+151 haul          | overhaul        | over-   | 用力拖拉, 拖运, 强拉, 捕获量, 拖运距 | 分解检查, 翻修, 精细检查, 彻底革新
+152 hoe           | hoist           | -ist    | 锄头                     | 升高, 起重机, 推动
+153 hospital      | hospitality     | -ity    | 医院                     | 款待, 亲切, 殷勤
+154 ignore        | ignorance       | -ance   | 不理睬, 忽视, 驳回, 忽略        | 无知, 愚味
+155 import        | importance      | -ance   | 进口                     | 重要, 重要性, 重要地位, 自大
+156 import        | important       | -ant    | 进口                     | 重要的, 有地位的, 大量的, 显要的, 自负的
+157 incident      | incidentally    | -ally   | 事件                     | 伴随地, 偶然, 顺便
+158 initiate      | initiative      | -ive    | 入会, 开始                 | 主动行动, 首创精神, 主动权
+159 inn           | innate          | -ate    | 旅馆                     | 先天的, 天生的
+160 inside        | insidious       | -ious   | 内部                     | 隐伏的, 阴险的, 狡猾的
+161 institute     | institution     | -ion    | 学会                     | 机构, 惯例, 制度
+162 intersect     | intersection    | -ion    | 贯穿, 横穿                 | 交集, 十字路口, 交叉点
+163 ion           | union           | un-     | 离子                     | 联盟, 联合, 结合, 工会
+164 iron          | ironically      | -ically | 铁                      | 冷嘲地, 挖苦地, 讽刺地, 令人啼笑皆非地
+165 judge         | judgement       | -ment   | 法官                     | 审判, 判决, 判断
+166 kind          | kindness        | -ness   | 种类, 性质, 方式             | 仁慈, 亲切, 和蔼
+167 kind          | unkind          | un-     | 种类, 性质, 方式             | 不仁慈的, 不亲切的
+168 late          | relate          | re-     | 迟的, 晚的, 已故的            | 有关
+169 lay           | relay           | re-     | 放置                     | 驿马, 替班, 中继, 接力
+170 lay           | delay           | de-     | 放置                     | 耽搁
+171 lease         | release         | re-     | 租约, 租期, 租              | 释放, 发泄, 豁免, 发行, 释放证书
+172 liability     | reliability     | re-     | 责任, 债务, 倾向             | 信度, 可靠性
+173 liberate      | deliberate      | de-     | 解放, 释放, 使自由            | 深思熟虑的, 故意的, 从容的
+174 lie           | liability       | -ability | 谎言, 假象, 位置             | 责任, 债务, 倾向
+175 lie           | liable          | -able   | 谎言, 假象, 位置             | 有义务的, 应负责的, 有...倾向的
+176 light         | delight         | de-     | 光, 光亮, 灯, 日光, 发光体, 光源, | 快乐
+177 like          | unlike          | un-     | 相似的, 同样的               | 不像
+178 like          | dislike         | dis-    | 相似的, 同样的               | 不喜欢
+179 line          | outline         | out-    | 线                      | 大纲
+180 liter         | literate        | -ate    | 公升                     | 学者
+181 liter         | literary        | -ary    | 公升                     | 文学的, 文艺的, 精通文学的
+182 liter         | literally       | -ally   | 公升                     | 逐字地, 按照字面上地, 不夸张地
+183 liver         | deliver         | de-     | 肝脏, 生活者, 居民            | 递送, 陈述, 释放, 发表, 引渡, 投递, 
+184 load          | unload          | un-     | 负荷                     | 卸货
+185 log           | logical         | -ical   | 记录, 圆木, 日志, 计程仪        | 合乎逻辑的, 合理的
+186 look          | overlook        | over-   | 一看, 神色, 样子, 面容         | 忽略
+187 main          | remain          | re-     | 主要的                    | 保持, 逗留, 剩余
+188 major         | majority        | -ity    | 主要的                    | 多数, 大半
+189 man           | mansion         | -sion   | 男人, 人类, 人              | 大厦, 宅邸
+190 man           | manage          | -age    | 男人, 人类, 人              | 管理
+191 man           | manual          | -ual    | 男人, 人类, 人              | 手册, 指南
+192 man           | postman         | post-   | 男人, 人类, 人              | 邮递员
+193 mark          | remark          | re-     | 标志, 分数, 马克, 痕迹, 斑点, 靶子 | 评论
+194 mat           | mature          | -ure    | 垫子                     | 成熟的
+195 mate          | mature          | -ure    | 配偶, 对手, 助手, (象棋)将死     | 成熟的
+196 material      | materialism     | -ism    | 材料                     | 唯物主义
+197 member        | remember        | re-     | 成员, 会员                 | 记得, 回忆起, 记住, 铭记, 纪念
+198 mess          | message         | -age    | 混乱                     | 消息
+199 mill          | million         | -ion    | 压榨机, 磨坊, 制造厂           | 百万, 无数
+200 minor         | minority        | -ity    | 未成年人, 副修科目             | 少数
+201 miss          | mission         | -ion    | 失误, 避免, 失败, 小姐         | 任务, 代表团, 使命, 传教团
+202 miss          | dismiss         | dis-    | 失误, 避免, 失败, 小姐         | 解雇
+203 mob           | mobility        | -ility  | 暴民, 民众, 暴徒             | 可动性, 流动性, 机动性
+204 mode          | modify          | -ify    | 模态, 调式, 样式, 文体, 状态, 方式 | 修正, 变更, 修饰, 缓和, 减轻
+205 mode          | modern          | -ern    | 模态, 调式, 样式, 文体, 状态, 方式 | 现代人, 有思想的人
+206 module        | modulate        | -ate    | 组件, 模数                 | 调整, 使转调, 控制
+207 mortal        | mortality       | -ity    | 生物, 人类                 | 必死的命运, 死亡数目, 死亡率
+208 muse          | musical         | -ical   | 沉思, 冥想                 | 音乐的
+209 mute          | mutual          | -ual    | 哑子, 哑音字母, 弱音器          | 相互的, 共有的
+210 needle        | needless        | -ess    | 针                      | 不需要的, 不必要的
+211 note          | notify          | -ify    | 笔记, 记录, 注解, 票据, 符号, 显要 | 通知, 通告, 报告
+212 note          | notion          | -ion    | 笔记, 记录, 注解, 票据, 符号, 显要 | 概念, 观念, 想法, 打算, 别致的小东西
+213 note          | denote          | de-     | 笔记, 记录, 注解, 票据, 符号, 显要 | 指示, 表示
+214 object        | objection       | -ion    | 物体                     | 异议, 反对, 不喜欢, 缺点, 缺陷, 妨碍,
+215 opera         | operation       | -tion   | 歌剧                     | 操作, 动作, 手术, 运算, 作用, 业务
+216 opt           | optical         | -ical   | 选择                     | 眼睛的, 视觉的, 光学的
+217 opt           | optics          | -ics    | 选择                     | 光学
+218 order         | disorder        | dis-    | 次序, 规则, 命令             | 杂乱, 混乱
+219 pair          | repair          | re-     | 一双, 一对, 一副             | 修理
+220 parade        | paradise        | -ise    | 游行, 炫耀, 阅兵             | 天堂, 乐园, 伊甸园
+221 part          | depart          | de-     | 部分, 局部, 零件, 要素, 等分, 职责 | 离开, 出发, 背离, 违反, 去世
+222 part          | counterpart     | counter- | 部分, 局部, 零件, 要素, 等分, 职责 | 副本, 复本, 配对物, 相应物
+223 party         | partition       | -tion   | 宴会, 党, 政党, 团体, 当事人, 聚会 | 分割, 隔离物, 隔墙, 财产分割
+224 party         | partially       | -ally   | 宴会, 党, 政党, 团体, 当事人, 聚会 | 部分地, 一部分地, 不公平地
+225 pass          | passion         | -ion    | 经过, 要隘, 途径, 通行, 护照, 及格 | 激情, 酷爱, 热爱, 强烈感情, 耶稣受难(故
+226 pass          | passive         | -ive    | 经过, 要隘, 途径, 通行, 护照, 及格 | 消极的, 被动的, 冷漠的, 顺从的, 无源的
+227 pass          | overpass        | over-   | 经过, 要隘, 途径, 通行, 护照, 及格 | 天桥, 旱桥, 立交桥
+228 paste         | pasture         | -ure    | 面团, 面食, 浆糊, 糊状物, 粘贴, 用 | 牧场, 草地, 牧草
+229 pat           | pattern         | -ern    | 轻拍                     | 模式
+230 pat           | patent          | -ent    | 轻拍                     | 专利权, 许可证, 执照, 专利品, 素质
+231 patch         | dispatch        | dis-    | 片, 补缀, 碎片, 斑, 傻瓜       | 派遣
+232 pen           | pension         | -sion   | 钢笔, 笔, 笔调, 笔杆子, 作家, 围栏 | 养老金
+233 pet           | petition        | -ition  | 宠物                     | 请愿, 诉状, 陈情书, 申请, 祈求, 祷文
+234 petition      | repetition      | re-     | 请愿, 诉状, 陈情书, 申请, 祈求, 祷 | 重复, 背诵, 循环, 复制品, 副本
+235 pie           | pious           | -ous    | 馅饼, 财富, 总额, 贪污受贿, 杂乱,  | 虔诚的, 敬神的, 尽责的, 可嘉的, 不可能实
+236 place         | replace         | re-     | 地方, 地点, 位置, 住所, 座位, 地位 | 代替, 替换, 放回, 归还
+237 play          | display         | dis-    | 游戏, 游玩, 玩笑, 运动, 比赛, 赌博 | 显示, 陈列, 炫耀, 显示器
+238 plenty        | plentiful       | -ful    | 充足                     | 许多的, 丰富的, 丰饶的
+239 pole          | polish          | -ish    | 杆                      | 波兰的
+240 polite        | politics        | -ics    | 有礼貌的, 文雅的, 客气的, 有教养的   | 政治, 政治学, 政见, 政治活动
+241 poll          | pollution       | -ution  | 投票, 民意测验, 选举投票, 投票数, 一 | 污染, 玷污
+242 pore          | portion         | -tion   | 毛孔, 小孔, 气孔             | 部分, 一份, 命运, 嫁妆
+243 port          | portable        | -able   | 港口                     | 可携带的, 可搬运的, 可移动的
+244 port          | portion         | -ion    | 港口                     | 部分, 一份, 命运, 嫁妆
+245 port          | report          | re-     | 港口                     | 报告, 报道, 传说, 案情报告, 爆炸声, 成
+246 pose          | position        | -ition  | 姿势, 姿态, 装模作样, 伪装       | 位置
+247 pose          | dispose         | dis-    | 姿势, 姿态, 装模作样, 伪装       | 处理, 排列, 布置
+248 position      | deposition      | de-     | 位置                     | 免职, 作证, 沉淀
+249 post          | posture         | -ure    | 柱, 杆, 准星, 邮件, 邮政, 标竿,  | 姿势, 态度, 情形, 形势
+250 present       | presentation    | -ation  | 现在, 礼品, 瞄准             | 赠与, 描述, 介绍
+251 present       | represent       | re-     | 现在, 礼品, 瞄准             | 代表
+252 press         | pressure        | -ure    | 按                      | 压力
+253 press         | repress         | re-     | 按                      | 镇压, 抑制, 压制
+254 press         | depress         | de-     | 按                      | 使沮丧, 压低, 降低, 使萧条
+255 prime         | primate         | -ate    | 最佳部分, 初期, 全盛期          | 大主教, 灵长目动物
+256 prime         | primary         | -ary    | 最佳部分, 初期, 全盛期          | 主要的
+257 probe         | probability     | -ability | 探索, 调查, 探针, 探测器        | 可能性, 或然率, 几率, 概率
+258 probe         | probable        | -able   | 探索, 调查, 探针, 探测器        | 很可能的
+259 process       | procession      | -ion    | 过程                     | 队伍, 连续, 列队行进, 涌出
+260 prospect      | prospective     | -ive    | 景色, 展望                 | 预期的, 将来的
+261 public        | publicize       | -ize    | 公共的                    | 宣传
+262 put           | output          | out-    | 放, 摆, 安置, 移动, 发射, 投掷,  | 输出, 产品, 产量
+263 quest         | question        | -ion    | 探索, 寻求, 调查             | 问题, 询问
+264 question      | questionable    | -able   | 问题, 询问                 | 可疑的
+265 quota         | quotation       | -tion   | 配额, 限额                 | 引用语, 语录, 牌价, 报价
+266 refer         | reference       | -ence   | 提到                     | 参考
+267 regard        | regardless      | -less   | 把…视为                   | 不管, 不注意, 不顾
+268 regime        | regiment        | -ent    | 政权, 当权期间, 政体, 社会制度, 体制 | （军队）团, 大量（人或物）
+269 regular       | regularity      | -ity    | 定期的                    | 规则性, 匀整, 正规, 经常
+270 relate        | relative        | -ive    | 有关                     | 亲戚
+271 relative      | relativity      | -ity    | 亲戚                     | 有关系, 相关性, 相对性
+272 remark        | remarkable      | -able   | 评论                     | 不平常的, 值得注意的, 显著的
+273 reside        | residual        | -ual    | 住, 居留, 属于              | 残渣的, 剩余的
+274 resolute      | resolution      | -ion    | 果断的人                   | 解析, 决心, 坚定, 决定, 决议, 消除, 
+275 respect       | respective      | -ive    | 尊敬                     | 分别的, 各自的
+276 response      | responsibility  | -ibility | 反应, 回答, 响应             | 责任, 职责, 负担, 可靠性
+277 response      | responsible     | -ible   | 反应, 回答, 响应             | 有责任的, 负责的, 责任重大的
+278 ride          | deride          | de-     | 骑马, 乘坐, 乘车, 搭便车        | 嘲弄, 嘲笑
+279 rot           | rotation        | -ation  | 腐烂                     | 旋转, 循环, 轮流
+280 rot           | rotate          | -ate    | 腐烂                     | 辐状的
+281 rot           | rotary          | -ary    | 腐烂                     | 旋转的, 轮流的
+282 rotate        | rotation        | -ion    | 辐状的                    | 旋转, 循环, 轮流
+283 rub           | rubbish         | -ish    | 摩擦, 困难, 障碍, 磨损处        | 废物, 垃圾, 胡说
+284 sale          | salary          | -ary    | 出售, 卖, 拍卖, 销售额, 廉价出售   | 薪水
+285 save          | savage          | -age    | 拯救                     | 未开化的, 野蛮的, 无礼的, 残酷的, 原始的
+286 scent         | descent         | de-     | 气味, 香味, 香水, 踪迹, 痕迹, 线索 | 降落, 家系, 侵袭, 血统
+287 script        | scripture       | -ure    | 手迹, 手稿, 正本, 手写体        | 圣经, 圣经的一节, 圣经的一句, 铭文
+288 search        | research        | re-     | 搜寻                     | 研究
+289 section       | intersection    | inter-  | 部分                     | 交集, 十字路口, 交叉点
+290 see           | seize           | -ize    | 看见, 查看, 参观, 游览, 理解, 知道 | 抓住
+291 sense         | nonsense        | non-    | 感觉                     | 无意义的事, 荒谬言行, 荒唐
+292 serve         | reserve         | re-     | 可作...用, 服务, 经历, 招待, 供应 | 预订
+293 serve         | preserve        | pre-    | 可作...用, 服务, 经历, 招待, 供应 | 保护
+294 serve         | deserve         | de-     | 可作...用, 服务, 经历, 招待, 供应 | 值得
+295 set           | preset          | pre-    | 日落, 同伙, 组合, 集合, 装置     | 事先调整
+296 set           | outset          | out-    | 日落, 同伙, 组合, 集合, 装置     | 着手, 开头, 最初
+297 short         | shortage        | -age    | 短的, 近的, 矮的, 短期的, 简短的,  | 不足, 缺乏
+298 side          | reside          | re-     | 旁边, 侧, 方面, 胁, 侧边, 血统   | 住, 居留, 属于
+299 sign          | resign          | re-     | 迹象                     | 辞职
+300 sign          | design          | de-     | 迹象                     | 设计
+301 sing          | missing         | mis-    | 唱, 唱歌, 演唱, 鸣, 啼        | 不见的, 缺少的
+302 sole          | solution        | -ution  | 脚掌, 鞋底, 底部             | 解决, 解答, 溶液
+303 sort          | resort          | re-     | 种类                     | 度假胜地, 手段, 凭借, 常去之地
+304 space         | spaceship       | -ship   | 空间                     | 宇宙飞船
+305 space         | spacious        | -ious   | 空间                     | 广大的, 宽广的
+306 span          | spanish         | -ish    | 指距, 全长, 跨距, 一段时间, 小范围  | 西班牙人, 西班牙语
+307 special       | specialist      | -ist    | 特别的                    | 专家
+308 specific      | specification   | -ation  | 具体的                    | 规格, 详述, 详细说明书
+309 specific      | specifically    | -ally   | 具体的                    | 特定地, 明确地, 按特性
+310 spoon         | spoonful        | -ful    | 勺                      | 一匙
+311 stab          | stability       | -ility  | 刺, 戳, 剧痛, 尝试, 努力       | 安定, 稳定性, 坚实, 巩固
+312 stain         | stainless       | -less   | 污点                     | 无瑕疵的, 不锈的
+313 stand         | understand      | under-  | 站立, 站住, 停顿, 讲台, 看台, 立场 | 理解, 了解, 领会, 听说, 懂
+314 state         | statement       | -ment   | 状态                     | 陈述, 指令, 声明
+315 state         | station         | -ion    | 状态                     | 车站, 站, 局, 驻地, 位置, 身分, 地位
+316 station       | stationary      | -ary    | 车站, 站, 局, 驻地, 位置, 身分,  | 不动的, 静止的, 不变的, 固定的, 停留的
+317 store         | restore         | re-     | 商店, 贮藏, 仓库, 备用品, 存储器   | 回复, 恢复, 归还, 修补, 修复
+318 strain        | restrain        | re-     | 紧张, 拉紧, 张力, 过劳, 扭伤, 血缘 | 抑制, 阻止, 束缚
+319 strict        | restrict        | re-     | 严厉的, 绝对的, 详尽的, 严格的, 精确 | 限制, 限定, 约束
+320 subscript     | subscription    | -ion    | 下标的, 写在底下的             | 捐献, 订金, 订阅, 签署, 同意
+321 success       | succession      | -ion    | 成功, 成就, 胜利             | 连续, 继承权, 继位, 演替, 地层次序
+322 success       | successive      | -ive    | 成功, 成就, 胜利             | 继承的, 连续的
+323 suit          | suitable        | -able   | 套装                     | 适当的, 相配的
+324 superior      | superiority     | -ity    | 更好的                    | 优越, 高傲
+325 tail          | retail          | re-     | 尾巴                     | 零售
+326 tail          | detail          | de-     | 尾巴                     | 细节, 详情
+327 take          | overtake        | over-   | 拿, 取, 抓, 带领, 获得, 就座, 接 | 赶上, 突然降临于, 压倒, 代替
+328 take          | mistake         | mis-    | 拿, 取, 抓, 带领, 获得, 就座, 接 | 错误, 误会
+329 tale          | talent          | -ent    | 故事, 谎言, 谣言, 陈述, 叙述     | 天才, 才能, 有才干的人, 天资
+330 tend          | pretend         | pre-    | 倾向于                    | 假装, 伪称, 自命, 自称
+331 tent          | tentative       | -ative  | 帐篷                     | 试验
+332 test          | testify         | -ify    | 测验                     | 证明, 作证, 声明, 表明
+333 text          | texture         | -ure    | 文本, 正文, 课文, 主题, 圣经文句,  | (织物的)密度, (材料等的)结构, 纹理
+334 text          | pretext         | pre-    | 文本, 正文, 课文, 主题, 圣经文句,  | 借口, 托词
+335 thought       | thoughtful      | -ful    | 想法                     | 深思的, 体贴的
+336 thought       | thoughtless     | -less   | 想法                     | 欠考虑的, 无深虑的, 轻率的
+337 throw         | overthrow       | over-   | 投, 掷, 抛, 发射, 摔下, 匆匆穿上( | 推翻, 瓦解, 倾覆
+338 tie           | untie           | un-     | 系                      | 解开
+339 till          | distill         | dis-    | 直到, 在...以前, 迄          | 蒸馏
+340 tire          | retire          | re-     | 轮胎                     | 退休
+341 tract         | distract        | dis-    | 大片土地, 地带, 小册子          | 转移, 分心, 使发狂
+342 tract         | subtract        | sub-    | 大片土地, 地带, 小册子          | 减去, 扣掉, 减少
+343 trade         | tradition       | -ition  | 贸易                     | 传说, 传统, 交付
+344 treat         | retreat         | re-     | 对待                     | 休息寓所, 撤退, 隐居, 退避
+345 tribute       | distribute      | dis-    | 贡物, 礼物, 颂辞             | 分配, 散布, 分发
+346 turn          | return          | re-     | 转弯, 转动, 旋转, 翻转, 一圈, 顺次 | 回来, 返回, 来回票, 归还, 报答, 利润率
+347 turn          | overturn        | over-   | 转弯, 转动, 旋转, 翻转, 一圈, 顺次 | 倾覆, 破灭, 革命
+348 type          | typist          | -ist    | 类型                     | 打字员
+349 tyre          | tyrant          | -ant    | 轮胎                     | 暴君
+350 union         | reunion         | re-     | 联盟, 联合, 结合, 工会         | 团圆, 重聚
+351 universe      | university      | -ity    | 宇宙, 星系, (思想等)范围        | 大学
+352 upon          | coupon          | co-     | 在...之上, 迫近, 紧接着        | 息票, 赠券
+353 urge          | urgent          | -ent    | 力劝                     | 紧急的, 急迫的, 催逼的
+354 use           | usual           | -ual    | 使用, 习惯, 使用价值, 用法, 使用权  | 平常的, 通常的
+355 van           | vanity          | -ity    | 货车, 篷车, 先锋, 前驱, 前卫     | 虚荣心, 虚无, 自负, 空虚, 时髦的小摆饰
+356 van           | vanish          | -ish    | 货车, 篷车, 先锋, 前驱, 前卫     | 消失, 不见, 成为零
+357 veal          | reveal          | re-     | 小牛肉                    | 露出, 显示, 透露, 揭露, 泄露, (神)启
+358 vent          | prevent         | pre-    | 排气口, 出口, 通风孔, 发泄       | 预防, 防止, 阻止, 妨碍
+359 verse         | reverse         | re-     | 诗, 韵文, 诗句              | 相反, 背面, 倒退, 挫折, 失败
+360 vice          | device          | de-     | 副的                     | 装置, 设计, 策略, 发明物, 设备
+361 view          | review          | re-     | 景色                     | 回顾
+362 view          | preview         | pre-    | 景色                     | 事先查看, 预览
+363 view          | interview       | inter-  | 景色                     | 面试
+364 virtue        | virtually       | -ally   | 德行, 美德, 优点, 功效, 效力     | 事实上
+365 vision        | revision        | re-     | 视觉, 眼光, 视力, 幻想         | 校订, 修正, 修订本, 修订版
+366 vision        | supervision     | super-  | 视觉, 眼光, 视力, 幻想         | 监督, 管理
+367 visual        | visualize       | -ize    | 视觉的                    | 使看得见, 使具体化, 想象, 设想
+368 volt          | revolt          | re-     | 伏特                     | 叛乱, 反抗, 反感
+369 war           | warrant         | -ant    | 战争                     | 授权, 正当理由, 根据, 证明, 批准, 凭证
+370 ward          | reward          | re-     | 病房, 守卫, 保卫, 保护, 监护, 牢房 | 报酬
+371 watch         | watchful        | -ful    | 观察, 手表, 看守, 守护, 监视, 值班 | 注意的, 警戒的, 警醒的, (时间)醒着换过的
+372 wear          | underwear       | under-  | 穿着, 戴, 使用, 耗损, 服装, 耐久性 | 内衣
+373 wit           | witness         | -ness   | 机智, 智力, 头脑, 理智, 妙语, 机智 | 目击者
+374 wonder        | wonderful       | -ful    | 想知道                    | 令人惊奇的, 奇妙的, 极好的

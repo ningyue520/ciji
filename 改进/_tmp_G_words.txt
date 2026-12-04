@@ -1,0 +1,210 @@
+general|adj/n|总的
+goal|n|目标
+gain|v/n|获得
+guide|v/n|引导
+guard|v/n|保卫
+golf|n/v|高尔夫球
+graduate|v/n/adj|毕业
+guarantee|v/n|保证
+glory|n/v|光荣
+globe|n|地球
+garage|n|车库
+gather|v|聚集
+grain|n|谷物
+grasp|v/n|抓住
+glance|v/n|瞥
+gesture|n/v|手势
+goose|n|鹅
+glue|n/v|胶水
+gown|n|长袍
+glove|n/v|手套
+glare|v/n|怒视
+get|v/n|得到, 获得, 变成, 使得
+good|n/adj|善行, 好处, 利益
+go|v/n|去, 走, 达到, 运转, 
+great|adj/adv/n|大的, 非常的, 主要的, 
+game|n/v/adj|比赛, 玩耍, 比分, 得胜
+give|n/v|弹性, 适应性
+God|n/v|上帝, 神像, 偶像
+government|n|政府, 内阁
+group|n/v|团体, 组, 团, 群
+guy|n/v|家伙, 支索
+girl|n|女孩, 少女, 女佣
+gold|n/adj|黄金, 钱财, 金块, 金色
+guess|n/v|猜测, 臆测
+ground|n/adj/v|土地, 战场, 场地, 地面
+green|n/adj|绿色, 绿色颜料
+growth|n|生长, 栽培, 增长
+gas|n|气体, 汽油, 瓦斯
+gun|n|枪
+generally|adv|通常, 逐渐地, 普遍地
+German|n/adj|德国人, 德语
+global|adj|通用的, 全球的, 球形的,
+grand|adj|庄重的, 壮观的, 显赫的,
+gay|adj|欢快的, 艳丽的, 快乐的,
+Germany|n|德国
+glad|adj|高兴的, 喜欢的, 情愿的
+grow|v|种植, 使长满
+glass|n/v|玻璃, 玻璃杯, 透镜
+generation|n|一代, 一世, 产生
+grade|n/v|等级, 年级, 阶段, 成绩
+gift|n/v|礼物, 赠予, 天才
+garden|n/v/adj|花园, 果园, 菜园
+governor|n|(美)州长, (英)总督, 
+golden|adj|金的, 含金的, 金色的, 
+grant|n/v|授予, 授予物, 允许
+giant|n/adj|巨人, 大力士, 巨大怪物
+guilty|adj|犯罪的, 有过失的, 自觉有
+goods|n|货物
+gender|n/v|性
+guest|n|客人, 来宾, 旅客
+grace|n/v|优雅, 风度, 慈悲, 恩惠
+grab|n/v|抓握, 掠夺, 强占, 东方
+gang|n/v|队, 群, 帮
+Greek|n/adj|希腊人, 希腊语
+gallery|n|走廊, 最高楼座, 画廊, 
+grey|n/adj/v|灰色
+guitar|n|吉他
+gap|n/v|缝隙, 缺口, 间断, 间距
+gate|n/v|门, 牌楼, 大门, 通道,
+gear|n/v|齿轮, 工具
+gray|n/adj/v|灰色, 暗淡
+gross|n/adj/v|总数, 总量
+ghost|n/v|鬼, 灵魂, 幻影, 一丝,
+grass|n|草, 草原, 牧场
+genuine|adj|真正的, 真实的, 诚恳的
+gene|n|基因
+gorgeous|adj|华丽的, 灿烂的
+grateful|adj|感谢的, 感激的, 令人快意
+genetic|adj|创始的, 遗传的, 起源的,
+genius|n|天才, 天赋, 精神, 神魔
+greatly|adv|很, 非常
+guidance|n|指导, 领导
+grave|n/adj/v|墓穴, 坟墓, 终结, 死亡
+galaxy|n|银河, 星系, 一群(显赫的
+Greece|n|希腊
+gulf|n/v|海湾, 深渊, 漩涡, 隔阂
+gathering|n|聚集, 集中, 采集
+grandfather|n|祖父, 始祖
+graphic|adj|生动的, 轮廓分明的, 绘画
+generate|v|产生, 发生, 导致
+gradually|adv|逐渐地
+gravity|n|地心引力, 重力
+generous|adj|慷慨的, 有雅量的, 大量的
+garbage|n|垃圾, 废物
+gentle|adj|温和的, 文雅的
+grammar|n|语法学, 入门书
+gentleman|n|绅士, 先生
+grants|n|拨款, 补助金 (grant
+grandmother|n|祖母, 女祖先
+goodness|n|仁慈, 善良
+guilt|n|罪行, 内疚
+grip|n/v|紧握, 柄, 握力, 握手方
+gently|adv|温和地, 温柔地, 轻轻地,
+glorious|adj|光荣的
+grief|n|伤心, 忧愁, 悲痛, 不幸
+graduation|n|毕业, 得学位, 分划, 刻
+grocery|n|食品杂货店, 食品杂货业
+graph|n|曲线图, 图表, 图形
+gauge|n/v|标准度量, 计量器
+goat|n|山羊, 替罪羊, 色鬼
+gut|n/v|剧情, 内容, 内脏, 肚子
+goddess|n|女神, 美女, 受崇拜的女性
+geography|n|地理学, 地理
+generator|n|产生器, 发电机, 生产者
+grind|n/v|磨, 碾, 苦差, 摩擦声,
+grove|n|小树林
+gum|n/v|树胶, 橡皮, 橡皮糖, 牙
+ginger|n/adj/v|姜, 精力, 姜黄色
+garlic|n|大蒜
+gratitude|n|感激之情
+glow|n/v|赤热, 光辉, 热情, 热烈
+gifted|adj|有天才的
+geometry|n|几何学
+gossip|n/v|闲聊, 随笔, 流言, 爱讲
+grandparents|n|外祖父母
+granite|n|花岗岩
+gasoline|n|汽油
+geographical|adj|地理学的, 地理的
+grandson|n|孙子, 外孙
+genetics|n|遗传学
+grill|n/v|烤架, 铁格子, 烤肉
+glimpse|n/v|一瞥, 一闪
+gamble|n/v|赌博, 冒险
+greenhouse|n|温室
+geology|n|地质学, 地质情况
+gram|n|克, 绿豆, 鹰嘴豆
+gallon|n|加仑
+greedy|adj|贪婪的, 贪得的, 贪吃的
+groove|n/v|凹槽, 惯例, 理想境况
+greed|n|贪欲, 贪婪
+greet|v|问候, 致敬, 欢迎, 映入
+grease|n/v|脂肪, 兽脂, 油脂, 贿赂
+gaze|n/v|注视, 凝视
+grape|n|葡萄, 葡萄树
+gravel|n|砂砾, 碎石
+grim|adj|冷酷的, 坚强的, 残忍的,
+greeting|n|祝贺, 问候
+gardening|n|园艺(学)
+govern|v|统治, 支配, 管理
+gradual|adj/n|逐渐的, 渐增的
+gigantic|adj|巨人般的, 巨大的
+gale|n|狂风, 大风, 定期租金
+generosity|n|慷慨, 宽大
+gorilla|n|大猩猩, 残暴的男人, 歹徒
+granny|n|奶奶, 老奶奶, 老婆婆, 
+granddaughter|n|孙女, 外孙女
+gymnastics|n|体操, 体育
+garment|n|衣服, 衣装, 外表
+gracious|adj|亲切的, 慈善的
+grin|n/v|露齿笑
+glitter|n/v|灿烂, 闪烁, 辉耀
+gangster|n|流氓, 歹徒
+glamour|n/v|魅力, 迷人的美, 魔法
+gardener|n|园丁, 花匠, 园艺家
+gradient|n/adj|倾斜度, 梯度, 坡度, 斜
+gasp|n/v|喘气
+gloomy|adj|抑沉的, 忧闷的, 黑暗的,
+graceful|adj|优美的
+gutter|n/v|排水沟, 槽, 贫民区
+giggle|v/n|吃吃地笑, 咯咯地笑
+grammatical|adj|语法的, 合乎语法的
+graphite|n|石墨
+glide|n/v|滑动, 滑过, 流水
+grieve|v|使悲伤
+giraffe|n|长颈鹿, 鹿豹座
+goldfish|n|金鱼
+gunpowder|n|火药
+guideline|n|指导路线, 方针, 指标
+grassy|adj|草绿色的, 象草的, 长满草
+generalization|n|一般化, 普遍化, 概括
+germ|n|细菌, 种子, 生殖细胞, 
+glossary|n|专业词典, 术语集, 词表
+gymnasium|n|健身房, 体育馆
+grunt|v/n|作呼噜声
+growl|n/v|吠声, 咆哮声
+grandchild|n|孙, 外孙女, 外孙, 孙女
+groan|n/v|呻吟, 叹息
+gust|n|突然一阵, 趣味, 爱好
+glider|n|滑翔员, 滑翔机
+glorify|v|赞美, 美化, 赞扬, 使辉
+gallop|n/v|疾驰, 飞奔
+grasshopper|n|蚱蜢, 蝗虫
+graze|n/v|吃草, 放牧, 擦伤, 轻擦
+grocer|n|食品商
+gleam|n/v|光束, 微光, 反光
+gaseous|adj|气体的, 气态的, 无实质的
+generalize|v|一般化, 概括, 推广
+geometrical|adj|几何学的, 几何的
+gaol|n/v|监禁, 监狱
+grumble|n/v|怨言, 满腹牢骚
+gramophone|n|留声机
+grope|v/n|摸索
+gnaw|v|咬, 啃, 侵蚀, 消耗, 
+gruel|n/v|稀粥
+glasshouse|n|温室, 玻璃工场, 禁闭房
+genealogist|n|系谱学者, 系谱专家
+glamor|n/v|魅力, 迷人的美, 魔法
+greengrocer|n|蔬菜水果商, 菜贩
+goodby|int|再见（等于goodbye）
+gramme|n|克

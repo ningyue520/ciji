@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开屏音效候选 · 竹门 10 + 机甲 10</title>
+<style>
+  :root{
+    --bg:#0f1216; --card:#171c22; --card2:#1c232b; --bd:#28313b;
+    --tx:#e6ebf0; --tx2:#8b98a6; --tx3:#5f6b78;
+    --blue:#4aa3ff; --green:#46d39a; --amber:#eab308;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;background:var(--bg);color:var(--tx);
+    font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    padding:22px 16px 60px;
+  }
+  .wrap{max-width:880px;margin:0 auto;}
+  h1{font-size:19px;margin:0 0 6px;font-weight:650;letter-spacing:.3px;}
+  .sub{color:var(--tx2);font-size:12.5px;margin-bottom:18px;line-height:1.75;}
+  .sub b{color:var(--tx);font-weight:600;}
+  .sub .hi{color:var(--blue);}
+
+  .bar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    position:sticky;top:0;z-index:9;background:linear-gradient(var(--bg) 72%,transparent);
+    padding:10px 0 12px;margin-bottom:6px;
+  }
+  .tabs{display:flex;gap:6px;background:#12171d;border:1px solid var(--bd);border-radius:10px;padding:4px;}
+  .tabs button{
+    border:0;background:transparent;color:var(--tx2);font:inherit;font-size:13px;
+    padding:7px 16px;border-radius:7px;cursor:pointer;
+  }
+  .tabs button.on{background:var(--blue);color:#06121f;font-weight:650;}
+  .btn{
+    border:1px solid var(--bd);background:#171d24;color:var(--tx);font:inherit;font-size:12.5px;
+    padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s;
+  }
+  .btn:hover{background:#202832;border-color:#3a4552;}
+  .btn.play{background:var(--blue);color:#06121f;border-color:transparent;font-weight:650;}
+  .btn.play:hover{filter:brightness(1.1);}
+  .vol{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--tx2);font-size:12px;}
+  .vol input{width:96px;accent-color:var(--blue);}
+
+  .picked{
+    font-size:12.5px;color:var(--tx2);margin-left:2px;
+  }
+  .picked b{color:var(--green);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:11px;}
+  .card{
+    background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 14px 11px;
+    display:flex;flex-direction:column;gap:7px;transition:.15s;
+  }
+  .card:hover{border-color:#3a4552;background:var(--card2);}
+  .card.picked{border-color:var(--green);box-shadow:0 0 0 1px rgba(70,211,154,.35) inset;}
+  .hd{display:flex;align-items:baseline;gap:8px;}
+  .no{
+    font:600 11px/1 ui-monospace,Menlo,monospace;color:#06121f;background:var(--blue);
+    padding:4px 6px;border-radius:5px;letter-spacing:.5px;
+  }
+  .card.picked .no{background:var(--green);}
+  .nm{font-size:14.5px;font-weight:600;letter-spacing:.2px;}
+  .len{margin-left:auto;font:11px/1 ui-monospace,monospace;color:var(--tx3);}
+  .ds{color:var(--tx2);font-size:12.5px;line-height:1.6;min-height:40px;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .tags span{
+    font-size:10.5px;color:var(--tx3);border:1px solid var(--bd);border-radius:4px;padding:1px 6px;
+  }
+  .ops{display:flex;gap:7px;margin-top:2px;}
+  .ops .btn{flex:1;text-align:center;}
+  .ops .pick{flex:0 0 74px;}
+
+  .hint{
+    margin-top:26px;padding:12px 14px;border-left:2px solid var(--blue);
+    background:#12171d;color:var(--tx2);font-size:12.5px;line-height:1.8;border-radius:0 8px 8px 0;
+  }
+  .hint b{color:var(--tx);}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>开屏音效候选</h1>
+  <div class="sub">
+    一共 20 个，<b>竹门 10 + 机甲 10</b>，全部是 Web Audio 现合成，不带任何音频文件。<br>
+    已经做过<b class="hi">响度对齐</b>，所以“听着响”不等于“设计得猛”，按喜好挑就行。<br>
+    挑好只要告诉我编号，比如 <b class="hi">A3 / B7</b>，我把它搬进开屏动画。
+  </div>
+
+  <div class="bar">
+    <div class="tabs">
+      <button id="tabInk" class="on">竹门 10</button>
+      <button id="tabTech">机甲 10</button>
+    </div>
+    <button class="btn play" id="allBtn">▶ 连播这一组</button>
+    <span class="picked" id="picked"></span>
+    <label class="vol">音量 <input id="vol" type="range" min="0" max="100" value="72"></label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="hint">
+    <b>挑的时候可以注意三点：</b><br>
+    1. 手机小喇叭放不出 100Hz 以下的低频 —— 所以“闷”“像放屁”基本都是低频 + 长衰减造成的，这次每个低频成分都很短。<br>
+    2. 竹门那组从 0.3s 到 1.9s 都有，<b>越短越不吵</b>，如果你希望开屏几乎没声音感，挑 A8。<br>
+    3. 机甲那组有“纯机械”也有“纯电子”，B2/B5 是电子感的，B3/B6 是机械感的，看你想要哪种。
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   基础合成工具
+   ========================================================= */
+const LIVE = [];                 /* 正在播的 source，用于打断 */
+let AC = null;
+function ac(){
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function play(c, node, t0, dur){
+  LIVE.push(node);
+  try { node.start(t0); node.stop(t0 + dur + 0.06); } catch(e){}
+}
+
+let _NB = null;
+function noiseBuffer(c){
+  if (_NB && _NB.sampleRate === c.sampleRate) return _NB;
+  const n = Math.floor(c.sampleRate * 2);
+  const b = c.createBuffer(1, n, c.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  _NB = b; return b;
+}
+
+/* 振荡器 + 指数衰减包络 */
+function tone(c, out, t0, o){
+  const dur = o.dur == null ? 0.3 : o.dur;
+  const vol = o.vol == null ? 0.2 : o.vol;
+  const atk = o.atk == null ? 0.006 : o.atk;
+  const o1 = c.createOscillator();
+  o1.type = o.type || 'sine';
+  o1.frequency.setValueAtTime(o.f0, t0);
+  if (o.curve) o1.frequency.setValueCurveAtTime(o.curve, t0, dur);
+  else if (o.f1 != null) o1.frequency.exponentialRampToValueAtTime(Math.max(1, o.f1), t0 + dur);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + atk);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol * (o.tail == null ? 0.02 : o.tail)), t0 + dur);
+  g.gain.linearRampToValueAtTime(0, t0 + dur + 0.03);
+  let node = o1;
+  if (o.lp){ const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = o.lpQ || 0.7; node.connect(f); node = f; }
+  if (o.bp){ const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = o.bp; f.Q.value = o.bpQ || 1; node.connect(f); node = f; }
+  node.connect(g).connect(out);
+  play(c, o1, t0, dur);
+  return o1;
+}
+
+/* 噪声（带通 / 高通 / 低通）+ 指数衰减 */
+function nz(c, out, t0, o){
+  const dur = o.dur == null ? 0.3 : o.dur;
+  const vol = o.vol == null ? 0.2 : o.vol;
+  const atk = o.atk == null ? 0.004 : o.atk;
+  const s = c.createBufferSource();
+  s.buffer = noiseBuffer(c); s.loop = true;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + atk);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol * (o.tail == null ? 0.01 : o.tail)), t0 + dur);
+  g.gain.linearRampToValueAtTime(0, t0 + dur + 0.03);
+  let node = s;
+  if (o.hp){ const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = o.hp; f.Q.value = o.hpQ || 0.7; node.connect(f); node = f; }
+  if (o.lp){ const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = o.lpQ || 0.7; node.connect(f); node = f; }
+  if (o.bp){ const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = o.bp; f.Q.value = o.bpQ || 1; node.connect(f); node = f; }
+  node.connect(g).connect(out);
+  play(c, s, t0, dur);
+}
+
+/* 木头 / 金属的“敲一下”：宽带瞬态 + 腔体共鸣 */
+function knock(c, out, t0, o){
+  o = o || {};
+  nz(c, out, t0, { dur: o.len || 0.012, vol: o.vol == null ? 0.28 : o.vol, atk: 0.001,
+                   bp: o.f || 900, bpQ: o.q || 1.1 });
+  if (o.body !== false)
+    tone(c, out, t0, { type: 'triangle', f0: o.bf || 165, f1: (o.bf || 165) * 0.85,
+                       dur: o.bdur || 0.26, vol: o.bvol == null ? 0.20 : o.bvol, atk: 0.003, lp: 1300 });
+}
+
+/* 混响：阻尼噪声当 IR */
+function revIR(c, dur, decay){
+  const n = Math.floor(c.sampleRate * dur);
+  const b = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++){
+    const d = b.getChannelData(ch);
+    for (let i = 0; i < n; i++){
+      const p = i / n;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - p, decay) * (i < 120 ? i / 120 : 1);
+    }
+  }
+  return b;
+}
+function reverb(c, target, wet, o){
+  o = o || {};
+  const cv = c.createConvolver();
+  cv.buffer = revIR(c, o.dur || 2.2, o.decay || 2.8);
+  const g = c.createGain(); g.gain.value = wet == null ? 0.4 : wet;
+  cv.connect(g).connect(target);
+  return cv;
+}
+
+/* 粘滑摩擦（木门吱呀）：锯齿 + 频率随机游走 + 幅度疙瘩 */
+function creak(c, out, t0, o){
+  o = o || {};
+  const dur   = o.dur   == null ? 1.1  : o.dur;
+  const f0    = o.f0    == null ? 160  : o.f0;
+  const f1    = o.f1    == null ? 200  : o.f1;
+  const vol   = o.vol   == null ? 0.26 : o.vol;
+  const rough = o.rough == null ? 0.5  : o.rough;
+  const grit  = o.grit  == null ? 0.4  : o.grit;
+
+  const N = Math.max(32, Math.round(dur * 170));
+  const fc = new Float32Array(N);
+  for (let i = 0; i < N; i++){
+    const p = i / (N - 1);
+    const shape = p < 0.30 ? (p / 0.30) : 1 - 0.40 * ((p - 0.30) / 0.70);   /* 起跳→徘徊→缓落 */
+    let v = f0 + (f1 - f0) * shape;
+    v *= 1 + (Math.random() - 0.5) * 0.13 * rough;
+    if (Math.random() < 0.035) v *= 1.12 + Math.random() * 0.15;
+    fc[i] = Math.max(40, v);
+  }
+  const os = c.createOscillator();
+  os.type = 'sawtooth';
+  os.frequency.setValueCurveAtTime(fc, t0, dur);
+
+  const M = Math.max(20, Math.round(dur * 100));
+  const am = new Float32Array(M);
+  for (let i = 0; i < M; i++){
+    const p = i / (M - 1);
+    const env = Math.pow(Math.sin(Math.PI * Math.min(1, p * 1.02)), 0.5);
+    am[i] = Math.max(0.02, env * (1 - Math.random() * grit));
+  }
+  const g = c.createGain();
+  g.gain.setValueCurveAtTime(am, t0, dur);
+
+  const bp = c.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = Math.sqrt(f0 * f1) * (o.bpk || 1.35);
+  bp.Q.value = o.q == null ? 4.5 : o.q;
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = o.lp == null ? 1900 : o.lp;
+  lp.Q.value = 0.8;
+  const gn = c.createGain(); gn.gain.value = vol;
+
+  os.connect(bp).connect(lp).connect(g).connect(gn).connect(out);
+  play(c, os, t0, dur);
+}
+
+/* 一串极短颗粒（灰尘 / 纤维崩落） */
+function grains(c, out, t0, o){
+  o = o || {};
+  const n = o.n || 10, span = o.span || 1.0, vol = o.vol || 0.035;
+  for (let i = 0; i < n; i++){
+    const p = Math.random();
+    nz(c, out, t0 + p * span, { dur: 0.006 + Math.random() * 0.01,
+      vol: vol * (0.4 + Math.random() * 0.9), atk: 0.001, hp: o.hp || 4200 });
+  }
+}
+
+/* =========================================================
+   竹门组 A1~A10
+   ========================================================= */
+function A1(c, out, t0){                        /* 轻推木门 */
+  creak(c, out, t0, { dur: 0.82, f0: 148, f1: 192, vol: 0.30, rough: 0.34, grit: 0.34, q: 4.2, lp: 1700 });
+  tone(c, out, t0 + 0.02, { type: 'sine', f0: 96, f1: 82, dur: 0.34, vol: 0.055, atk: 0.01, lp: 260 });
+}
+function A2(c, out, t0){                        /* 老轴吱呀 */
+  creak(c, out, t0, { dur: 1.36, f0: 168, f1: 246, vol: 0.27, rough: 0.72, grit: 0.50, q: 5.2, lp: 2100 });
+  nz(c, out, t0, { dur: 1.3, vol: 0.030, atk: 0.15, bp: 3100, bpQ: 1.4, tail: 0.05 });
+}
+function A3(c, out, t0){                        /* 吱呀 + 轻碰 */
+  creak(c, out, t0, { dur: 0.96, f0: 162, f1: 206, vol: 0.28, rough: 0.46, grit: 0.40, q: 4.6, lp: 1900 });
+  knock(c, out, t0 + 1.04, { f: 880, vol: 0.26, bf: 172, bvol: 0.20, bdur: 0.3, len: 0.014 });
+}
+function A4(c, out, t0){                        /* 门栓木头咔 */
+  knock(c, out, t0,        { f: 720,  vol: 0.30, bf: 148, bvol: 0.28, bdur: 0.22, len: 0.009 });
+  knock(c, out, t0 + 0.135,{ f: 1080, vol: 0.20, bf: 178, bvol: 0.18, bdur: 0.18, len: 0.008 });
+}
+function A5(c, out, t0){                        /* 沉闷厚门 */
+  nz(c, out, t0, { dur: 1.5, vol: 0.115, atk: 0.22, lp: 190, lpQ: 1.6, tail: 0.06 });
+  creak(c, out, t0 + 0.05, { dur: 1.38, f0: 118, f1: 142, vol: 0.17, rough: 0.5, grit: 0.45, q: 7, lp: 950 });
+}
+function A6(c, out, t0){                        /* 竹管薄吱 */
+  creak(c, out, t0, { dur: 0.62, f0: 300, f1: 252, vol: 0.22, rough: 0.28, grit: 0.28, q: 8, lp: 4400, bpk: 1.05 });
+  nz(c, out, t0 + 0.03, { dur: 0.55, vol: 0.026, atk: 0.05, hp: 2600, tail: 0.08 });
+}
+function A7(c, out, t0){                        /* 山门回响 */
+  const w = reverb(c, out, 0.5, { dur: 2.6, decay: 3.0 });
+  creak(c, w, t0, { dur: 1.18, f0: 158, f1: 202, vol: 0.30, rough: 0.5, grit: 0.42, q: 4.6, lp: 1950 });
+  creak(c, out, t0, { dur: 1.18, f0: 158, f1: 202, vol: 0.16, rough: 0.5, grit: 0.42, q: 4.6, lp: 1950 });
+}
+function A8(c, out, t0){                        /* 一声短促 */
+  creak(c, out, t0, { dur: 0.26, f0: 186, f1: 202, vol: 0.30, rough: 0.26, grit: 0.26, q: 4.0, lp: 1850 });
+}
+function A9(c, out, t0){                        /* 木门缓开 + 灰尘 */
+  creak(c, out, t0, { dur: 1.48, f0: 152, f1: 214, vol: 0.26, rough: 0.58, grit: 0.48, q: 4.8, lp: 1950 });
+  grains(c, out, t0 + 0.1, { n: 16, span: 1.25, vol: 0.030, hp: 4600 });
+}
+function A10(c, out, t0){                       /* 开门 + 门轴落定 */
+  creak(c, out, t0, { dur: 1.22, f0: 150, f1: 194, vol: 0.26, rough: 0.5, grit: 0.44, q: 4.6, lp: 1850 });
+  knock(c, out, t0 + 1.28, { f: 620, vol: 0.30, bf: 128, bvol: 0.28, bdur: 0.34, len: 0.02 });
+  tone(c, out, t0 + 1.285, { type: 'sine', f0: 920, f1: 860, dur: 0.2, vol: 0.05, atk: 0.004 });
+}
+
+/* =========================================================
+   机甲组 B1~B10
+   ========================================================= */
+function B1(c, out, t0){                        /* 气压阀释放 */
+  nz(c, out, t0, { dur: 0.5, vol: 0.28, atk: 0.008, bp: 2600, bpQ: 1.25, tail: 0.04 });
+  tone(c, out, t0, { type: 'sine', f0: 96, f1: 70, dur: 0.085, vol: 0.16, atk: 0.003, lp: 400 });
+  knock(c, out, t0 + 0.055, { f: 1900, vol: 0.11, body: false, len: 0.008 });
+}
+function B2(c, out, t0){                        /* 伺服电机 */
+  tone(c, out, t0, { type: 'triangle', f0: 382, f1: 642, dur: 0.98, vol: 0.125, atk: 0.07, tail: 0.06, lp: 2600 });
+  tone(c, out, t0, { type: 'sine', f0: 191, f1: 321, dur: 0.98, vol: 0.070, atk: 0.07, tail: 0.06 });
+  tone(c, out, t0 + 0.02, { type: 'square', f0: 69, f1: 82, dur: 0.9, vol: 0.028, atk: 0.06, tail: 0.05, lp: 420 });
+}
+function B3(c, out, t0){                        /* 三重金属咔 */
+  const hits = [[0, 0.30], [0.108, 0.24], [0.226, 0.17]];
+  hits.forEach(function(h){ knock(c, out, t0 + h[0], { f: 2400, vol: h[1], body: false, len: 0.011 }); });
+  tone(c, out, t0 + 0.004, { type: 'sine', f0: 1520, f1: 1460, dur: 0.42, vol: 0.085, atk: 0.003 });
+  tone(c, out, t0 + 0.004, { type: 'sine', f0: 2210, f1: 2150, dur: 0.3,  vol: 0.045, atk: 0.003 });
+}
+function B4(c, out, t0){                        /* 电力充能 + 泄放 */
+  tone(c, out, t0, { type: 'sawtooth', f0: 56, f1: 172, dur: 0.84, vol: 0.12, atk: 0.05, tail: 0.35, lp: 780, lpQ: 2.2 });
+  nz(c, out, t0 + 0.86, { dur: 0.02, vol: 0.34, atk: 0.001, bp: 3200, bpQ: 1.1 });
+  tone(c, out, t0 + 0.86, { type: 'triangle', f0: 132, f1: 104, dur: 0.2, vol: 0.20, atk: 0.002, lp: 900 });
+  nz(c, out, t0 + 0.88, { dur: 0.42, vol: 0.035, atk: 0.004, hp: 4200, tail: 0.03 });
+}
+function B5(c, out, t0){                        /* 科幻门开 */
+  const w = reverb(c, out, 0.34, { dur: 2.0, decay: 2.6 });
+  tone(c, out, t0, { type: 'sine', f0: 200, f1: 762, dur: 1.05, vol: 0.165, atk: 0.11, tail: 0.18 });
+  tone(c, w,  t0, { type: 'sine', f0: 200, f1: 762, dur: 1.05, vol: 0.12,  atk: 0.11, tail: 0.18 });
+  tone(c, out, t0 + 0.01, { type: 'sine', f0: 402, f1: 1522, dur: 1.05, vol: 0.048, atk: 0.12, tail: 0.15 });
+  tone(c, out, t0 + 1.06, { type: 'sine', f0: 1320, f1: 1300, dur: 0.52, vol: 0.095, atk: 0.004, tail: 0.04 });
+}
+function B6(c, out, t0){                        /* 齿条滚动 */
+  for (let i = 0; i < 18; i++){
+    const p = i / 17;
+    knock(c, out, t0 + i * 0.07 + (Math.random() - 0.5) * 0.008,
+          { f: 1750 + Math.random() * 500, vol: 0.115 + (1 - p) * 0.06, body: false, len: 0.006 });
+  }
+  tone(c, out, t0, { type: 'sawtooth', f0: 108, f1: 92, dur: 1.24, vol: 0.05, atk: 0.05, tail: 0.2, lp: 320, lpQ: 1.6 });
+}
+function B7(c, out, t0){                        /* 磁吸释放 */
+  tone(c, out, t0, { type: 'sine', f0: 78, f1: 52, dur: 0.15, vol: 0.30, atk: 0.004, tail: 0.06 });
+  tone(c, out, t0 + 0.02, { type: 'sine', f0: 1800, f1: 1770, dur: 0.48, vol: 0.085, atk: 0.003 });
+  tone(c, out, t0 + 0.02, { type: 'sine', f0: 2610, f1: 2560, dur: 0.34, vol: 0.045, atk: 0.003 });
+  nz(c, out, t0 + 0.05, { dur: 0.24, vol: 0.04, atk: 0.004, hp: 4800, tail: 0.03 });
+}
+function B8(c, out, t0){                        /* 蒸汽泄压 */
+  nz(c, out, t0, { dur: 1.38, vol: 0.255, atk: 0.14, hp: 1700, tail: 0.012 });
+  nz(c, out, t0, { dur: 1.3, vol: 0.10, atk: 0.12, bp: 5200, bpQ: 0.9, tail: 0.01 });
+  tone(c, out, t0 + 0.02, { type: 'sine', f0: 168, f1: 118, dur: 1.24, vol: 0.075, atk: 0.1, tail: 0.05 });
+}
+function B9(c, out, t0){                        /* 能量上行 + 金属闷响 */
+  [[0, 440], [0.1, 660], [0.2, 880]].forEach(function(n){
+    tone(c, out, t0 + n[0], { type: 'sine', f0: n[1], dur: 0.09, vol: 0.115, atk: 0.005, tail: 0.05 });
+  });
+  knock(c, out, t0 + 0.4, { f: 820, vol: 0.30, bf: 125, bvol: 0.26, bdur: 0.4, len: 0.024 });
+  tone(c, out, t0 + 0.41, { type: 'triangle', f0: 125, f1: 96, dur: 0.38, vol: 0.14, atk: 0.004, lp: 600 });
+}
+function B10(c, out, t0){                       /* 极简液压 */
+  tone(c, out, t0, { type: 'sine', f0: 145, f1: 94, dur: 0.085, vol: 0.30, atk: 0.003, tail: 0.08, lp: 700 });
+  nz(c, out, t0 + 0.01, { dur: 0.3, vol: 0.065, atk: 0.006, bp: 1800, bpQ: 0.9, tail: 0.02 });
+}
+
+/* =========================================================
+   数据
+   ========================================================= */
+const DATA = {
+  ink: [
+    { id:'A1',  name:'轻推木门',        len:0.86, tags:['木质','干净','首选稳妥'],  desc:'一声低中频吱呀，尾部自然收干。最像"木门推开"，不抢戏。', fn:A1 },
+    { id:'A2',  name:'老轴吱呀',        len:1.40, tags:['木质','粗糙','有年代'],    desc:'时间长、砂砾感重，像年久失修的门轴，配一点空转的纤维沙沙。', fn:A2 },
+    { id:'A3',  name:'吱呀 + 轻碰',      len:1.36, tags:['木质','两段','有落点'],    desc:'先开门，末尾补一声"嗒"，有收尾感，不会让音效悬在半空。', fn:A3 },
+    { id:'A4',  name:'门栓木头咔',      len:0.38, tags:['木质','无吱呀','干脆'],    desc:'完全没有吱呀，只有两下木栓撞击。最不"阴森"的一种。', fn:A4 },
+    { id:'A5',  name:'沉闷厚门',        len:1.56, tags:['低沉','厚重','电影感'],    desc:'底下垫一层很轻的隆隆，吱呀被压得很暗，适合深色主题。', fn:A5 },
+    { id:'A6',  name:'竹管薄吱',        len:0.68, tags:['竹','薄脆','高频'],        desc:'音更高、更薄，带一点空气声，最贴"竹子"的材质感。', fn:A6 },
+    { id:'A7',  name:'山门回响',        len:1.80, tags:['空间感','寺庙','长尾'],    desc:'吱呀外面裹一层 2.6s 混响，像在山寺里，气场最大但最容易糊。', fn:A7 },
+    { id:'A8',  name:'一声短促',        len:0.31, tags:['极短','克制','近乎无声'],  desc:'只有 0.31 秒的一小声"嗯"，几乎不打扰。嫌吵就挑这个。', fn:A8 },
+    { id:'A9',  name:'缓开 + 灰尘',      len:1.60, tags:['木质','颗粒','细节多'],   desc:'吱呀里混了十几颗纤维崩落的碎屑声，细节最丰富。', fn:A9 },
+    { id:'A10', name:'开门 + 门轴落定',  len:1.55, tags:['木质','有叙事','推荐'],   desc:'吱呀 → 门轴"咔"落定，是一个完整动作，跟开门动画最同步。', fn:A10 }
+  ],
+  tech: [
+    { id:'B1',  name:'气压阀释放',      len:0.58, tags:['气声','机械','短'],        desc:'一声短"嗤"加一点阀体碰响，液压门开锁的常见写法。', fn:B1 },
+    { id:'B2',  name:'伺服电机',        len:1.05, tags:['电子','平稳','不颤'],      desc:'高频平稳上扬，几乎没颤音，所以不会"呜咽"。最干净的一种。', fn:B2 },
+    { id:'B3',  name:'三重金属咔',      len:0.65, tags:['金属','机械','干脆'],      desc:'三下金属咔加余振，纯机构声，没有任何低频，不可能像放屁。', fn:B3 },
+    { id:'B4',  name:'充能 + 泄放',      len:1.34, tags:['电子','能量','两段'],      desc:'先嗡升充能，再一声电流释放，科幻片常客。', fn:B4 },
+    { id:'B5',  name:'科幻门开',        len:1.60, tags:['电子','扫频','电影感'],    desc:'正弦扫频上行 + 结尾"叮"，最"未来"，但也最不"机械"。', fn:B5 },
+    { id:'B6',  name:'齿条滚动',        len:1.32, tags:['机械','连续','质感强'],    desc:'十八下细碎咔咔连成一片，门在轨道上滑过去的感觉。', fn:B6 },
+    { id:'B7',  name:'磁吸释放',        len:0.62, tags:['磁','低频短','金属尾'],    desc:'一个很短的"啵"加金属余振，低频只 0.15s，故意不拖。', fn:B7 },
+    { id:'B8',  name:'蒸汽泄压',        len:1.44, tags:['气声','长','老机器'],      desc:'长时间"嘶——"慢慢弱下去，最有蒸汽朋克味的。', fn:B8 },
+    { id:'B9',  name:'能量上行 + 闷响',  len:0.82, tags:['电子','有节拍','重'],      desc:'三音上行像充能完成，再砸一下金属，最有"启动成功"的仪式感。', fn:B9 },
+    { id:'B10', name:'极简液压',        len:0.36, tags:['极短','克制','一声'],      desc:'只有 0.36 秒的一个闷"噗"，短到不会让人注意，但能听出是机械。', fn:B10 }
+  ]
+};
+
+/* =========================================================
+   播放 / UI
+   ========================================================= */
+let MASTER = 0.72;
+let GROUP = 'ink';
+let allTimer = null;
+
+function stopAll(){
+  const c = AC;
+  for (const n of LIVE){ try { n.stop(0); } catch(e){} }
+  LIVE.length = 0;
+  if (c){ /* 已排程的 gain 无法统一静音，直接断开旧的 destination 链 */ }
+}
+
+function playOne(item, delay){
+  const c = ac();
+  stopAll();
+  const g = c.createGain();
+  g.gain.value = MASTER;
+  g.connect(c.destination);
+  const t0 = c.currentTime + 0.04 + (delay || 0);
+  try { item.fn(c, g, t0); }
+  catch(e){ console.warn(item.id, e); return; }
+  setTimeout(function(){ try { g.disconnect(); } catch(e){} }, (item.len + 1.2) * 1000);
+}
+
+const PICK_KEY = 'wordnote_sfx_pick';
+function getPick(){ try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch(e){ return {}; } }
+function setPick(k, v){ const p = getPick(); p[k] = v; localStorage.setItem(PICK_KEY, JSON.stringify(p)); paintPick(); }
+function paintPick(){
+  const p = getPick();
+  document.getElementById('picked').innerHTML =
+    '已选 <b>' + (p.ink || '—') + '</b> · <b>' + (p.tech || '—') + '</b>';
+  document.querySelectorAll('.card').forEach(function(el){
+    const id = el.dataset.id;
+    el.classList.toggle('picked', p.ink === id || p.tech === id);
+    const b = el.querySelector('.pick');
+    if (b) b.textContent = (p.ink === id || p.tech === id) ? '✓ 已选' : '选它';
+  });
+}
+
+function render(){
+  const list = DATA[GROUP];
+  document.getElementById('grid').innerHTML = list.map(function(it){
+    return '<div class="card" data-id="' + it.id + '">' +
+      '<div class="hd"><span class="no">' + it.id + '</span>' +
+        '<span class="nm">' + it.name + '</span>' +
+        '<span class="len">' + it.len.toFixed(2) + 's</span></div>' +
+      '<div class="ds">' + it.desc + '</div>' +
+      '<div class="tags">' + it.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="ops">' +
+        '<button class="btn play-t">▶ 试听</button>' +
+        '<button class="btn pick">选它</button>' +
+      '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('.card').forEach(function(el){
+    const id = el.dataset.id;
+    const it = list.find(function(x){ return x.id === id; });
+    el.querySelector('.play-t').onclick = function(ev){ ev.stopPropagation(); playOne(it); };
+    el.querySelector('.pick').onclick = function(ev){
+      ev.stopPropagation();
+      setPick(GROUP, id);
+      playOne(it);
+    };
+    el.onclick = function(){ playOne(it); };
+  });
+  paintPick();
+}
+
+document.getElementById('tabInk').onclick = function(){
+  GROUP = 'ink';
+  this.classList.add('on'); document.getElementById('tabTech').classList.remove('on');
+  stopAll(); render();
+};
+document.getElementById('tabTech').onclick = function(){
+  GROUP = 'tech';
+  this.classList.add('on'); document.getElementById('tabInk').classList.remove('on');
+  stopAll(); render();
+};
+
+document.getElementById('allBtn').onclick = function(){
+  const btn = this;
+  if (allTimer){ clearTimeout(allTimer); allTimer = null; btn.textContent = '▶ 连播这一组'; stopAll(); return; }
+  btn.textContent = '■ 停止';
+  const list = DATA[GROUP];
+  let i = 0;
+  (function next(){
+    if (i >= list.length){ allTimer = null; btn.textContent = '▶ 连播这一组'; return; }
+    const it = list[i++];
+    if (GROUP !== (it.id[0] === 'A' ? 'ink' : 'tech')){ allTimer = null; btn.textContent = '▶ 连播这一组'; return; }
+    playOne(it);
+    allTimer = setTimeout(next, (it.len + 0.62) * 1000);
+  })();
+};
+
+document.getElementById('vol').oninput = function(){ MASTER = this.value / 100; };
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ stopAll(); }
+});
+
+render();
+</script>
+</body>
+</html>

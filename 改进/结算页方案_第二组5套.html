@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词记 · 结算页第二组 5 套</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:#1a1c20;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  color:#e8e8ea;padding:28px 22px 60px;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,#2a2f3a 0%,transparent 60%),
+    radial-gradient(900px 500px at 92% 8%,#26302b 0%,transparent 55%),
+    #14161a;
+  min-height:100vh;
+}
+.page-hd{max-width:1780px;margin:0 auto 24px;}
+.page-hd h1{font-size:19px;font-weight:700;letter-spacing:.4px;color:#f2f3f5;}
+.page-hd h1 span{color:#8f95a3;font-weight:500;font-size:13px;margin-left:10px;letter-spacing:0;}
+.page-hd p{margin-top:9px;font-size:12.5px;line-height:1.9;color:#9aa0ad;max-width:1000px;}
+.page-hd p b{color:#e2e5ea;font-weight:600;}
+.page-hd p em{font-style:normal;color:#7fbfa6;}
+.toolbar{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.tbtn{padding:7px 15px;font-size:12.5px;font-weight:600;color:#cfd4dd;background:#22262e;
+  border:1px solid #333842;border-radius:999px;cursor:pointer;transition:.15s;}
+.tbtn:hover{background:#2b3038;color:#fff;}
+.tbtn.on{background:#e9e4d6;color:#22242a;border-color:#e9e4d6;}
+.hint{font-size:11.5px;color:#6d7481;margin-left:4px;}
+
+.grid{display:flex;gap:26px;align-items:flex-start;max-width:1780px;margin:0 auto;flex-wrap:wrap;}
+.case{width:324px;flex:0 0 324px;}
+.cap{margin-top:15px;}
+.cap .no{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#7d848f;margin-bottom:6px;}
+.cap .no i{font-style:normal;color:#7fbfa6;margin-left:6px;letter-spacing:1px;}
+.cap h3{font-size:13.5px;font-weight:700;color:#e6e8ec;letter-spacing:.3px;}
+.cap p{margin-top:6px;font-size:11.5px;line-height:1.8;color:#8a919d;}
+.cap p b{color:#c3c9d3;font-weight:600;}
+
+/* ================= 手机壳 ================= */
+.phone{width:324px;height:740px;border-radius:30px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  box-shadow:0 26px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 1px rgba(0,0,0,.3);}
+.sb{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--sbcol);}
+.sb .dots{letter-spacing:1px;font-size:8px;}
+
+.appbar{height:46px;flex:none;display:flex;align-items:center;gap:9px;
+  padding:0 15px;border-bottom:1px solid var(--line);}
+.appbar .abt{font-size:14px;font-weight:700;letter-spacing:.4px;flex:none;}
+.appbar .abp{flex:1;display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--soft);
+  font-variant-numeric:tabular-nums;letter-spacing:.2px;min-width:0;}
+.appbar .abp i{flex:1 1 0;max-width:48px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;display:block;}
+.appbar .abp b{display:block;height:100%;background:var(--acc);border-radius:2px;}
+.appbar .abp em{font-style:normal;}
+.appbar .abacts{display:flex;gap:6px;flex:none;}
+.appbar .abbtn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--soft);}
+.appbar .abbtn svg{width:13px;height:13px;display:block;}
+
+.datebar{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;}
+.datebar > span:first-child{font-size:11.5px;letter-spacing:.3px;color:var(--soft);}
+.chip{font-size:10px;font-weight:700;letter-spacing:.8px;padding:3.5px 9px;border-radius:99px;
+  border:1px solid var(--line);color:var(--acc);}
+
+.body{flex:1;display:flex;flex-direction:column;padding:0 18px 16px;overflow:hidden;min-height:0;}
+
+.tabbar{height:56px;flex:none;display:flex;align-items:center;
+  border-top:1px solid var(--tabline);background:var(--tabbg);}
+.tabbar > div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2.5px;color:var(--taboff);}
+.tabbar > div.on{color:var(--tabon);}
+.tabbar svg{width:15px;height:15px;display:block;}
+.tabbar span{font-size:8.5px;letter-spacing:.4px;line-height:1;}
+
+/* ================= F 日课帖（A 纸感 + D 点阵/时间轴）================= */
+.pf{
+  --bg:#F2ECDB;--paper:#FFFCF3;--line:#E2D5B8;--ink:#2B2A24;--soft:#6C6450;
+  --faint:#A89D83;--acc:#B8452F;--accs:rgba(184,69,47,.09);--ok:#3F7350;
+  --btn:#2B2A24;--btnT:#FBF7EC;--sbcol:#8C8368;
+  --tabbg:#FBF7EC;--tabline:#E2D5B8;--taboff:#A89D83;--tabon:#B8452F;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pf{
+  --bg:#131519;--paper:#1A1E25;--line:#2C323C;--ink:#EAEDF2;--soft:#A4ACB8;
+  --faint:#6B7382;--acc:#E07A67;--accs:rgba(224,122,103,.12);--ok:#7FBF8F;
+  --btn:#EAEDF2;--btnT:#131519;--sbcol:#5D6470;
+  --tabbg:#111318;--tabline:#242A33;--taboff:#5F6675;--tabon:#E4786B;
+  background:var(--bg);color:var(--ink);
+}
+.pf .paper{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+  padding:16px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:5px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03), 0 10px 24px -14px rgba(90,70,40,.5);}
+.dark .pf .paper{box-shadow:0 1px 0 rgba(255,255,255,.05), 0 12px 30px -12px rgba(0,0,0,.6);}
+.pf .hd{display:flex;align-items:flex-start;gap:10px;flex:none;}
+.pf .tt{font-family:"Songti SC",SimSun,serif;font-size:21px;line-height:1.3;font-weight:800;letter-spacing:1.6px;}
+.pf .ss{margin-top:6px;font-size:10.5px;line-height:1.6;color:var(--soft);letter-spacing:.2px;}
+.pf .st{flex:none;width:46px;height:46px;border:1.5px solid var(--acc);border-radius:5px;
+  color:var(--acc);opacity:.86;transform:rotate(-9deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:10.5px;line-height:1.2;font-weight:800;letter-spacing:1px;
+  font-family:"Songti SC",SimSun,serif;}
+.pf .st::after{content:"";position:absolute;}
+.pf .st{position:relative;}
+.pf .st::before{content:"";position:absolute;inset:3px;border:.7px solid currentColor;
+  border-radius:3px;opacity:.5;}
+
+.pf .dl{margin-top:18px;flex:none;}
+.pf .dots{display:flex;align-items:flex-end;gap:3.5px;height:22px;}
+.pf .dots i{flex:1 1 0;height:8px;border-radius:2px;background:var(--line);display:block;}
+.pf .dots i.on{background:var(--acc);opacity:.42;}
+.pf .dots i.today{height:20px;opacity:1;background:var(--acc);
+  box-shadow:0 0 0 2.5px var(--paper), 0 0 0 3.6px rgba(184,69,47,.28);}
+.dark .pf .dots i.today{box-shadow:0 0 0 2.5px var(--paper), 0 0 0 3.6px rgba(224,122,103,.3);}
+.pf .drow{display:flex;align-items:baseline;justify-content:space-between;margin-top:9px;}
+.pf .drow b{font-size:11.5px;font-weight:800;color:var(--acc);letter-spacing:.4px;}
+.pf .drow span{font-size:10.5px;color:var(--soft);margin-left:5px;letter-spacing:.2px;}
+.pf .drow em{font-style:normal;font-size:9.5px;color:var(--faint);letter-spacing:.4px;
+  font-variant-numeric:tabular-nums;}
+
+.pf .tbl{margin-top:18px;flex:none;display:flex;padding-top:15px;border-top:1px solid var(--line);}
+.pf .tbl > div{flex:1 1 0;}
+.pf .tbl > div + div{padding-left:14px;border-left:1px solid var(--line);}
+.pf .tbl b{display:block;font-size:21px;line-height:1.1;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
+.pf .tbl > div:nth-child(1) b{color:var(--ok);}
+.pf .tbl > div:nth-child(2) b{color:var(--acc);}
+.pf .tbl span{display:block;margin-top:4px;font-size:10px;letter-spacing:.6px;color:var(--faint);}
+
+.pf .tlv{margin-top:18px;flex:none;padding-top:14px;border-top:1px solid var(--line);}
+.pf .tlv .row{display:flex;align-items:center;padding:7px 0;position:relative;}
+.pf .tlv .row + .row::before{content:"";position:absolute;left:3px;top:-8px;height:19px;width:1px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 6px);}
+.pf .tlv .pt{width:7px;height:7px;border-radius:50%;flex:none;margin-right:11px;position:relative;z-index:1;
+  background:var(--paper);border:1.4px solid var(--line);}
+.pf .tlv .row.done .pt{background:var(--acc);border-color:var(--acc);}
+.pf .tlv em{font-style:normal;flex:none;width:70px;font-size:10px;letter-spacing:.1px;color:var(--faint);
+  font-variant-numeric:tabular-nums;}
+.pf .tlv b{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;}
+.pf .tlv b small{font-size:9px;font-weight:600;color:var(--soft);margin-left:1px;letter-spacing:0;}
+.pf .tlv .nt{margin-left:auto;font-size:9.5px;color:var(--faint);letter-spacing:.4px;}
+.pf .tlv .row.done .nt{color:var(--acc);opacity:.8;}
+
+.pf .wkw{margin-top:15px;flex:none;}
+.pf .wkw .h{display:flex;align-items:baseline;justify-content:space-between;}
+.pf .wkw .h b{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--soft);}
+.pf .wkw .h span{font-size:9px;letter-spacing:.4px;color:var(--faint);}
+.pf .wkw .bars{margin-top:7px;display:flex;align-items:flex-end;gap:5px;height:24px;}
+.pf .wkw .bars i{flex:1 1 0;background:var(--line);border-radius:1.5px;display:block;height:var(--h);}
+.pf .wkw .bars i.on{background:var(--acc);opacity:.28;}
+.pf .wkw .bars i.now{background:var(--acc);opacity:1;}
+.pf .wkw .lbs{margin-top:6px;display:flex;gap:5px;}
+.pf .wkw .lbs span{flex:1 1 0;text-align:center;font-size:8px;color:var(--faint);}
+.pf .ft{margin-top:auto;flex:none;padding-top:11px;border-top:1px dashed var(--line);
+  font-size:10px;letter-spacing:.5px;color:var(--faint);display:flex;justify-content:space-between;}
+.pf .ft b{color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums;}
+
+.pf .main{margin-top:13px;width:100%;height:46px;border:none;border-radius:9px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pf .ghost{margin-top:8px;width:100%;height:36px;background:transparent;cursor:pointer;
+  border:1px dashed var(--line);border-radius:8px;color:var(--soft);
+  font-size:11.5px;letter-spacing:.6px;font-family:inherit;}
+
+/* ================= G 刻度（B 环 + C 巨数字）================= */
+.pg{
+  --bg:#F4F6F9;--paper:#FFFFFF;--line:#E1E5EC;--ink:#111621;--soft:#5B6474;
+  --faint:#98A1B2;--acc:#2E5AA8;--acc2:#5E8BD8;--accs:rgba(46,90,168,.10);
+  --btn:#111621;--btnT:#F7F9FC;--sbcol:#98A1B2;--ok:#3F7350;
+  --tabbg:#FFFFFF;--tabline:#E1E5EC;--taboff:#98A1B2;--tabon:#2E5AA8;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pg{
+  --bg:#0B0E14;--paper:#12171F;--line:#222A36;--ink:#EAF0F8;--soft:#98A3B4;
+  --faint:#5C6678;--acc:#5E9BFF;--acc2:#8FC0FF;--accs:rgba(94,155,255,.12);
+  --btn:#EAF0F8;--btnT:#0B0E14;--sbcol:#4E5868;--ok:#7FBF9A;
+  --tabbg:#090C11;--tabline:#1B222C;--taboff:#4E5868;--tabon:#5E9BFF;
+  background:var(--bg);color:var(--ink);
+}
+.pg .hero{position:relative;flex:none;display:flex;align-items:center;justify-content:center;
+  margin:2px auto 0;width:206px;height:206px;}
+.pg .hero::before{content:"";position:absolute;left:50%;top:50%;width:212px;height:212px;
+  margin:-106px 0 0 -106px;border-radius:50%;
+  background:radial-gradient(circle,var(--accs) 0%,rgba(255,255,255,0) 64%);}
+.dark .pg .hero::before{background:radial-gradient(circle,rgba(94,155,255,.10) 0%,rgba(0,0,0,0) 64%);}
+.pg .gauge{position:absolute;inset:0;width:206px;height:206px;overflow:visible;}
+.pg .gauge line{stroke:var(--line);stroke-width:2.2;stroke-linecap:round;}
+.pg .gauge line.on{stroke:var(--acc);stroke-width:3;opacity:.62;}
+.pg .gauge line.now{stroke:var(--acc);stroke-width:4;opacity:1;}
+.pg .hub{position:relative;text-align:center;}
+.pg .hub b{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-2.5px;
+  font-variant-numeric:tabular-nums;}
+.pg .hub span{display:block;margin-top:7px;font-size:10px;letter-spacing:2.2px;color:var(--faint);}
+.pg .cap2{margin-top:2px;flex:none;text-align:center;font-size:11px;color:var(--soft);letter-spacing:.3px;}
+.pg .cap2 b{color:var(--acc);font-weight:700;}
+
+.pg .strip{margin-top:18px;flex:none;display:flex;align-items:center;
+  padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.pg .strip > div{flex:1 1 0;text-align:center;position:relative;}
+.pg .strip > div + div::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:1px;background:var(--line);}
+.pg .strip b{display:block;font-size:18px;font-weight:800;letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;}
+.pg .strip > div:nth-child(1) b{color:var(--ok);}
+.pg .strip span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.7px;color:var(--faint);}
+
+.pg .nextrow{margin-top:18px;flex:none;display:flex;align-items:center;gap:8px;
+  font-size:11.5px;color:var(--soft);letter-spacing:.2px;}
+.pg .nextrow .d{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;
+  box-shadow:0 0 0 3.5px var(--accs);}
+.pg .nextrow b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;}
+.pg .wkh{margin-top:20px;flex:none;display:flex;align-items:baseline;justify-content:space-between;}
+.pg .wkh b{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--soft);}
+.pg .wkh span{font-size:9.5px;letter-spacing:.4px;color:var(--faint);}
+.pg .wk{margin-top:9px;flex:none;display:flex;align-items:flex-end;gap:4px;height:38px;}
+.pg .wkn{margin-top:10px;flex:none;display:flex;align-items:center;gap:6px;
+  font-size:9.5px;letter-spacing:.4px;color:var(--faint);}
+.pg .wkn b{color:var(--ok);font-weight:800;font-variant-numeric:tabular-nums;}
+.pg .wk i{flex:1 1 0;background:var(--line);border-radius:1.5px;display:block;height:var(--h);}
+.pg .wk i.on{background:var(--acc);opacity:.30;}
+.pg .wk i.now{background:var(--acc);opacity:1;}
+
+.pg .main{margin-top:auto;width:100%;height:48px;border:none;border-radius:12px;cursor:pointer;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;
+  font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;
+  box-shadow:0 8px 20px -8px var(--acc);}
+.pg .ghost{margin-top:9px;width:100%;height:36px;background:transparent;cursor:pointer;
+  border:1px solid var(--line);border-radius:9px;color:var(--soft);font-size:11.5px;
+  letter-spacing:1px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:6px;}
+
+/* ================= H 奖章 ================= */
+.ph{
+  --bg:#F7F4EC;--paper:#FFFFFF;--line:#E7E1D4;--ink:#22221E;--soft:#66604F;
+  --faint:#A9A28F;--acc:#2E9C86;--acc2:#63D6C0;--accs:rgba(46,156,134,.10);
+  --btn:#22221E;--btnT:#FBF8F0;--sbcol:#A9A28F;--ok:#2E9C86;
+  --tabbg:#FFFDF7;--tabline:#E7E1D4;--taboff:#A9A28F;--tabon:#2E9C86;
+  background:radial-gradient(120% 60% at 50% 0%,#FFFFFF 0%,#F7F4EC 58%),var(--bg);
+  color:var(--ink);
+}
+.dark .ph{
+  --bg:#0C100F;--paper:#141A18;--line:#22302C;--ink:#E9F1EE;--soft:#95A8A3;
+  --faint:#5A6B66;--acc:#45BFA4;--acc2:#7FE3CC;--accs:rgba(69,191,164,.12);
+  --btn:#E9F1EE;--btnT:#0C100F;--sbcol:#4E5D59;--ok:#45BFA4;
+  --tabbg:#0A0E0D;--tabline:#1B2724;--taboff:#4E5D59;--tabon:#45BFA4;
+  background:radial-gradient(120% 60% at 50% 0%,#16211E 0%,#0C100F 62%),var(--bg);
+  color:var(--ink);
+}
+.ph .body{justify-content:center;padding-bottom:14px;}
+.ph .badge{position:relative;width:172px;height:172px;margin:0 auto;flex:none;
+  display:flex;align-items:center;justify-content:center;}
+.ph .badge .ring{position:absolute;inset:0;width:172px;height:172px;}
+.ph .badge .ring .dw{fill:none;stroke:var(--acc);stroke-width:1.2;opacity:.34;
+  stroke-dasharray:1.5 5.5;stroke-linecap:round;}
+.ph .badge .disc{position:absolute;inset:12px;border-radius:50%;
+  background:
+    radial-gradient(70% 50% at 32% 12%,rgba(255,255,255,.36) 0%,rgba(255,255,255,0) 62%),
+    radial-gradient(120% 110% at 50% 118%,rgba(0,0,0,.26) 0%,rgba(0,0,0,0) 58%),
+    linear-gradient(156deg,var(--acc2) 0%,var(--acc) 78%);
+  box-shadow:0 18px 34px -16px var(--acc), inset 0 0 0 1px rgba(255,255,255,.20),
+             inset 0 -6px 14px rgba(0,0,0,.10);}
+.ph .badge .disc::after{content:"";position:absolute;inset:7px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.30);}
+.ph .badge .in{position:relative;text-align:center;color:#fff;}
+.ph .badge .in b{display:block;font-size:52px;line-height:1;font-weight:800;letter-spacing:-2px;
+  font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.18);}
+.ph .badge .in span{display:block;margin-top:8px;font-size:9.5px;letter-spacing:2.4px;opacity:.94;}
+.ph .ttl{margin-top:28px;flex:none;text-align:center;font-size:20px;font-weight:800;letter-spacing:2.4px;}
+.ph .sub{margin-top:8px;flex:none;text-align:center;font-size:11px;color:var(--soft);letter-spacing:.4px;}
+.ph .sub b{color:var(--acc);font-weight:800;}
+.ph .stats{margin-top:32px;flex:none;display:flex;align-items:center;}
+.ph .stats > div{flex:1 1 0;text-align:center;position:relative;}
+.ph .stats > div + div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line);}
+.ph .stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;}
+.ph .stats > div:nth-child(1) b{color:var(--acc);}
+.ph .stats span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.8px;color:var(--faint);}
+.ph .pill{margin-top:26px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:12px 14px;border-radius:13px;background:var(--accs);
+  font-size:11px;color:var(--soft);letter-spacing:.2px;}
+.ph .pill b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.ph .pill .r{color:var(--acc);font-weight:800;}
+.ph .main{margin-top:20px;width:100%;height:48px;border:none;border-radius:99px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.ph .meta{margin-top:14px;flex:none;text-align:center;font-size:10px;
+  letter-spacing:.5px;color:var(--faint);}
+.ph .meta b{color:var(--soft);font-weight:800;font-variant-numeric:tabular-nums;}
+.ph .link{margin-top:14px;flex:none;background:transparent;border:none;cursor:pointer;
+  font-size:11.5px;letter-spacing:.8px;color:var(--soft);font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 0;}
+.ph .link::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:.6;}
+
+/* ================= I 头图 ================= */
+.pi{
+  --bg:#FAF6EC;--paper:#FFFFFF;--line:#E5DECC;--ink:#1D2329;--soft:#5F6A75;
+  --faint:#9BA3AC;--acc:#D9A441;--banner1:#1E2A38;--banner2:#3A5570;
+  --btn:#1D2329;--btnT:#FAF6EC;--sbcol:#7E8B98;--ok:#3F7350;
+  --tabbg:#FAF6EC;--tabline:#E5DECC;--taboff:#9BA3AC;--tabon:#1D2329;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pi{
+  --bg:#0D1116;--paper:#141A21;--line:#232B35;--ink:#EFF3F7;--soft:#9BA7B4;
+  --faint:#5D6773;--acc:#E8B45E;--banner1:#182532;--banner2:#33506C;
+  --btn:#EFF3F7;--btnT:#0D1116;--sbcol:#4E5A66;--ok:#7FBF9A;
+  --tabbg:#0B0F14;--tabline:#1B232C;--taboff:#4E5A66;--tabon:#EFF3F7;
+  background:var(--bg);color:var(--ink);
+}
+.pi .appbar{border-bottom:none;}
+.pi .banner{flex:none;margin:0 0 0;padding:4px 20px 30px;
+  background:linear-gradient(158deg,var(--banner1) 0%,var(--banner2) 100%);
+  color:#F3F6F9;position:relative;overflow:hidden;}
+.pi .banner::after{content:"";position:absolute;right:-54px;top:-56px;width:186px;height:186px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.09);}
+.pi .banner::before{content:"";position:absolute;right:-6px;top:-6px;width:112px;height:112px;
+  border-radius:50%;border:1px solid rgba(217,164,65,.16);}
+.pi .brow{display:flex;align-items:center;justify-content:space-between;position:relative;}
+.pi .brow span{font-size:11px;letter-spacing:.4px;color:rgba(243,246,249,.62);}
+.pi .bchip{font-size:9.5px;font-weight:700;letter-spacing:1px;padding:3.5px 9px;border-radius:99px;
+  border:1px solid rgba(243,246,249,.26);color:var(--acc);}
+.pi .blabel{margin-top:26px;font-size:11px;letter-spacing:3px;color:rgba(243,246,249,.58);
+  position:relative;}
+.pi .bnum{margin-top:8px;display:flex;align-items:flex-end;gap:7px;position:relative;}
+.pi .bnum b{font-size:62px;line-height:.92;font-weight:800;letter-spacing:-3px;
+  font-variant-numeric:tabular-nums;}
+.pi .bnum span{font-size:12px;letter-spacing:1.4px;color:rgba(243,246,249,.66);padding-bottom:7px;}
+.pi .bstats{margin-top:24px;display:flex;align-items:center;position:relative;}
+.pi .bstats > div{flex:1 1 0;}
+.pi .bstats > div + div{padding-left:13px;border-left:1px solid rgba(243,246,249,.16);}
+.pi .bstats b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;
+  font-variant-numeric:tabular-nums;}
+.pi .bstats span{display:block;margin-top:3px;font-size:9px;letter-spacing:.9px;color:rgba(243,246,249,.55);}
+
+.pi .bcur{position:absolute;left:0;right:0;bottom:0;height:22px;
+  background:var(--bg);border-radius:20px 20px 0 0;}
+.pi .sheet{flex:1 1 auto;min-height:0;position:relative;z-index:2;
+  background:var(--bg);padding:14px 18px 14px;
+  display:flex;flex-direction:column;}
+.pi .wkh{display:flex;align-items:baseline;justify-content:space-between;flex:none;}
+.pi .wkh b{font-size:11.5px;font-weight:800;letter-spacing:1px;}
+.pi .wkh span{font-size:10px;color:var(--faint);letter-spacing:.4px;}
+.pi .wk{margin-top:10px;flex:none;display:flex;align-items:flex-end;gap:5px;height:38px;}
+.pi .wk i{flex:1 1 0;background:var(--line);border-radius:2px;display:block;height:var(--h);}
+.pi .wk i.on{background:var(--ink);opacity:.14;}
+.pi .wk i.now{background:var(--banner2);opacity:1;height:100%;}
+.pi .wkl{margin-top:7px;flex:none;display:flex;gap:5px;}
+.pi .wkl span{flex:1 1 0;text-align:center;font-size:8.5px;color:var(--faint);letter-spacing:.2px;}
+.pi .wkl span.now{color:var(--ink);font-weight:800;}
+
+.pi .d3{margin-top:14px;flex:none;}
+.pi .d3 .r{display:flex;align-items:center;height:20px;font-size:10.5px;
+  border-bottom:1px solid var(--line);}
+.pi .d3 .r:last-child{border-bottom:none;}
+.pi .d3 .k{flex:1;color:var(--soft);letter-spacing:.3px;}
+.pi .d3 .k em{font-style:normal;color:var(--faint);margin-left:7px;font-size:9.5px;}
+.pi .d3 .v{font-weight:800;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:-.2px;}
+.pi .d3 .v i{font-style:normal;color:var(--faint);font-weight:600;font-size:9px;margin-left:3px;}
+.pi .cells{margin-top:14px;flex:none;display:flex;
+  border-top:1px solid var(--line);padding-top:16px;}
+.pi .cells > div{flex:1 1 0;position:relative;}
+.pi .cells > div + div{padding-left:14px;border-left:1px solid var(--line);}
+.pi .cells b{display:block;font-size:19px;font-weight:800;letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;}
+.pi .cells > div:nth-child(1) b{color:var(--ok);}
+.pi .cells span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.7px;color:var(--faint);}
+
+.pi .next{margin-top:16px;flex:none;display:flex;align-items:center;gap:8px;padding:13px 12px;
+  border-radius:11px;background:rgba(217,164,65,.10);font-size:11px;color:var(--soft);}
+.pi .next b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;}
+.pi .next .r{margin-left:auto;color:var(--acc);font-weight:800;font-size:11.5px;
+  font-variant-numeric:tabular-nums;}
+
+.pi .main{margin-top:auto;width:100%;height:47px;border:none;border-radius:11px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pi .ghost{margin-top:8px;width:100%;height:34px;background:transparent;cursor:pointer;border:none;
+  color:var(--soft);font-size:11.5px;letter-spacing:.8px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:5px;}
+
+/* ================= J 清单日报 ================= */
+.pj{
+  --bg:#FBFAF7;--paper:#FFFFFF;--line:#E7E5DF;--ink:#18181A;--soft:#63636A;
+  --faint:#A3A3AA;--acc:#4A6FA5;--accs:rgba(74,111,165,.08);--ok:#2E7D63;
+  --btn:#18181A;--btnT:#FBFAF7;--sbcol:#A3A3AA;
+  --tabbg:#FFFFFF;--tabline:#E7E5DF;--taboff:#A3A3AA;--tabon:#18181A;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pj{
+  --bg:#0C0D0F;--paper:#141518;--line:#26272B;--ink:#F0F1F3;--soft:#9A9AA2;
+  --faint:#5E5E66;--acc:#7EA2D8;--accs:rgba(126,162,216,.10);--ok:#5FBF9C;
+  --btn:#F0F1F3;--btnT:#0C0D0F;--sbcol:#4E4E56;
+  --tabbg:#0A0B0D;--tabline:#1C1D21;--taboff:#4E4E56;--tabon:#F0F1F3;
+  background:var(--bg);color:var(--ink);
+}
+.pj .datebar{height:44px;}
+.pj .datebar > span:first-child{font-size:11px;letter-spacing:.6px;color:var(--faint);}
+.pj .chip{border:none;padding:0;font-size:11px;letter-spacing:.6px;color:var(--ink);font-weight:700;}
+.pj .ttl{flex:none;font-size:23px;font-weight:800;letter-spacing:1.5px;line-height:1.2;}
+.pj .sub{flex:none;margin-top:8px;font-size:11.5px;color:var(--soft);letter-spacing:.3px;}
+.pj .sub b{color:var(--ok);font-weight:800;}
+.pj .list{flex:none;margin-top:18px;list-style:none;}
+.pj .list li{display:flex;align-items:center;gap:10px;height:39px;
+  border-bottom:1px solid var(--line);font-size:12px;}
+.pj .list li:first-child{border-top:1px solid var(--line);}
+.pj .list .lb{flex:1;color:var(--soft);letter-spacing:.3px;}
+.pj .list .vl{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.pj .list .vl small{font-size:10px;font-weight:600;color:var(--faint);margin-left:2px;letter-spacing:0;}
+.pj .list .m{width:15px;height:15px;flex:none;display:flex;align-items:center;justify-content:center;
+  color:var(--ok);}
+.pj .list .m svg{width:12px;height:12px;display:block;}
+.pj .list .m.n{color:var(--faint);opacity:.55;}
+
+.pj .spark{margin-top:22px;flex:none;}
+.pj .spark .bars{display:flex;align-items:flex-end;gap:7px;height:30px;}
+.pj .spark .bars i{flex:1 1 0;background:var(--line);border-radius:1.5px;display:block;height:var(--h);}
+.pj .spark .bars i.on{background:var(--acc);opacity:.30;}
+.pj .spark .bars i.now{background:var(--acc);opacity:1;}
+.pj .spark .lbl{margin-top:8px;display:flex;gap:7px;}
+.pj .spark .lbl span{flex:1 1 0;text-align:center;font-size:8.5px;letter-spacing:.2px;color:var(--faint);}
+.pj .spark .lbl span.now{color:var(--ink);font-weight:800;}
+.pj .sum{margin-top:22px;flex:none;display:flex;align-items:center;
+  padding:15px 0 14px;border-bottom:1px solid var(--line);}
+.pj .sum > div{flex:1 1 0;}
+.pj .sum > div + div{padding-left:12px;border-left:1px solid var(--line);text-align:left;}
+.pj .sum b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+.pj .sum > div:nth-child(1) b{color:var(--acc);}
+.pj .sum span{display:block;margin-top:3px;font-size:9px;letter-spacing:.6px;color:var(--faint);}
+
+.pj .nextbx{margin-top:auto;flex:none;display:flex;align-items:center;gap:9px;
+  margin-top:16px;padding:12px 0 12px 12px;border-left:2px solid var(--acc);
+  font-size:11.5px;color:var(--soft);letter-spacing:.2px;}
+.pj .nextbx b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;}
+.pj .nextbx .r{margin-left:auto;margin-right:2px;color:var(--acc);font-weight:800;font-size:11px;}
+
+.pj .main{margin-top:auto;width:100%;height:46px;border:none;border-radius:8px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pj .ghost{margin-top:8px;width:100%;height:34px;background:transparent;cursor:pointer;border:none;
+  color:var(--faint);font-size:11px;letter-spacing:.8px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:5px;}
+
+/* 深色下小柱/点阵要提亮，否则看不见 */
+.dark .pf .dots i.on{opacity:.55;}
+.dark .pf .wkw .bars i.on{opacity:.50;}
+.dark .pg .wk i.on{opacity:.42;}
+
+/* 按钮一律不被压缩 */
+.phone .main,.phone .ghost,.phone .link{flex:none;}
+
+/* ================= 最近记忆弹层 ================= */
+.sheet-mask{position:fixed;inset:0;background:rgba(10,12,16,.62);backdrop-filter:blur(2px);
+  display:flex;align-items:flex-end;justify-content:center;padding:0 0 0;
+  opacity:0;pointer-events:none;transition:.2s;z-index:80;}
+.sheet-mask.on{opacity:1;pointer-events:auto;}
+.sheet-mask > .sheet{width:324px;background:#FBF9F3;color:#1F2024;border-radius:18px 18px 0 0;padding:18px 18px 16px;
+  transform:translateY(24px);transition:.24s;}
+.sheet-mask.on > .sheet{transform:none;}
+.sheet h4{font-size:14px;font-weight:800;letter-spacing:1px;}
+.sheet .shsub{margin-top:5px;font-size:10.5px;color:#8A8578;letter-spacing:.3px;}
+.sheet .sum{display:flex;margin-top:14px;padding:11px 0;border-top:1px solid #E7E1D2;border-bottom:1px solid #E7E1D2;}
+.sheet .sum > div{flex:1 1 0;}
+.sheet .sum > div + div{padding-left:12px;border-left:1px solid #E7E1D2;}
+.sheet .sum span{display:block;font-size:9px;color:#8A8578;letter-spacing:.6px;}
+.sheet .sum b{display:block;margin-top:3px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
+.sheet ul{list-style:none;margin-top:6px;}
+.sheet li{display:flex;align-items:center;justify-content:space-between;height:33px;
+  border-bottom:1px solid #EFEADF;font-size:11.5px;}
+.sheet .ld{color:#3A3A34;letter-spacing:.3px;}
+.sheet .ld em{font-style:normal;color:#9C9686;margin-left:7px;font-size:10px;}
+.sheet .lv{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.sheet .lv i{font-style:normal;font-weight:600;color:#8A8578;font-size:10px;margin-left:5px;}
+.sclose{margin-top:14px;width:100%;height:42px;border:none;border-radius:10px;
+  background:#22242A;color:#FBF9F3;font-size:13px;font-weight:700;letter-spacing:2px;
+  font-family:inherit;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="page-hd">
+  <h1>结算页 · 第二组 5 套<span>F / G 是结合版，H / I / J 是全新构图</span></h1>
+  <p>
+    <b>F 日课帖</b> ＝ 上一组 <em>A 的纸卡质感</em> ＋ <em>D 的点阵与时间轴</em>：印章缩到 46px 退到右上角不再抢主角，
+    中间用 13 格点阵讲"连续"，底部用横向时间轴讲"下一轮什么时候来"。<br>
+    <b>G 刻度</b> ＝ 上一组 <em>B 的环</em> ＋ <em>C 的巨数字</em>：环不再是进度条，改成 <b>30 格刻度</b>（一天一格，填到今天），
+    圆心放 56px 的数字。<br>
+    <b>H 奖章 / I 头图 / J 清单</b> 是三套没用过的骨架：居中徽章、上下大分区叠压、报表式清单。
+  </p>
+  <div class="toolbar">
+    <button class="tbtn on" id="btnLight">浅色</button>
+    <button class="tbtn" id="btnDark">深色</button>
+    <button class="tbtn" id="btnSheet">预览「最近记忆」弹层</button>
+    <span class="hint">每套都是 324×740 整屏，含顶栏与五格底栏</span>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ================= F 日课帖 ================= -->
+  <div class="case">
+    <div class="phone pf">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar" data-bar></div>
+      <div class="datebar"><span>11 月 1 日 · 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="paper">
+          <div class="hd">
+            <div>
+              <div class="tt">今日任务完成</div>
+              <div class="ss">33 条短语走完 · 明天这批再见两次</div>
+            </div>
+            <div class="st">今日<br>完成</div>
+          </div>
+
+          <div class="dl">
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              <i class="today"></i>
+            </div>
+            <div class="drow">
+              <div><b>连续 12 天</b><span>一次没断</span></div>
+              <em>10.26 — 11.01</em>
+            </div>
+          </div>
+
+          <div class="tbl">
+            <div><b>31</b><span>认识</span></div>
+            <div><b>2</b><span>回炉</span></div>
+            <div><b>4:28</b><span>用时</span></div>
+          </div>
+
+          <div class="tlv">
+            <div class="row done"><span class="pt"></span><em>刚刚</em><b>33<small>条</small></b><span class="nt">一次过完</span></div>
+            <div class="row"><span class="pt"></span><em>1 小时后</em><b>5<small>条</small></b><span class="nt">第一轮复习</span></div>
+            <div class="row"><span class="pt"></span><em>明早 7:00</em><b>27<small>条</small></b><span class="nt">第二轮</span></div>
+          </div>
+
+          <div class="wkw">
+            <div class="h"><b>本周</b><span>合计 187 次</span></div>
+            <div class="bars">
+              <i style="--h:40%"></i><i style="--h:62%"></i><i class="on" style="--h:60%"></i>
+              <i style="--h:40%"></i><i class="on" style="--h:50%"></i><i class="on" style="--h:44%"></i>
+              <i class="now" style="--h:72%"></i>
+            </div>
+            <div class="lbs"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          </div>
+
+          <div class="ft"><span>累计已学 <b>96</b> 条</span><span>最后复习 <b>21:40</b></span></div>
+        </div>
+        <button class="main">去背单词 →</button>
+        <button class="ghost" data-sheet>查看最近记忆</button>
+      </div>
+      <div class="tabbar" data-tab></div>
+    </div>
+    <div class="cap">
+      <span class="no">方案 F<i>结合版</i></span>
+      <h3>日课帖 · A 纸卡 ＋ D 点阵</h3>
+      <p>纸卡保留，但<b>印章缩到 46px 退到右上角</b>，不再压文字；中间 13 格点阵正面回答"我连了几天"；
+      底部横向时间轴告诉你下一轮什么时候来。三格数字用竖线隔开，像成绩单。</p>
+    </div>
+  </div>
+
+  <!-- ================= G 刻度 ================= -->
+  <div class="case">
+    <div class="phone pg">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar" data-bar></div>
+      <div class="datebar"><span>11 月 1 日 · 周日</span><span class="chip">第 12 天 / 30</span></div>
+      <div class="body">
+        <div class="hero">
+          <svg class="gauge" viewBox="0 0 206 206" data-gauge></svg>
+          <div class="hub"><b>33</b><span>条 · 今日完成</span></div>
+        </div>
+        <div class="cap2">今天 33 条 · 一次通过 <b>31 条</b></div>
+
+        <div class="strip">
+          <div><b>31</b><span>认识</span></div>
+          <div><b>2</b><span>回炉</span></div>
+          <div><b>4:28</b><span>用时</span></div>
+        </div>
+
+        <div class="nextrow"><span class="d"></span>下一轮 <b>1 小时 0 分</b> 后 · 届时 <b>5 条</b></div>
+        <div class="wkh"><b>最近 7 天</b><span>合计 187 次</span></div>
+        <div class="wk">
+          <i style="--h:44%"></i><i style="--h:68%"></i><i class="on" style="--h:66%"></i>
+          <i style="--h:44%"></i><i class="on" style="--h:54%"></i><i style="--h:48%"></i>
+          <i class="now" style="--h:76%"></i>
+        </div>
+        <div class="wkn">比上一周多 <b>12</b> 次 · 今天是第 7 天</div>
+
+        <button class="main">去背单词 →</button>
+        <button class="ghost" data-sheet>最近记忆</button>
+      </div>
+      <div class="tabbar" data-tab></div>
+    </div>
+    <div class="cap">
+      <span class="no">方案 G<i>结合版</i></span>
+      <h3>刻度 · B 环 ＋ C 巨数字</h3>
+      <p>环改成 <b>30 格刻度，一天一格</b>：填到今天就停，一眼看出"这个月走到哪了"，也不再是"100% 满环"那种无信息的美术。
+      圆心是 56px 的 33，C 的巨数字进了环里。</p>
+    </div>
+  </div>
+
+  <!-- ================= H 奖章 ================= -->
+  <div class="case">
+    <div class="phone ph">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar" data-bar></div>
+      <div class="datebar"><span>11 月 1 日 · 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="badge">
+          <svg class="ring" viewBox="0 0 172 172">
+            <circle class="dw" cx="86" cy="86" r="85"/>
+          </svg>
+          <div class="disc"></div>
+          <div class="in"><b>33</b><span>条 · 今日完成</span></div>
+        </div>
+
+        <div class="ttl">今天过完了</div>
+        <div class="sub">明天这一批还会再来两次 · 连着 <b>12</b> 天了</div>
+
+        <div class="stats">
+          <div><b>31</b><span>认识</span></div>
+          <div><b>2</b><span>回炉</span></div>
+          <div><b>4:28</b><span>用时</span></div>
+        </div>
+
+        <div class="meta">最近 7 天 <b>187</b> 次 · 累计已学 <b>96</b> 条</div>
+
+        <div class="pill">
+          <span>下一轮 <b>1 小时 0 分</b> 后</span>
+          <span class="r">5 条待复习</span>
+        </div>
+
+        <button class="main">去背单词 →</button>
+        <button class="link" data-sheet>查看最近的记忆</button>
+      </div>
+      <div class="tabbar" data-tab></div>
+    </div>
+    <div class="cap">
+      <span class="no">方案 H</span>
+      <h3>奖章 · 居中徽章</h3>
+      <p>没有卡片，全靠居中对称和留白。徽章是<b>双层浮雕 + 一圈虚线刻度</b>，
+      像运动 App 解锁成就的那一页；数据用三条竖线切开，不再套框。</p>
+    </div>
+  </div>
+
+  <!-- ================= I 头图 ================= -->
+  <div class="case">
+    <div class="phone pi">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar" data-bar></div>
+
+      <div class="banner">
+        <div class="brow"><span>11 月 1 日 · 周日</span><span class="bchip">第 12 天</span></div>
+        <div class="blabel">今日任务完成</div>
+        <div class="bnum"><b>33</b><span>条短语</span></div>
+        <div class="bstats">
+          <div><b>31</b><span>认识</span></div>
+          <div><b>2</b><span>回炉</span></div>
+          <div><b>4:28</b><span>用时</span></div>
+        </div>
+        <div class="bcur"></div>
+      </div>
+
+      <div class="sheet">
+        <div class="wkh"><b>最近 7 天</b><span>合计 187 次</span></div>
+        <div class="wk">
+          <i style="--h:42%"></i><i style="--h:64%"></i><i class="on" style="--h:62%"></i>
+          <i style="--h:42%"></i><i class="on" style="--h:52%"></i><i class="on" style="--h:46%"></i>
+          <i class="now" style="--h:74%"></i>
+        </div>
+        <div class="wkl">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span>
+          <span>六</span><span class="now">日</span>
+        </div>
+
+        <div class="d3">
+          <div class="r"><span class="k">昨天<em>10/31</em></span><span class="v">41<i>次</i></span></div>
+          <div class="r"><span class="k">前天<em>10/30</em></span><span class="v">28<i>次</i></span></div>
+        </div>
+
+        <div class="cells">
+          <div><b>12</b><span>连续天数</span></div>
+          <div><b>96</b><span>累计已学</span></div>
+          <div><b>27</b><span>明日预计</span></div>
+        </div>
+
+        <div class="next">
+          <span>下一轮 <b>1 小时 0 分</b> 后复习</span>
+          <span class="r">5 条</span>
+        </div>
+
+        <button class="main">去背单词 →</button>
+        <button class="ghost" data-sheet>查看最近记忆</button>
+      </div>
+      <div class="tabbar" data-tab></div>
+    </div>
+    <div class="cap">
+      <span class="no">方案 I</span>
+      <h3>头图 · 上下大分区</h3>
+      <p>上半屏是一整块<b>墨蓝渐变头图</b>（日期／第 N 天／巨大 33 全在白字里），下半屏是圆角叠上来的内容纸。
+      骨架跟前面所有方案都不同：先给结论，再给细节。</p>
+    </div>
+  </div>
+
+  <!-- ================= J 清单 ================= -->
+  <div class="case">
+    <div class="phone pj">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar" data-bar></div>
+      <div class="datebar"><span>11 月 1 日 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="ttl">今日小结</div>
+        <div class="sub">33 条短语，全部完成</div>
+
+        <ul class="list">
+          <li>
+            <span class="m"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.4 4.6 9 10 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lb">今日任务</span><span class="vl">33<small>条</small></span>
+          </li>
+          <li>
+            <span class="m"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.4 4.6 9 10 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lb">一次通过</span><span class="vl">31<small>条</small></span>
+          </li>
+          <li>
+            <span class="m n"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.4 6a3.6 3.6 0 1 0 1.1-2.6" stroke-linecap="round"/><path d="M2.2 2.2v2.2h2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lb">回炉重来</span><span class="vl">2<small>条</small></span>
+          </li>
+          <li>
+            <span class="m n"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="4.2"/><path d="M6 3.6V6l1.7 1.1" stroke-linecap="round"/></svg></span>
+            <span class="lb">用时</span><span class="vl">4:28</span>
+          </li>
+        </ul>
+
+        <div class="spark">
+          <div class="bars">
+            <i style="--h:42%"></i><i style="--h:64%"></i><i class="on" style="--h:62%"></i>
+            <i style="--h:42%"></i><i class="on" style="--h:52%"></i><i class="on" style="--h:46%"></i>
+            <i class="now" style="--h:74%"></i>
+          </div>
+          <div class="lbl">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span>
+            <span>六</span><span class="now">日</span>
+          </div>
+        </div>
+
+        <div class="sum">
+          <div><b>12</b><span>连续天数</span></div>
+          <div><b>187</b><span>7 天次数</span></div>
+          <div><b>96</b><span>累计已学</span></div>
+        </div>
+
+        <div class="nextbx">
+          <span>下一轮 <b>1 小时 0 分</b> 后 · <b>5 条</b>待复习</span>
+          <span class="r">明日 27 条</span>
+        </div>
+
+        <button class="main">去背单词 →</button>
+        <button class="ghost" data-sheet>查看最近记忆</button>
+      </div>
+      <div class="tabbar" data-tab></div>
+    </div>
+    <div class="cap">
+      <span class="no">方案 J</span>
+      <h3>清单 · 报表式</h3>
+      <p>几乎不用卡片，靠<b>细线分栏、右对齐数字、勾选图标</b>说话，像一份做完的日报。
+      最克制的一套，也最不容易看腻；数字全部等宽对齐。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 最近记忆弹层 ============ -->
+<div class="sheet-mask" id="mask">
+  <div class="sheet">
+    <h4>最近记忆</h4>
+    <div class="shsub">近 7 天 · 单词与短语分开算</div>
+    <div class="sum">
+      <div><span>连续</span><b>12 天</b></div>
+      <div><span>7 天合计</span><b>187 次</b></div>
+      <div><span>待复习</span><b>5 条</b></div>
+    </div>
+    <ul>
+      <li><span class="ld">今天<em>11/1 周日</em></span><span class="lv">33 次 <i>31 对</i></span></li>
+      <li><span class="ld">10/31<em>周六</em></span><span class="lv">41 次 <i>38 对</i></span></li>
+      <li><span class="ld">10/30<em>周五</em></span><span class="lv">28 次 <i>26 对</i></span></li>
+      <li><span class="ld">10/29<em>周四</em></span><span class="lv">19 次 <i>17 对</i></span></li>
+      <li><span class="ld">10/28<em>周三</em></span><span class="lv">22 次 <i>22 对</i></span></li>
+      <li><span class="ld">10/27<em>周二</em></span><span class="lv">25 次 <i>21 对</i></span></li>
+      <li><span class="ld">10/26<em>周一</em></span><span class="lv">19 次 <i>19 对</i></span></li>
+    </ul>
+    <button class="sclose" id="sclose">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- 顶栏与五格底栏：五套共用，JS 注入省掉重复 ---- */
+  var BAR = '<div class="abt">今日学习</div>'
+    + '<div class="abp"><span>33 / 33</span><i><b style="width:100%"></b></i><em>100%</em></div>'
+    + '<div class="abacts">'
+    + '<div class="abbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" stroke-linecap="round"/><path d="M13.8 2.6v2.9h-2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+    + '<div class="abbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7z" stroke-linejoin="round"/></svg></div>'
+    + '</div>';
+
+  var TAB = ''
+    + '<div class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.6" width="10" height="10.8" rx="1.6"/><path d="M5.6 6h4.8M5.6 9h4.8M5.6 11.6h3" stroke-linecap="round"/></svg><span>今日</span></div>'
+    + '<div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.6 4.4h10.8M2.6 8h10.8M2.6 11.6h7" stroke-linecap="round"/></svg><span>全部单词</span></div>'
+    + '<div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.4"/><path d="M8 5.4v3.2" stroke-linecap="round"/><circle cx="8" cy="10.8" r=".8" fill="currentColor" stroke="none"/></svg><span>生词本</span></div>'
+    + '<div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13V9M8 13V4M13 13v-6" stroke-linecap="round"/></svg><span>统计</span></div>'
+    + '<div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7" stroke-linecap="round"/></svg><span>设置</span></div>';
+
+  [].forEach.call(document.querySelectorAll('[data-bar]'), function(el){ el.innerHTML = BAR; });
+  [].forEach.call(document.querySelectorAll('[data-tab]'), function(el){ el.innerHTML = TAB; });
+
+  /* ---- G 的刻度环：30 格，一天一格，填到第 12 格 ---- */
+  [].forEach.call(document.querySelectorAll('[data-gauge]'), function(svg){
+    var NS = 'http://www.w3.org/2000/svg', DAYS = 30, NOW = 12;
+    for (var i = 0; i < DAYS; i++){
+      var a = (-90 + i * (360 / DAYS)) * Math.PI / 180;
+      var r1 = 76, r2 = (i === NOW - 1) ? 96 : (i < NOW ? 90 : 84);
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', (103 + Math.cos(a) * r1).toFixed(1));
+      ln.setAttribute('y1', (103 + Math.sin(a) * r1).toFixed(1));
+      ln.setAttribute('x2', (103 + Math.cos(a) * r2).toFixed(1));
+      ln.setAttribute('y2', (103 + Math.sin(a) * r2).toFixed(1));
+      if (i === NOW - 1) ln.setAttribute('class', 'now');
+      else if (i < NOW) ln.setAttribute('class', 'on');
+      svg.appendChild(ln);
+    }
+  });
+
+  var body = document.body;
+  document.getElementById('btnLight').onclick = function(){
+    body.classList.remove('dark'); this.classList.add('on');
+    document.getElementById('btnDark').classList.remove('on');
+  };
+  document.getElementById('btnDark').onclick = function(){
+    body.classList.add('dark'); this.classList.add('on');
+    document.getElementById('btnLight').classList.remove('on');
+  };
+
+  var mask = document.getElementById('mask');
+  [].forEach.call(document.querySelectorAll('[data-sheet]'), function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); mask.classList.add('on'); });
+  });
+  mask.addEventListener('click', function(e){ if (e.target === mask) mask.classList.remove('on'); });
+  document.getElementById('sclose').onclick = function(){ mask.classList.remove('on'); };
+  document.getElementById('btnSheet').onclick = function(){ mask.classList.add('on'); };
+
+  if (location.search.indexOf('dark') >= 0) document.getElementById('btnDark').click();
+  if (location.search.indexOf('sheet') >= 0) mask.classList.add('on');
+})();
+</script>
+</body>
+</html>

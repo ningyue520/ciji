@@ -1,0 +1,232 @@
+line|n/v|线
+law|n|法律
+local|adj/n|当地的
+level|n/adj/v|水平
+living|n/adj|生活
+list|n/v|名单
+likely|adj/adv|很可能的
+lose|v|丢失
+leading|adj|主要的
+link|v/n|连接
+learned|adj|有学问的
+limit|n/v|限度
+lay|v/adj|放置
+load|n/v|负荷
+license|n/v|执照
+loose|adj/v/adv|松的
+lifetime|n/adj|一生
+liquid|n/adj|液体
+leather|n/adj/v|皮革
+leaf|n/v|叶子
+lightning|n/adj/v|闪电
+lap|n/v|大腿部
+lecture|n/v|讲座
+lip|n/adj|嘴唇
+leak|v/n|漏
+lamp|n/v|灯
+ladder|n|梯子
+lamb|n|羔羊
+lame|adj/v|跛的
+lid|n|盖子
+lantern|n|灯笼
+loaf|n/v|一条（面包）
+like|adj/v/n/prep/adv|相似的, 同样的
+life|n|生活, 生命, 人生, 世事
+last|adj/v/adv/n|最后的, 末尾的, 最近的
+love|n/v|爱, 恋爱, 爱情, 爱好,
+long|adj/v/adv/n|长的, 长久的, 冗长的, 
+look|n/v|一看, 神色, 样子, 面容
+little|n/adj/adv|一点点, 少许, 一会儿, 
+left|adj/adv/n|左边的, 左倾的, 左侧的,
+lot|n/v|运气, 签, 抽签, 份额,
+let|v/n|让, 假设, 出租, 排放,
+live|adj/v/adv|活的, 生动的, 精力充沛的
+later|adv|以后, 随后
+large|adj/adv|大的, 大量的, 宽大的, 
+late|adj/adv|迟的, 晚的, 已故的
+leave|n/v|许可, 告别, 请假, 休假
+light|n/adj/v/adv|光, 光亮, 灯, 日光, 
+low|n/adj/adv/v|低点, 低价, 低, 牛叫声
+London|n|伦敦
+land|n/v|陆地, 地面, 地界, 地产
+lead|n/v/adj|铅, 铅条, 领导, 超前量
+learn|v|学习
+league|n/v|同盟, 联盟, 盟约
+lower|adj/v|低的, 下级的, 下层的
+language|n|语言, 文字, 措辞
+lord|n/v|统治者, 阁下, 上帝
+legal|adj|法律的, 法定的, 合法的
+loss|n|损失, 遗失, 失败, 输,
+listen|v/n|听, 倾听, 听从
+living-room|n|起居室
+limited|adj/n|有限制的, 有限的, 有限责
+lady|n|淑女, 夫人, 女士, 贵妇
+leader|n|领导者, 社论, 指挥, 领
+letter|n/v|信, 字母, 证书, 字面意
+lack|n/v|缺乏, 无, 不足
+latest|adj|最近的
+learning|n|学问, 学识, 学习
+literally|adv|逐字地, 按照字面上地, 不
+luck|n/v|运气, 幸运, 好运, 侥幸
+library|n|图书馆, 藏书, 库
+location|n|位置, 场所, 特定区域
+lie|n/v|谎言, 假象, 位置
+lake|n/v|湖, 池, 色淀
+labor|n/v|劳动, 努力, 工作, 劳工
+leadership|n|领导能力, 领导阶层
+length|n|长度, 长, 期间, 一段
+lucky|adj|幸运的, 吉祥的, 好运的,
+lovely|adj|可爱的, 有趣的
+labour|n/v|劳动, 努力, 工作, 劳工
+launch|n/v|下水, 汽艇, 发射
+loan|n/v|贷款, 借出
+lawyer|n|律师
+laugh|n/v|笑, 笑声
+leg|n/v|腿, 假腿, 路程
+liberal|n/adj|自由主义者
+lunch|n|午餐
+literature|n|文学, 文艺, 著作
+largely|adv|大量地, 很多地, 大半地
+lane|n|小路, 巷, 弄, 单行道
+latter|adj|后者的, 较后的, 近来的
+legislation|n|立法, 法律
+loud|adj/adv|大声的, 不断的, 喧吵的
+lock|n/v|锁, 刹车, 水闸, 一缕头
+lift|n/v|举起, 帮助, 昂扬, 电梯
+Latin|n/adj|拉丁人, 拉丁语
+lesson|n|课, 课业, 教训
+legend|n|传说, 传奇文学, 图例
+lieutenant|n|中尉, 助理人员, 副官
+label|n/v|标签, 称号, 商标, 标志
+lab|n|实验室, 研究室
+lately|adv|近来, 最近
+landing|n|登陆, 码头, 降落
+layer|n/v|层, 产卵鸡, 放置者
+legacy|n|祖先传下来之物, 遗赠物
+log|n/v|记录, 圆木, 日志, 计程
+landscape|n/v|风景, 山水, 风景画
+logic|n|逻辑, 逻辑学, 推理的方法
+luxury|n/adj|奢侈, 豪华
+liberty|n|自由, 特权, 许可, 冒失
+laboratory|n|实验室, 研究室, 化工厂
+literary|adj|文学的, 文艺的, 精通文学
+loop|n/v|环, 圈, 弯曲部分, 循环
+lover|n|爱人, 爱好者
+lion|n|狮子, 狮子(星)座, 国际
+lonely|adj|孤单的, 孤寂的, 荒凉的
+lazy|adj/v|懒惰的, 怠惰的, 缓慢的
+laptop|n|笔记本电脑
+legitimate|adj/v|合法的, 正当的, 婚生的
+laser|n|激光
+loyal|adj|忠诚的, 忠实的, 忠贞的
+liver|n|肝脏, 生活者, 居民
+lease|n/v|租约, 租期, 租
+lens|n/v|透镜, 镜头, 镜片, 晶状
+loyalty|n|忠贞, 忠诚, 忠实
+liability|n|责任, 债务, 倾向
+lean|n/adj/v|瘦肉, 倾斜, 倾斜度
+logical|adj|合乎逻辑的, 合理的
+linear|adj|线的, 直线的, 线状的
+laughter|n|笑, 笑声
+lemon|n|柠檬, 柠檬树, 柠檬色
+lung|n|肺, 肺脏, 空地
+lawsuit|n|诉讼
+lighter|n/v|点火者, 点灯工人, 打火机
+layout|n|布局, 陈列, 规划图, 页
+lodge|n/v|小屋, 门房, 支部, 旅舍
+laundry|n|洗衣店, 洗好的衣服, 洗涤
+likewise|adv|同样地, 也
+lobby|n/v|大厅, 休息室, 游说议员者
+liar|n|说谎者
+liquor|n/v|酒, 液体, 汁, 溶液
+lottery|n|奖券, 彩票, 运气
+lawn|n|草地, 草坪, 上等细麻布
+licence|n/v|执照, 许可证, 特许
+lightly|adv|轻轻地, 少许, 不费力地
+lily|n/adj|百合, 百合花
+locker|n|抽屉, 小柜, 上锁人
+leap|n/v|跳跃, 剧增, 急变, 被越
+locate|v|找出, 设于, 位于
+leisure|n/adj|空闲, 闲暇, 悠闲
+lend|v|借, 贷款给, 增添, 提供
+lounge|n/v|闲逛, 休闲室, 长沙发
+liberation|n|释放, 解放
+likelihood|n|可能, 可能性
+lad|n|青年, 家伙, 少年, 情人
+literacy|n|读写能力, 识字, 精通文学
+landlord|n|房东, 地主
+liable|adj|有义务的, 应负责的, 有.
+leverage|n|杠杆作用, 杠杆装置, 杠杆
+lining|n|衬里, 内层, 衬垫
+lime|n/v|石灰, 粘鸟胶, 酸橙
+lively|adj|活泼的, 鲜明的, 生动的
+logistics|n|后勤学, 后勤
+levy|n/v|税款, 所征的人数, 征收
+livestock|n|家畜
+lace|n/v|饰带, 花边, 缎带, 鞋带
+luggage|n|行李, 皮箱
+loudly|adv|高声地, 大声地, 吵闹地
+lick|n/v|舔, 少许, 打
+literal|adj/n|逐字的, 字面上的, 文字的
+lunar|adj|阴历的, 月的, 微亮的(指
+lateral|n/adj|侧部, 支线, 边音
+limestone|n|石灰石
+liner|n|班机, 划线者, 定期船, 
+limitation|n|限制, 缺陷, 限额
+linguistic|adj|语言的, 语言学的
+litter|n/v|垃圾, 杂乱, 轿, 担架
+lump|n/v|块, 瘤, 很多, 肿块, 
+limb|n/v|四肢, 枝干, 翼, 边缘
+lipstick|n|口红, 唇膏
+lag|n/adj/v|落后, 囚犯, 迟延, 桶板
+locality|n|地方, 所在, 位置
+lure|n/v|饵, 诱惑
+lever|n/v|杠杆, 似杠杆之工具
+loosely|adv|松弛地, 宽松地, 不紧
+linen|n/adj|亚麻布, 亚麻线, 亚麻制品
+leopard|n|豹, 美洲豹
+librarian|n|图书馆员, 图书管理员
+lumber|n/v|木材, 破旧家俱, 废物, 
+latitude|n|纬度, 范围
+longevity|n|长命, 长寿, 寿命
+luxurious|adj|豪华的, 奢侈的, 放纵的
+lest|conj|以免, 唯恐, 免得
+listener|n|收听者, 听众
+litre|n|升, 公升
+locomotive|n/adj|火车头, 机车
+longing|n/adj|渴望, 热望, 憧憬
+lapse|n/v|过失, 流逝, 失效
+liter|n|公升
+lemonade|n|柠檬水
+lodging|n|寄宿处, 寄宿
+limp|n/adj/v|跛行
+leftover|n/adj|剩货, 残留物, 剩饭
+lash|n/v|鞭子, 鞭打, 睫毛, 责骂
+lessen|v|减少, 缩小, 减轻
+loosen|v|放松, 松开, 解除
+lattice|n/v|格子, 组合格子, 格子状东
+lighten|v|照亮, 点亮, 减轻, 使轻
+likeness|n|相象, 相似物, 样子
+lofty|adj|高的, 傲慢的, 崇高的, 
+loom|n/v|织布机, 若隐若现的景象
+linger|v|逗留, 消磨, 徘徊
+luncheon|n|午宴, 午餐会
+latent|adj/n|潜伏性的, 隐藏的
+literate|n/adj|学者
+longitude|n|经度, 经线
+leakage|n|漏, 漏出物, 泄漏
+liberate|v|解放, 释放, 使自由
+luminous|adj|发光的, 明亮的
+lorry|n|卡车, 货车
+leaflet|n|小叶, 传单
+locust|n|蝗虫, 蚱蜢, 蝉
+loudspeaker|n|扩音器, 喇叭
+labourer|n|劳动者, 干体力工作的工人,
+layman|n|俗人, 门外汉, 凡人
+lathe|n/v|车床
+landlady|n|女房东, 女地主
+lavatory|n|洗脸盆, 厕所
+lengthen|v|加长, 使延长
+layoff|n|临时解雇, 操作停止, 活动
+lubricate|v|使润滑, 涂油
+lamentation|n|悲叹, 哀悼

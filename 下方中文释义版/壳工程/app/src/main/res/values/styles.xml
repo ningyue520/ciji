@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 默认深色：App 的默认主题就是深色，冷启动先把状态栏/导航栏铺成深色，避免闪一下奶白。
+         用户在设置里切到浅色后，由 WNBars.setTheme("light") 通知原生换回去。 -->
+    <style name="Theme.WordNote" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#101318</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#101318</item>
+        <item name="android:windowBackground">#101318</item>
+    </style>
+</resources>

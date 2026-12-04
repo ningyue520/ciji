@@ -1,0 +1,41 @@
+kick|v/n|踢
+knee|n/v|膝盖
+kite|n/v|风筝
+know|v|知道, 了解, 认识, 确信
+keep|n/v|生计, 维持, 保持
+kind|n/adj|种类, 性质, 方式
+king|n/v|国王, 君主
+key|n/v|钥匙, 键, 解答, 关键,
+kill|n/v|杀, 杀戮, 小河
+kid|n/adj/v|小山羊, 小山羊肉, 小孩,
+knowledge|n|知识, 学问, 认识, 知道
+kitchen|n|厨房, 全套炊具
+kingdom|n|王国, 领域
+kiss|n/v|吻
+kit|n|装备, 工具箱, 成套工具
+knife|n/v|小刀, 匕首
+knock|n/v|敲, 敲打, 敲门
+knight|n/v|骑士, 爵士
+keen|adj/n/v|锋利的, 敏锐的, 强烈的,
+keyboard|n|键盘
+kidney|n|肾, 个性
+keeper|n|监护人, 管理人, 看守人
+kindness|n|仁慈, 亲切, 和蔼
+kindle|v|点燃, 使着火, 引起, 照
+kindergarten|n|幼稚园
+knot|n/v|结, 群, 难题
+knit|v|编织, 结合
+kin|n/adj|亲戚, 同族, 血缘关系, 
+kernel|n|核心, 中心, 精髓, 内核
+kettle|n|茶壶, 罐
+kangaroo|n|袋鼠
+knob|n/v|把手, 瘤, 旋钮, 球形突
+kidnap|v|绑架, 诱拐, 拐骗
+kinetic|adj|运动的, 运动引起的, 动力
+kneel|v|跪下
+kilometre|n|公里, 千米
+kilometer|n|千米, 公里
+kilo|n|千
+kinship|n|亲属关系
+kilogram|n|千克, 公斤
+kilowatt|n|千瓦

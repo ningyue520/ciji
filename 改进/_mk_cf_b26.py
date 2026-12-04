@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+# b26: 异序词第二批
+import sys, os, io, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _mk_cf_b1 as B
+
+def _full_lib():
+    raw = io.open(B.WB, encoding='utf-8').read()
+    books = json.loads(re.search(r'window\.WORD_BOOKS\s*=\s*(\{.*\})\s*;?\s*$', raw, re.S).group(1))
+    info = {}
+    for tag, es in books.items():
+        for e in es:
+            w = e['word'].lower()
+            if w not in info:
+                info[w] = B.norm(' '.join(m.get('text', '') for m in e.get('meanings', [])))
+    return info
+B.load_lib = _full_lib
+from _mk_cf_b1 import process
+
+T = '序'
+SRC = '词库异序词候选 + AI整理'
+
+G = [
+ dict(type=T, src=SRC, rows=[('bury', '埋葬', '埋葬', 'vt.. 埋葬, 埋藏'), ('ruby', '红宝石', '红宝石', 'n.. 红宝石, 深红色')],
+   note='两个词字母完全相同：bury"埋葬、埋藏"、ruby"红宝石"。',
+   tip='b**u**ry 埋→埋葬；r**u**by 宝→红宝石。',
+   egs=['They **buried** the treasure.', 'A **ruby** ring gleamed.']),
+ dict(type=T, src=SRC, rows=[('but', '但是', '但是', 'prep.. 除了'), ('tub', '浴盆', '浴盆', 'n.. 桶, 浴盆')],
+   note='两个词字母完全相同：but"但是、除了"、tub"桶、浴盆"。',
+   tip='b**u**t 但→但是；t**u**b 盆→浴盆。',
+   egs=['I called **but** no one answered.', 'She soaked in the **tub**.']),
+ dict(type=T, src=SRC, rows=[('cafe', '咖啡馆', '咖啡馆', 'n.. 咖啡馆, 酒店'), ('face', '脸', '脸', 'n.. 脸, 面容, 正面, 外观')],
+   note='两个词字母完全相同：cafe"咖啡馆"（带音符 café）、face"脸、面对"。',
+   tip='c**a**fe 咖→咖啡馆；f**a**ce 脸→脸。',
+   egs=['We met at a **cafe**.', 'Wash your **face** before dinner.']),
+ dict(type=T, src=SRC, rows=[('caller', '呼叫者', '呼叫者', 'n.. 呼叫者；访客', 1), ('cellar', '地窖', '地窖', 'n.. 地窖, 地下室, 藏酒'), ('recall', '回忆', '回忆', 'n.. 回忆, 召回, 撤消')],
+   note='三个词字母完全相同：caller"打电话者、来访者"、cellar"地窖、地下室"、recall"回忆、召回"。',
+   tip='c**a**ller 话→呼叫者；c**e**llar 窖→地窖；r**e**call 忆→回忆。',
+   egs=['The **caller** hung up.', 'Wine is kept in the **cellar**.', 'I cannot **recall** his name.']),
+ dict(type=T, src=SRC, rows=[('canoe', '独木舟', '独木舟', 'n.. 独木舟, 轻舟'), ('ocean', '海洋', '海洋', 'n.. 海洋, 广阔, 许多, 一大片')],
+   note='两个词字母完全相同：canoe"独木舟"、ocean"海洋"。',
+   tip='c**a**noe 舟→独木舟；**o**cean 洋→海洋。',
+   egs=['They paddled the **canoe** upstream.', 'The **ocean** stretched to the horizon.']),
+ dict(type=T, src=SRC, rows=[('cape', '岬', '岬', 'n.. 岬, 海角, 披肩, 斗蓬'), ('pace', '步调', '步调', 'n.. 速度, 步调, 步法')],
+   note='两个词字母完全相同：cape"海角、披肩"、pace"速度、步调、踱步"。',
+   tip='c**a**pe 角→岬；p**a**ce 步→步调。',
+   egs=['Sail round the **cape** at dawn.', 'He walked at a slow **pace**.']),
+ dict(type=T, src=SRC, rows=[('center', '中心', '中心', 'n.. 中心，中央； 核心', 1), ('centre', '中心', '中心', 'n.. 中心, 中心点, 中锋'), ('recent', '最近的', '最近的', 'a.. 最近的, 近代的, 最新的')],
+   note='三个词字母完全相同：center（美式）/ centre（英式）都是"中心"，recent"最近的、近代的"。',
+   tip='c**e**nter/centre 中→中心；r**e**cent 近→最近的。',
+   egs=['The shopping **center** is new.', 'Turn left at the **centre** of town.', '**Recent** events worried him.']),
+ dict(type=T, src=SRC, rows=[('chain', '链', '链', 'n.. 链, 枷锁, 束缚'), ('china', '瓷器', '瓷器', 'n.. 中国, 瓷器')],
+   note='两个词字母完全相同：chain"链、枷锁"、china"瓷器（小写时）；China 大写指中国。',
+   tip='ch**ai**n 链→链；ch**i**na 瓷→瓷器。',
+   egs=['A gold **chain** hung round her neck.', 'This shop sells **china** and glass.']),
+ dict(type=T, src=SRC, rows=[('charm', '符咒', '符咒', 'n.. 吸引力, 魔力, 符咒'), ('march', '行军', '行军', 'n.. 三月, 进行, 行军, 步伐, 长途跋涉, 进行曲, 边界')],
+   note='两个词字母完全相同：charm"魅力、符咒、迷住"、march"三月、行军、进行曲"。',
+   tip='ch**ar**m 魅→符咒；m**ar**ch 军→行军。',
+   egs=['The village has a special **charm**.', 'The troops **marched** at dawn.']),
+ dict(type=T, src=SRC, rows=[('cheat', '欺骗', '欺骗', 'n.. 欺骗, 作弊, 骗子'), ('teach', '教', '教', 'vt.. 教, 讲授, 教导, 教育')],
+   note='两个词字母完全相同：cheat"欺骗、作弊"、teach"教、讲授"。',
+   tip='ch**ea**t 骗→欺骗；t**ea**ch 教→教。',
+   egs=['Do not **cheat** in exams.', 'She **teaches** us English.']),
+ dict(type=T, src=SRC, rows=[('chin', '下巴', '下巴', 'n.. 下巴, 颏'), ('inch', '英寸', '英寸', 'n.. 英寸, 身高, 小岛')],
+   note='两个词字母完全相同：chin"下巴、颏"、inch"英寸、慢慢移动"。',
+   tip='ch**i**n 颏→下巴；**i**nch 寸→英寸。',
+   egs=['He rested his **chin** on his hand.', 'The plant grew an **inch** in a week.']),
+ dict(type=T, src=SRC, rows=[('corset', '紧身内衣', '紧身内衣', 'n.. 紧身内衣，束 腹', 1), ('escort', '护送者', '护送者', 'n.. 护送者, 护卫者, 护航舰'), ('sector', '部门', '部门', 'n.. 扇形, 部门, 部分, 函数尺, 象限仪, 段, 区段')],
+   note='三个词字母完全相同：corset"紧身内衣（旧时束腰衣）"、escort"护送者、护卫"、sector"部门、扇形、区段"。',
+   tip='c**o**rset 衣→紧身内衣；**e**scort 护→护送者；s**e**ctor 部→部门。',
+   egs=['A Victorian **corset** was on display.', 'The police **escort** arrived.', 'Jobs in the public **sector**.']),
+ dict(type=T, src=SRC, rows=[('credit', '信用', '信用', 'n.. 信用, 信任, 荣誉, 贷款, 学分'), ('direct', '直接的', '直接的', 'a.. 直接的, 坦白的')],
+   note='两个词字母完全相同：credit"信用、信任、学分"、direct"直接的、指挥、导演"。',
+   tip='cr**e**dit 信→信用；dir**e**ct 直→直接的。',
+   egs=['He has good **credit**.', 'Take a **direct** flight to Tokyo.']),
+ dict(type=T, src=SRC, rows=[('danger', '危险', '危险', 'n.. 危险, 威胁'), ('garden', '花园', '花园', 'n.. 花园, 果园, 菜园')],
+   note='两个词字母完全相同：danger"危险、威胁"、garden"花园、菜园"。',
+   tip='d**a**nger 危→危险；g**a**rden 园→花园。',
+   egs=['The bridge is in **danger** of collapse.', 'Grandma works in the **garden** every morning.']),
+ dict(type=T, src=SRC, rows=[('deaf', '聋的', '聋的', 'a.. 聋的'), ('fade', '褪色', '褪色', 'vi.. 褪色, 消失, 凋谢')],
+   note='两个词字母完全相同：deaf"聋的"、fade"褪色、凋谢、渐渐消失"。',
+   tip='d**ea**f 聋→聋的；f**a**de 褪→褪色。',
+   egs=['He is **deaf** in one ear.', 'The curtains **faded** in the sun.']),
+ dict(type=T, src=SRC, rows=[('dealer', '经销商', '经销商', 'n.. 经销商, 商人'), ('leader', '领导者', '领导者', 'n.. 领导者, 社论, 指挥, 领袖, 领唱者, 前导字符')],
+   note='两个词字母完全相同：dealer"经销商、商人"、leader"领导者、领袖"。',
+   tip='d**ea**ler 商→经销商；l**ea**der 领→领导者。',
+   egs=['A car **dealer** offered him a discount.', 'She is a natural **leader**.']),
+ dict(type=T, src=SRC, rows=[('dearth', '缺乏', '缺乏', 'n.. 缺乏；饥荒', 1), ('hatred', '憎恨', '憎恨', 'n.. 憎恨, 仇恨, 憎恶'), ('thread', '线', '线', 'n.. 线, 丝, 纤维, 线索')],
+   note='三个词字母完全相同：dearth"缺乏、饥荒"（书面语）、hatred"憎恨、仇恨"、thread"线、线索、穿线"。',
+   tip='d**ea**rth 缺→缺乏；h**at**red 恨→憎恨；th**read** 线→线。',
+   egs=['There is a **dearth** of evidence.', 'His eyes were full of **hatred**.', 'A **thread** hung from her sleeve.']),
+ dict(type=T, src=SRC, rows=[('deer', '鹿', '鹿', 'n.. 鹿'), ('reed', '芦苇', '芦苇', 'n.. 芦苇, 芦笛, 簧舌, 纤弱的人')],
+   note='两个词字母完全相同：deer"鹿"（单复数同形）、reed"芦苇、簧舌"。',
+   tip='d**ee**r 鹿→鹿；r**ee**d 苇→芦苇。',
+   egs=['A **deer** crossed the road.', 'The lake was fringed with **reeds**.']),
+ dict(type=T, src=SRC, rows=[('demo', '演示', '演示', 'n.. 演示，示范， 民主示威游行， 录音样带', 1), ('dome', '圆顶', '圆顶', 'n.. 圆顶'), ('mode', '方式', '方式', 'n.. 模态, 调式, 样式, 文体, 状态, 方式, 风尚')],
+   note='三个词字母完全相同：demo"演示、样带"（demonstration 的口语缩略）、dome"圆顶"、mode"方式、模式"。',
+   tip='d**e**mo 示→演示；d**o**me 顶→圆顶；m**o**de 式→方式。',
+   egs=['Watch the product **demo** first.', 'The cathedral **dome** glowed at sunset.', 'Switch to silent **mode**.']),
+ dict(type=T, src=SRC, rows=[('desire', '欲望', '欲望', 'n.. 欲望, 要求'), ('reside', '住', '住', 'vi.. 住, 居留, 属于')],
+   note='两个词字母完全相同：desire"欲望、渴望"、reside"居住、属于"（正式用词）。',
+   tip='d**e**sire 欲→欲望；r**e**side 住→住。',
+   egs=['A **desire** for success drove him.', 'They **reside** abroad.']),
+ dict(type=T, src=SRC, rows=[('disease', '疾病', '疾病', 'n.. 疾病, 弊病'), ('seaside', '海滨', '海滨', 'a.. 海边的, 海滨的')],
+   note='两个词字母完全相同：disease"疾病、弊病"、seaside"海滨、海边"。',
+   tip='dis**ea**se 病→疾病；sea**side** 海→海滨。',
+   egs=['Heart **disease** runs in the family.', 'We spent the holiday at the **seaside**.']),
+ dict(type=T, src=SRC, rows=[('does', '做', '做', 'v.. 做；工作；有用（do的第三人称单数形式）'), ('dose', '剂量', '剂量', 'n.. 剂量, 服用量')],
+   note='两个词字母完全相同：does 是 do 的第三人称单数"做"；dose"一剂、剂量、服药"。',
+   tip='d**o**es 做→做；d**o**se 剂→剂量。',
+   egs=['She **does** her homework at night.', 'Take one **dose** before bed.']),
+ dict(type=T, src=SRC, rows=[('dog', '狗', '狗', 'n.. 狗, 坏蛋'), ('god', '神', '神', 'n.. 上帝, 神像, 偶像')],
+   note='两个词字母完全相同：dog"狗"、god"神、上帝"。',
+   tip='d**o**g 狗→狗；g**o**d 神→神。',
+   egs=['The **dog** barked all night.', 'Ancient Greeks worshipped many **gods**.']),
+ dict(type=T, src=SRC, rows=[('door', '门', '门', 'n.. 门'), ('odor', '气味', '气味', 'n.. 气味, 香味, 名声, 意味')],
+   note='两个词字母完全相同：door"门"、odor"气味"（尤指难闻的气味，美式拼写，英式作 odour）。',
+   tip='d**oo**r 门→门；**o**dor 气→气味。',
+   egs=['Close the **door** behind you.', 'A strange **odor** filled the room.']),
+ dict(type=T, src=SRC, rows=[('earn', '赚得', '赚得', 'vt.. 赚得, 获得, 博得'), ('near', '近的', '近的', 'a.. 近的, 近亲的, 近似的')],
+   note='两个词字母完全相同：earn"赚得、获得"、near"近的、接近"。',
+   tip='**ea**rn 赚→赚得；n**ea**r 近→近的。',
+   egs=['She **earns** a good salary.', 'The station is quite **near**.']),
+ dict(type=T, src=SRC, rows=[('eat', '吃', '吃', 'v.. 吃, 腐蚀'), ('tea', '茶', '茶', 'n.. 茶, 茶叶')],
+   note='两个词字母完全相同：eat"吃"、tea"茶、茶叶"。',
+   tip='**ea**t 吃→吃；t**ea** 茶→茶。',
+   egs=['We **eat** dinner at seven.', 'A cup of **tea** please.']),
+ dict(type=T, src=SRC, rows=[('eighth', '第八', '第八', 'num.. 第八, 八分之一'), ('height', '高度', '高度', 'n.. 高度, 海拔, 高地, 顶点')],
+   note='两个词字母完全相同：eighth"第八（个）、八分之一"、height"高度、海拔、顶点"。',
+   tip='**ei**ghth 八→第八；h**ei**ght 高→高度。',
+   egs=['He came in **eighth** place.', 'The wall is two meters in **height**.']),
+ dict(type=T, src=SRC, rows=[('enlarge', '扩大', '扩大', 'vt.. 扩大, 增大'), ('general', '将军', '将军', 'n.. 一般, 将军, 大体')],
+   note='两个词字母完全相同：enlarge"扩大、增大"、general"将军、大体的、一般的"。',
+   tip='**e**nlarge 扩→扩大；**g**eneral 将→将军。',
+   egs=['**Enlarge** the photo for details.', 'A four-star **general** gave the order.']),
+ dict(type=T, src=SRC, rows=[('ether', '乙醚', '乙醚', 'n.. 以太；乙醚； 天空', 1), ('there', '在那里', '在那里', 'adv.. 在那里'), ('three', '三', '三', 'num.. 三, 三个')],
+   note='三个词字母完全相同：ether"乙醚、以太"（旧时认为充满天空的物质）、there"在那里"、three"三个"。',
+   tip='**e**ther 醚→乙醚；th**ere** 那→在那里；th**ree** 三→三。',
+   egs=['The patient inhaled **ether** before surgery.', 'Put the box over **there**.', '**Three** boys were absent.']),
+ dict(type=T, src=SRC, rows=[('fate', '命运', '命运', 'n.. 命运, 运气'), ('feat', '壮举', '壮举', 'n.. 壮举, 功绩, 技艺表演')],
+   note='两个词字母完全相同：fate"命运、结局"、feat"壮举、功绩"（需要技巧和勇气的行为）。',
+   tip='f**a**te 命→命运；f**ea**t 举→壮举。',
+   egs=['Fate brought them together.', 'Landing on the moon was a remarkable **feat**.']),
+]
+
+if __name__ == '__main__':
+    apply = '--apply' in sys.argv
+    process(G, apply)

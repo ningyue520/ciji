@@ -1,0 +1,373 @@
+team|n.|队
+thought|n.|想法
+top|n.|顶部
+type|n.|类型
+term|n.|术语
+total|adj.|总的
+test|n.|测验
+tax|n.|税
+trust|n.|信任
+trade|n.|贸易
+title|n.|标题
+track|n.|跑道
+throughout|prep.|遍及
+tour|n.|旅游
+touch|vt.|触摸
+trial|n.|审判
+traffic|n.|交通
+target|n.|目标
+tough|adj.|艰难的
+treat|vt.|对待
+taste|n.|味道
+transport|n.|运输
+task|n.|任务
+truck|n.|卡车
+tank|n.|罐
+tend|vi.|倾向于
+tight|adj.|紧的
+tool|n.|工具
+tip|n.|尖端
+tie|vt.|系
+trend|n.|趋势
+tower|n.|塔
+temporary|adj.|暂时的
+trick|n.|诡计
+thick|adj.|厚的
+tape|n.|磁带
+thread|n.|线
+tongue|n.|舌头
+tube|n.|管
+tear|n.|眼泪
+tail|n.|尾巴
+twin|n.|双胞胎之一
+trap|n.|陷阱
+terminal|n.|终点站
+toilet|n.|厕所
+throat|n.|喉咙
+toy|n.|玩具
+tap|n.|水龙头
+tune|n.|曲调
+twist|vt.|扭
+treasure|n.|宝物
+thunder|n.|雷
+tent|n.|帐篷
+transform|vt.|使改变
+tin|n.|罐头
+trunk|n.|树干
+tire|n.|轮胎
+telegraph|n.|电报
+toast|n.|吐司
+tense|adj.|紧张的
+towel|n.|毛巾
+translate|vt.|翻译
+tomb|n.|坟墓
+tick|v.|打勾
+telescope|n.|望远镜
+thrill|n.|激动
+troop|n.|部队
+tutor|n.|家庭教师
+thirst|n.|口渴
+tailor|n.|裁缝
+tidy|adj.|整洁的
+tram|n.|有轨电车
+tremble|vi.|颤抖
+time|n.|时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间
+think|vt.|想, 考虑, 想起, 想像, 打算, 认为
+take|vt.|拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费
+thing|n.|事物, 东西, 物, 用品, 事, 事件, 情况, 行为, 特征
+today|n.|今天, 当今, 现在
+tell|vt.|告诉, 说, 吩咐, 断定, 知道
+try|n.|尝试, 试验, 审理, 审判
+thank|n.|谢意, 感谢
+together|adv.|一起, 共同, 彼此
+talk|n.|谈话, 交谈, 会谈, 讲话, 演讲, 空谈, 谣言, 方言, 语言
+true|a.|真实的, 正确的, 忠诚的, 可靠的, 纯粹的, 正式的
+turn|n.|转弯, 转动, 旋转, 翻转, 一圈, 顺次, 改动, 变化, 性格, 特色, 形状, 转折
+thinking|n.|思考, 思想
+town|n.|城镇, 市, 镇
+training|n.|训练, 培养
+themselves|pron.|他们自己, 她们自己, 它们自己
+technology|n.|技术, 工业技术, 术语
+table|n.|桌子, 餐桌, 工作台, 铭文, 表格, 表, 高原, 平地层
+truth|n.|事实, 实情
+tonight|n.|今晚, 今夜
+tomorrow|n.|明天, 未来
+text|n.|文本, 正文, 课文, 主题, 圣经文句, 乐谱
+treatment|n.|治疗, 待遇, 处理
+travel|n.|旅行, 游历, 行进
+train|n.|火车, 列车, 行列, 长队, 一连串的后果, 顺序
+thus|adv.|如此, 因此, 到如此程度
+trip|n.|旅行, 绊倒, 摔倒, 失足, 差错, 旅程
+teacher|n.|教师, 老师, 导师
+theory|n.|理论, 学说, 原理, 意见, 推测
+therefore|adv.|因此, 所以
+truly|adv.|真实地, 不假
+tree|n.|树, 木料, 树状物
+traditional|a.|传统的, 惯例的
+twice|adv.|两次, 两倍
+throw|vt.|投, 掷, 抛, 发射, 摔下, 匆匆穿上(或脱下), 抛弃, 摆脱
+totally|adv.|完全地
+television|n.|电视
+till|prep.|直到, 在...以前, 迄
+trouble|n.|烦恼, 麻烦, 困难, 动乱, 故障
+technical|a.|技术上的, 专门的, 工业的, 严格根据法律的
+tea|n.|茶, 茶叶
+teaching|n.|教学, 学说, 教导
+transfer|n.|迁移, 移动, 传递, 转让, 转移, 过户, 汇兑, 换车
+terrible|a.|可怕的, 令人恐惧的, 极坏的
+tired|a.|疲累的, 疲乏的, 厌倦的
+turning|n.|旋转, 转弯处, 车削工作
+teach|vt.|教, 讲授, 教导, 教育
+twenty|num.|二十, 二十个
+talent|n.|天才, 才能, 有才干的人, 天资
+temperature|n.|温度, 发烧, 热度
+thousand|num.|千
+Tuesday|n.|星期二
+theme|n.|主题, 话题, 题目
+Thursday|n.|星期四
+tiny|a.|很少的, 微小的
+ticket|n.|票, 券, 车票, 标签, 入场券, 证明书
+territory|n.|领土, 领地, 版图, 地区, 活动范围
+threat|n.|恐吓, 恶兆, 威胁
+typical|a.|典型的, 象征性的
+transportation|n.|运输, 输送, 交通车辆
+tournament|n.|比赛, 竞赛, 锦标赛, 联赛
+turkey|n.|火鸡, 无用的家伙, 土耳其
+tall|a.|高的, 长的, 夸大的
+theatre|n.|戏院, 电影院, 剧场, 全体观众, 戏剧, 戏剧效果, 阶梯式讲堂, 场所
+therapy|n.|治疗
+tradition|n.|传说, 传统, 交付
+tone|n.|音调, 音质, 语调, 语气, 色调, 气氛, 状况, 思想状态
+topic|n.|主题, 论题, 话题
+technique|n.|技巧, 技术, 方法
+thin|a.|薄的, 细的, 瘦的, 稀疏的, 稀薄的, 淡的, 弱的, 空洞的
+transition|n.|转变, 转换, 变迁, 过渡时期, 临时转调
+temple|n.|圣堂, 庙宇, 教堂, 礼拜堂, 太阳穴, 鬓角
+trail|n.|踪迹, 痕迹, 一串, 尾部, 小径, 持枪姿势
+tag|n.|标签, 附属物, 碎片, 结束语, 口头禅, 附加语, 浑名, 标记, 标记符
+trash|n.|垃圾, 废物
+telephone|n.|电话, 电话机
+translation|n.|翻译, 译文, 转化, 调任, 平移, 转译
+thirty|num.|三十, 三十个
+tennis|n.|网球
+terrorist|n.|恐怖分子
+theater|n.|戏院, 电影院, 剧场, 全体观众, 戏剧, 戏剧效果, 阶梯式讲堂, 场所
+twelve|num.|十二, 十二个
+transmission|n.|传输, 传送, 变速器
+tissue|n.|薄的织物, 薄纱, 棉纸, 组织, 一套
+treaty|n.|条约, 谈判
+triple|n.|三倍数, 三个一组
+tiger|n.|老虎, 虎, 凶暴的人
+tale|n.|故事, 谎言, 谣言, 陈述, 叙述
+ton|n.|吨
+tourism|n.|观光业, 游览
+Tokyo|n.|东京
+terror|n.|恐怖, 可怕的人
+tribute|n.|贡物, 礼物, 颂辞
+trigger|n.|触发器, 扳机
+toxic|a.|有毒的, 中毒的
+tunnel|n.|隧道, 地下道
+tension|n.|紧张, 不安, 拉紧, 张力, 压力, 电压
+transaction|n.|交易, 办理, 学报, 和解协议
+transformation|n.|变形, 变质, 变化, 改革, 变换
+tourist|n.|观光客, 旅行者
+transit|n.|经过, 通行, 运输, 运输线, 转变
+taxi|n.|出租车
+tobacco|n.|烟草, 香烟
+trace|n.|痕迹, 踪迹, 微量, 迹线, 缰绳
+tropical|a.|热带的, 热情的
+tactics|n.|用兵学, 战术, 兵法
+testimony|n.|证言, 证据, 声明
+tackle|n.|工具, 复滑车, 滑车, 装备, 扭倒
+torture|n.|拷问, 苦闷
+tragedy|n.|悲剧, 惨案, 悲剧作品
+theft|n.|盗窃, 失窃, 盗窃罪, 赃物
+tribe|n.|宗族, 部落, 一群人
+throne|n.|王座, 君主
+teenager|n.|十三岁到十九岁的少年
+tender|a.|嫩的, 柔软的, 脆弱的, 温柔的, 亲切的, 未成熟的, 微妙的, 棘手的, 审慎的
+thoroughly|adv.|彻底地, 绝对地, 透彻地, 详尽地, 周到地, 完全地, 完善地, 全面地
+toll|n.|通行费, 代价, 钟声
+tooth|n.|牙齿, 齿状物, 爱好
+tragic|a.|悲惨的, 悲剧的
+trainer|n.|训练员, 驯马师
+toe|n.|足趾, 趾部, 脚趾
+tremendous|a.|巨大的, 非常的, 可怕的
+tolerance|n.|宽容, 忍受, 容忍, 容许量, 公差
+tablet|n.|平板, 门牌, 笔记簿, 碑, 匾, 药片
+thesis|n.|论题, 论文
+tide|n.|潮, 潮汐, 趋势, 潮流, 涨潮, 高潮
+thanksgiving|n.|感谢
+thermal|a.|热的, 热量的, 温泉的
+thereby|adv.|因此
+threshold|n.|门槛, 入口, 开端, 阈
+tan|n.|黄褐色, 鞣料, 马戏团
+theoretical|a.|理论的, 理论上的, 假设的, 推理的
+thumb|n.|拇指
+timber|n.|木材, 木料
+transparent|a.|透明的, 显然的, 清晰的
+thereafter|adv.|其后, 从那时以后
+thorough|a.|十分的, 彻底的
+tuition|n.|学费, 讲授
+tendency|n.|趋向, 倾向
+triumph|n.|凯旋, 胜利, 欢欣
+terrain|n.|地带, 地区, 地形, 领域, 范围
+threaten|vt.|恐吓, 威胁, 预示...的凶兆
+texture|n.|(织物的)密度, (材料等的)结构, 纹理
+thankful|a.|感谢的, 感激的, 欣慰的
+treasurer|n.|会计, 出纳员, 司库
+triangle|n.|三角形, 三个一组, 三角关系
+thriller|n.|使人激动的东西, 使人毛骨悚然的东西, 使人毛骨悚然的小说
+toss|n.|投掷, 抛, 摇摆, 震荡, 掷钱币决定
+turtle|n.|海龟
+terrific|a.|非常好的, 极端的, 可怕的
+thirteen|num.|十三, 十三个
+trademark|n.|商标
+trim|n.|整齐, 情形, 修剪
+terrace|n.|阶地, 梯田, 房屋之平顶, 阳台, 沿岸防地, 露台
+thief|n.|小偷, 贼
+thrust|n.|插, 戳, 刺, 猛推, 口头攻击, 推力
+timely|a.|及时的, 适时的
+tomato|n.|番茄, 西红柿
+tub|n.|桶, 浴盆
+tasty|a.|好吃的, 可口的
+testify|v.|证明, 作证, 声明, 表明
+tolerate|vt.|宽容, 容许, 有耐力
+treason|n.|叛逆, 不忠, 叛国罪
+thoughtful|a.|深思的, 体贴的
+token|n.|表征, 记号, 代币
+twilight|n.|暮光, 曙光, 黎明, 黄昏, 微光, 朦胧状态
+temper|n.|(钢等的)硬度, 脾气, 心情, 中和剂, 倾向, 回火
+twentieth|num.|第二十, 二十分之一
+tenant|n.|承租人, 房客, 居住者
+tractor|n.|牵引器, 拖拉机, 拉纸器
+turnover|n.|翻倒, 翻转, 半圆酥饼, 营业额, 流通, 周转
+textbook|n.|教科书
+theological|a.|神学上的
+trader|n.|商人, 商船
+tightly|adv.|紧紧地, 坚固地
+transplant|vt.|使移居, 移植, 使迁移
+textile|n.|纺织品, 纺织业
+thickness|n.|厚度, 密度, 愚钝, 含混不清
+tray|n.|托盘, 公文盘, 满盘, 发射箱
+tempo|n.|速度, 节奏, 进行速度, (棋的)一着
+thereof|adv.|在其中, 关于..., 由此
+thirsty|a.|口渴的, 渴望的, 干燥的
+torch|n.|火把, 启发之物
+thigh|n.|大腿, 股
+thrive|vi.|繁荣, 兴旺, 茁壮成长
+temptation|n.|诱惑, 诱惑物
+tile|n.|砖瓦, 瓷砖, 瓦片
+tow|n.|拖, 拖绳, 拖轮
+tactic|n.|一项战术, 一条策略
+theorem|n.|定理, 原理
+tract|n.|大片土地, 地带, 小册子
+technician|n.|技师
+trench|n.|渠, 沟渠, 战壕
+trousers|pl.|裤子, 长裤
+trait|n.|特征, 特性, 一笔, 少许
+traitor|n.|叛逆者, 叛国者
+terminology|n.|术语, 术语学
+translator|n.|翻译者
+transmit|vt.|传输, 传染, 传达, 遗传, 发射, 传播
+tilt|n.|倾斜, 倾向, 船篷, 车篷
+trivial|a.|琐碎的, 不重要的, 轻微的, 平常的
+terminate|a.|有结尾的, (可)结束的
+torque|n.|扭转力, 转矩, 项圈
+tuna|n.|金枪鱼, 金枪鱼肉
+tar|n.|焦油, 柏油, 水手
+turbine|n.|涡轮机
+tease|n.|揶揄, 戏弄, 逗惹
+typhoon|n.|台风
+tolerant|a.|宽容的, 容忍的, (对冷、热)能耐的
+trumpet|n.|喇叭, 小号, 喇叭声
+tuberculosis|n.|肺结核
+traveler|n.|旅行者, 游客, 旅客, 旅行推销员, 活动起重架, 行车, 临时记帐单
+tame|a.|驯服的, 柔顺的, 被开垦的, 顺从的, 乏味的, 平淡的
+telegram|n.|电报, 一封电报
+tuck|n.|缝褶, 活力, 鼓声, 船尾突出部, 食品
+Tibet|n.|西藏
+tread|n.|踏, 步态, 梯级, 交尾, 鞋底
+turmoil|n.|骚动, 混乱
+tyranny|n.|专制, 暴政
+tighten|vt.|勒紧, 使变紧
+twelfth|num.|第十二, 十二分之一
+tyre|n.|轮胎
+tedious|a.|沉闷的, 冗长乏味的
+tug|n.|用力拉, 拖曳, 苦干, 挣扎, 绳索
+tariff|n.|关税, 关税表, 价格表, 收费表
+teamwork|n.|协同作业, 协力
+thorn|n.|刺, 棘, 荆棘
+taboo|n.|禁忌, 禁止接近, 禁止使用
+turbulent|a.|狂暴的, 骚乱的, 紊乱的
+tentative|n.|试验
+tanker|n.|坦克手, 油船, 空中加油飞机, 运油飞机, 油槽/水槽汽车
+timetable|n.|时间表
+torpedo|n.|鱼雷, 水雷, 地雷
+trolley|n.|电车, 手推车, 台车
+torrent|n.|奔流, 倾盆大雨, 倾注, 迸发
+therein|adv.|在其中, 在那里, 在那一点上
+triangular|a.|三角形的, 三人间的
+tremendously|adv.|极大地; 极端地; 极其; 非常
+tumble|n.|跌倒, 摔跤, 翻斤斗
+thrift|n.|节约, 茂盛, 海石竹
+traverse|n.|越过, 横贯, 横断物, 屏障, 否认, 反驳
+troublesome|a.|麻烦的, 令人讨厌的
+tumour|n.|瘤, 肿块
+toothbrush|n.|牙刷
+tack|n.|平头钉, 大头钉, 粗缝针脚, 行动方针, 食物
+toothpaste|n.|牙膏
+transformer|n.|变压器, 促使变化的人
+transient|n.|瞬, 短期居留者, 过境鸟, 瞬变现象
+triumphant|a.|得胜的, 得意洋洋的
+temperament|n.|气质, 性格, 性情
+torment|n.|使人痛苦的东西, 折磨者, 苦痛
+tyrant|n.|暴君
+toad|n.|蟾蜍, 癞蛤蟆, 讨厌的家伙
+taper|n.|带子操作工, 小蜡烛, 尖细, 渐弱, 锥形, 尖塔
+transverse|n.|横断物
+tortoise|n.|龟, 行动迟缓的人
+typewriter|n.|打字机
+thunderstorm|n.|雷暴雨
+timid|a.|胆小的, 羞怯的
+troupe|n.|团, 班, 一伙
+tickle|n.|胳肢, 痒
+tempt|vt.|诱惑, 引诱, 引起...的兴趣, 吸引, 冒...风险
+thermometer|n.|温度计, 体温计
+tramp|n.|坚实(或沉重)的脚步声, 流浪者
+transistor|n.|晶体管
+trot|n.|快步
+tulip|n.|郁金香
+twinkle|n.|闪烁, 闪耀, 瞬息
+thrash|vt.|打, 使逆行, 胜过, 推敲, 鞭打
+tranquil|a.|安静的
+tangle|n.|缠结, 纠结的一团, 困惑, 纠纷, 混乱
+transcend|vt.|超越, 胜过
+tact|n.|机智, 手法, 老练
+tiresome|a.|累人的, 烦人的
+thirdly|adv.|第三
+tasteless|a.|没味道的, 无鉴赏力的
+transcendental|a.|卓越的, 超凡的, 先验的
+tensile|a.|可拉长的, 可伸长的, 张力的, 拉力的
+transcendent|a.|卓越的, 出类拔萃的, 超常的
+trifle|n.|琐事, 少量
+teapot|n.|茶壶
+thoughtless|a.|欠考虑的, 无深虑的, 轻率的
+thrifty|a.|节俭的, 兴旺的, 繁茂的
+turnip|n.|芜菁, 芜菁甘蓝
+trample|n.|践踏(声), 蹂躏
+tropic|n.|回归线
+terrify|vt.|使恐惧, 恐吓
+throng|n.|群, 人群, 群集, 众多
+toothache|n.|牙痛
+temperamental|a.|气质的, 性格的, 易兴奋的
+thicken|vi.|变浓, 变厚, 变得模糊, 变为复杂
+thermos|n.|热水瓶
+typist|n.|打字员
+tradesman|n.|零售商, 工匠
+tenable|a.|可守的, 站得住(脚)的, 合理的, 成立的
+telex|n.|用户直通电报, 电传打字机
+thresh|vt.|打谷, 摔打, 反复研究, 推敲
+tabulate|vt.|作成表, 作成一览表, 使成平面
+touchable|a.|可触的, 可使感动的
+thriftless|a.|不节俭的, 浪费的, 无用的

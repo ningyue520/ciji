@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词记 · 结算页终选 4 套（补齐提醒 + 复习节奏）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:#1a1c20;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  color:#e8e8ea;padding:28px 22px 60px;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,#2a2f3a 0%,transparent 60%),
+    radial-gradient(900px 500px at 92% 8%,#26302b 0%,transparent 55%),
+    #14161a;
+  min-height:100vh;
+}
+.page-hd{max-width:1620px;margin:0 auto 22px;}
+.page-hd h1{font-size:19px;font-weight:700;letter-spacing:.4px;color:#f2f3f5;}
+.page-hd h1 span{color:#8f95a3;font-weight:500;font-size:13px;margin-left:10px;letter-spacing:0;}
+.page-hd p{margin-top:9px;font-size:12.5px;line-height:1.9;color:#9aa0ad;max-width:1080px;}
+.page-hd p b{color:#e2e5ea;font-weight:600;}
+.page-hd p em{font-style:normal;color:#e0a06a;}
+.toolbar{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.tbtn{padding:7px 15px;font-size:12.5px;font-weight:600;color:#cfd4dd;background:#22262e;
+  border:1px solid #333842;border-radius:999px;cursor:pointer;transition:.15s;}
+.tbtn:hover{background:#2b3038;color:#fff;}
+.tbtn.on{background:#e9e4d6;color:#22242a;border-color:#e9e4d6;}
+.hint{font-size:11.5px;color:#6d7481;margin-left:4px;}
+
+.grid{display:flex;gap:54px 26px;align-items:flex-start;max-width:1620px;margin:0 auto;flex-wrap:wrap;}
+.case{width:324px;flex:0 0 324px;}
+.cap{margin-top:15px;}
+.cap .no{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#7d848f;margin-bottom:6px;}
+.cap .no i{font-style:normal;color:#7fbfa6;margin-left:6px;letter-spacing:1px;}
+.cap h3{font-size:13.5px;font-weight:700;color:#e6e8ec;letter-spacing:.3px;}
+.cap p{margin-top:6px;font-size:11.5px;line-height:1.8;color:#8a919d;}
+.cap p b{color:#c3c9d3;font-weight:600;}
+
+/* ================= 手机壳 ================= */
+.phone{width:324px;height:740px;border-radius:30px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  box-shadow:0 26px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 1px rgba(0,0,0,.3);}
+.sb{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--sbcol);}
+.sb .dots{letter-spacing:1px;font-size:8px;}
+
+.appbar{height:46px;flex:none;display:flex;align-items:center;gap:9px;
+  padding:0 15px;border-bottom:1px solid var(--line);}
+.appbar .abt{font-size:14px;font-weight:700;letter-spacing:.4px;flex:none;}
+.appbar .abp{flex:1;display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--soft);
+  font-variant-numeric:tabular-nums;letter-spacing:.2px;min-width:0;}
+.appbar .abp i{flex:1 1 0;max-width:48px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;display:block;}
+.appbar .abp b{display:block;height:100%;background:var(--acc);border-radius:2px;}
+.appbar .abp em{font-style:normal;}
+.appbar .abacts{display:flex;gap:6px;flex:none;}
+.appbar .abbtn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--soft);}
+.appbar .abbtn svg{width:13px;height:13px;display:block;}
+
+.datebar{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;}
+.datebar > span:first-child{font-size:11.5px;letter-spacing:.3px;color:var(--soft);}
+.chip{font-size:10px;font-weight:700;letter-spacing:.8px;padding:3.5px 9px;border-radius:99px;
+  border:1px solid var(--line);color:var(--acc);}
+
+.body{flex:1;display:flex;flex-direction:column;padding:0 18px 14px;overflow:hidden;min-height:0;}
+
+.tabbar{height:56px;flex:none;display:flex;align-items:center;
+  border-top:1px solid var(--tabline);background:var(--tabbg);}
+.tabbar > div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2.5px;color:var(--taboff);}
+.tabbar > div.on{color:var(--tabon);}
+.tabbar svg{width:15px;height:15px;display:block;}
+.tabbar span{font-size:8.5px;letter-spacing:.4px;line-height:1;}
+
+.phone .main,.phone .ghost,.phone .link,.phone .rbtn,.phone .sec{flex:none;}
+
+/* ================= 复习节奏（四套通用 DOM，各套换皮） ================= */
+.tl{display:flex;flex-direction:column;}
+.tl .row{display:flex;align-items:center;position:relative;}
+.tl .pt{flex:none;border-radius:50%;position:relative;z-index:1;}
+.tl .em{flex:none;font-style:normal;font-variant-numeric:tabular-nums;}
+.tl .vn{font-variant-numeric:tabular-nums;}
+.tl .vn small{font-weight:600;}
+.tl .nt{margin-left:auto;letter-spacing:.3px;}
+.tl .row + .row .ln{position:absolute;left:3px;width:1px;}
+
+/* 提醒按钮：与时间轴同组，点一次设、再点取消。
+   原做法是"虚线/细线 + 灰字"，结果用户第一眼就问"提醒按钮哪去了" ——
+   它是动作，不是备注，所以统一做成有底色的实心药丸，右侧带箭头表示可点。 */
+.rbtn{display:flex;align-items:center;gap:7px;width:100%;padding:0 10px;
+  background:transparent;cursor:pointer;font-family:inherit;letter-spacing:.4px;
+  font-weight:700;text-align:left;}
+.rbtn .bell{width:12px;height:12px;flex:none;display:block;}
+.rbtn .rt{flex:1;text-align:left;}
+.rbtn::after{content:"›";font-size:13px;opacity:.65;font-weight:400;}
+.rbtn:active{transform:scale(.99);}
+.rbtn.set::after{content:"✓";opacity:1;font-size:12px;font-weight:700;}
+
+/* ================= K 票根 ================= */
+.pk{
+  --bg:#ECEDE2;--ticket:#FDFCF4;--line:#D9D5BF;--ink:#1E2620;--soft:#6A7162;
+  --faint:#9CA393;--acc:#2F5D4E;--acc2:#B4552F;--accs:rgba(47,93,78,.09);
+  --btn:#1E2620;--btnT:#FBFAF0;--sbcol:#9CA393;
+  --tabbg:#F5F4EA;--tabline:#D9D5BF;--taboff:#9CA393;--tabon:#2F5D4E;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pk{
+  --bg:#0F1412;--ticket:#1B2320;--line:#2B3733;--ink:#E8EFE9;--soft:#98A69D;
+  --faint:#5F6D65;--acc:#6FBFA5;--acc2:#E08668;--accs:rgba(111,191,165,.12);
+  --btn:#E8EFE9;--btnT:#0F1412;--sbcol:#4E5C55;
+  --tabbg:#0C1110;--tabline:#222D29;--taboff:#4E5C55;--tabon:#6FBFA5;
+  background:var(--bg);color:var(--ink);
+}
+.pk .body{padding:10px 18px 12px;justify-content:center;}
+.pk .ticket{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  background:var(--ticket);border:1px solid var(--line);border-radius:9px;
+  box-shadow:0 16px 34px -20px rgba(40,50,40,.55), 0 1px 0 rgba(255,255,255,.6) inset;}
+.dark .pk .ticket{box-shadow:0 18px 36px -18px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.04) inset;}
+.pk .face{padding:16px 18px 16px;flex:none;position:relative;}
+.pk .top{display:flex;align-items:center;justify-content:space-between;}
+.pk .lab{font-size:9.5px;font-weight:700;letter-spacing:2px;color:var(--faint);}
+.pk .no2{font-size:9.5px;letter-spacing:1.4px;color:var(--acc2);font-variant-numeric:tabular-nums;
+  font-weight:700;opacity:.9;}
+.pk .dt{margin-top:12px;display:flex;align-items:baseline;gap:9px;}
+.pk .dt b{font-size:25px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1;}
+.pk .dt span{font-size:10.5px;color:var(--soft);letter-spacing:.5px;}
+.pk .dt span i{font-style:normal;color:var(--acc);font-weight:800;}
+.pk .big{margin-top:16px;display:flex;align-items:flex-end;gap:8px;}
+.pk .big b{font-size:70px;line-height:.82;font-weight:800;letter-spacing:-4px;
+  font-variant-numeric:tabular-nums;color:var(--acc);}
+.pk .big > span{font-size:11px;color:var(--soft);letter-spacing:1.6px;padding-bottom:8px;}
+.pk .g3{margin-top:18px;display:flex;}
+.pk .g3 > div{flex:1 1 0;}
+.pk .g3 > div + div{padding-left:13px;border-left:1px solid var(--line);}
+.pk .g3 b{display:block;font-size:18px;line-height:1.05;font-weight:800;letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;}
+.pk .g3 > div:nth-child(1) b{color:var(--acc);}
+.pk .g3 > div:nth-child(2) b{color:var(--acc2);}
+.pk .g3 span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.7px;color:var(--faint);}
+
+.pk .tear{height:24px;flex:none;position:relative;margin:0 -1px;}
+.pk .tear i{position:absolute;left:14px;right:14px;top:50%;height:0;border-top:1.4px dashed var(--line);}
+.pk .tear .c{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;
+  background:var(--bg);box-shadow:inset 0 0 5px rgba(0,0,0,.10);}
+.dark .pk .tear .c{box-shadow:inset 0 0 5px rgba(0,0,0,.55);}
+.pk .tear .c.l{left:-12px;clip-path:inset(0 0 0 50%);}
+.pk .tear .c.r{right:-12px;clip-path:inset(0 50% 0 0);}
+
+.pk .stub{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:12px 18px 14px;}
+.pk .tl .row{height:27px;}
+.pk .tl .row + .row .ln{top:-7px;height:18px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 6px);}
+.pk .tl .pt{width:7px;height:7px;margin-right:10px;background:var(--ticket);border:1.4px solid var(--line);}
+.pk .tl .row.done .pt{background:var(--acc);border-color:var(--acc);}
+.pk .tl .em{width:66px;font-size:10px;color:var(--faint);}
+.pk .tl .vn{font-size:12.5px;font-weight:800;letter-spacing:.2px;}
+.pk .tl .vn small{font-size:9px;color:var(--soft);margin-left:1px;}
+.pk .tl .nt{font-size:9.5px;color:var(--faint);}
+.pk .tl .row.done .nt{color:var(--acc);opacity:.85;}
+
+.pk .rbtn{height:31px;margin-top:9px;border:1px solid rgba(47,93,78,.22);border-radius:6px;
+  background:rgba(47,93,78,.10);font-size:10.5px;color:var(--acc);}
+.dark .pk .rbtn{background:rgba(111,191,165,.14);border-color:rgba(111,191,165,.28);}
+.pk .rbtn .bell{fill:none;stroke:currentColor;stroke-width:1.6;}
+.pk .rbtn.set{background:var(--acc);color:var(--btnT);border-color:var(--acc);}
+
+.pk .sr2{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;
+  font-size:10px;color:var(--faint);letter-spacing:.3px;}
+.pk .sr2 b{font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.pk .sr2 b.hot{color:var(--acc);}
+
+.pk .main{margin-top:auto;width:100%;height:46px;border:none;border-radius:8px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2.5px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pk .sec{width:100%;height:32px;margin-top:6px;border:1px solid var(--line);border-radius:7px;
+  background:transparent;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.6px;
+  color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;}
+.pk .more{height:24px;background:transparent;border:none;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:5px;padding:0;margin-top:3px;
+  font-size:10px;letter-spacing:.6px;color:var(--faint);font-family:inherit;}
+.pk .more::after{content:"›";font-size:12px;opacity:.7;}
+
+/* ================= F 日课帖 ================= */
+.pf{
+  --bg:#F2ECDB;--paper:#FFFCF3;--line:#E2D5B8;--ink:#2B2A24;--soft:#6C6450;
+  --faint:#A89D83;--acc:#B8452F;--accs:rgba(184,69,47,.09);--ok:#3F7350;
+  --btn:#2B2A24;--btnT:#FBF7EC;--sbcol:#8C8368;
+  --tabbg:#FBF7EC;--tabline:#E2D5B8;--taboff:#A89D83;--tabon:#B8452F;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pf{
+  --bg:#131519;--paper:#1A1E25;--line:#2C323C;--ink:#EAEDF2;--soft:#A4ACB8;
+  --faint:#6B7382;--acc:#E07A67;--accs:rgba(224,122,103,.12);--ok:#7FBF8F;
+  --btn:#EAEDF2;--btnT:#131519;--sbcol:#5D6470;
+  --tabbg:#111318;--tabline:#242A33;--taboff:#5F6675;--tabon:#E4786B;
+  background:var(--bg);color:var(--ink);
+}
+.pf .body{padding:10px 16px 12px;}
+.pf .paper{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+  padding:14px 15px 12px;background:var(--paper);border:1px solid var(--line);border-radius:5px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03), 0 10px 24px -14px rgba(90,70,40,.5);}
+.dark .pf .paper{box-shadow:0 1px 0 rgba(255,255,255,.05), 0 12px 30px -12px rgba(0,0,0,.6);}
+.pf .hd{display:flex;align-items:flex-start;gap:9px;flex:none;}
+.pf .tt{font-family:"Songti SC",SimSun,"Noto Serif SC",serif;font-size:20px;line-height:1.3;
+  font-weight:800;letter-spacing:1.6px;}
+.pf .ss{margin-top:5px;font-size:10.5px;line-height:1.6;color:var(--soft);letter-spacing:.2px;}
+.pf .st{flex:none;width:46px;height:40px;border:1.5px solid var(--acc);border-radius:5px;
+  color:var(--acc);opacity:.86;transform:rotate(-9deg);position:relative;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:10px;line-height:1.28;font-weight:800;letter-spacing:2px;
+  font-family:"Songti SC",SimSun,"Noto Serif SC",serif;}
+.pf .st::before{content:"";position:absolute;inset:3px;border:.7px solid currentColor;
+  border-radius:3px;opacity:.5;}
+
+.pf .dl{margin-top:20px;flex:none;}
+.pf .dots{display:flex;align-items:flex-end;gap:3.5px;height:24px;}
+.pf .dots i{flex:1 1 0;height:8px;border-radius:2px;background:var(--line);display:block;}
+.pf .dots i.on{background:var(--acc);opacity:.42;}
+.pf .dots i.today{height:22px;opacity:1;background:var(--acc);
+  box-shadow:0 0 0 2.5px var(--paper), 0 0 0 3.6px rgba(184,69,47,.28);}
+.dark .pf .dots i.today{box-shadow:0 0 0 2.5px var(--paper), 0 0 0 3.6px rgba(224,122,103,.3);}
+.pf .drow{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;}
+.pf .drow b{font-size:11.5px;font-weight:800;color:var(--acc);letter-spacing:.4px;}
+.pf .drow span{font-size:10.5px;color:var(--soft);margin-left:5px;letter-spacing:.2px;}
+.pf .drow em{font-style:normal;font-size:9.5px;color:var(--faint);letter-spacing:.4px;
+  font-variant-numeric:tabular-nums;}
+
+.pf .tbl{margin-top:22px;flex:none;display:flex;padding-top:14px;border-top:1px solid var(--line);}
+.pf .tbl > div{flex:1 1 0;}
+.pf .tbl > div + div{padding-left:13px;border-left:1px solid var(--line);}
+.pf .tbl b{display:block;font-size:21px;line-height:1.1;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
+.pf .tbl > div:nth-child(1) b{color:var(--ok);}
+.pf .tbl > div:nth-child(2) b{color:var(--acc);}
+.pf .tbl span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.6px;color:var(--faint);}
+
+.pf .tl{margin-top:22px;flex:none;padding-top:13px;border-top:1px solid var(--line);}
+.pf .tl .row{height:28px;}
+.pf .tl .row + .row .ln{top:-8px;height:19px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 6px);}
+.pf .tl .pt{width:7px;height:7px;margin-right:10px;background:var(--paper);border:1.4px solid var(--line);}
+.pf .tl .row.done .pt{background:var(--acc);border-color:var(--acc);}
+.pf .tl .em{width:66px;font-size:10px;color:var(--faint);}
+.pf .tl .vn{font-size:12px;font-weight:800;letter-spacing:.2px;}
+.pf .tl .vn small{font-size:9px;color:var(--soft);margin-left:1px;}
+.pf .tl .nt{font-size:9.5px;color:var(--faint);}
+.pf .tl .row.done .nt{color:var(--acc);opacity:.85;}
+
+.pf .rbtn{height:30px;margin-top:13px;border:1px solid rgba(184,69,47,.24);border-radius:5px;
+  background:rgba(184,69,47,.08);font-size:10.5px;color:var(--acc);}
+.dark .pf .rbtn{background:rgba(224,122,103,.13);border-color:rgba(224,122,103,.28);}
+.pf .rbtn .bell{fill:none;stroke:currentColor;stroke-width:1.6;}
+.pf .rbtn.set{background:var(--acc);color:var(--btnT);border-color:var(--acc);}
+
+.pf .ft{margin-top:18px;flex:none;padding-top:11px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;
+  font-size:10px;letter-spacing:.4px;color:var(--faint);}
+.pf .ft b{font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;font-size:10.5px;}
+
+.pf .main{margin-top:auto;width:100%;height:44px;border:none;border-radius:9px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pf .sec{width:100%;height:31px;margin-top:6px;border:1px solid var(--line);border-radius:8px;
+  background:transparent;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.6px;
+  color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;}
+.pf .more{height:24px;background:transparent;border:none;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:5px;padding:0;margin-top:4px;
+  font-size:10px;letter-spacing:.6px;color:var(--faint);font-family:inherit;}
+.pf .more::after{content:"›";font-size:12px;opacity:.7;}
+
+/* ================= N 折线 ================= */
+.pn{
+  --bg:#FFFFFF;--line:#ECECEE;--ink:#131316;--soft:#5D5F66;--faint:#A1A3AB;
+  --acc:#D9503C;--accf:rgba(217,80,60,.16);--accs:rgba(217,80,60,.07);
+  --btn:#131316;--btnT:#FFFFFF;--sbcol:#A1A3AB;
+  --tabbg:#FFFFFF;--tabline:#ECECEE;--taboff:#A1A3AB;--tabon:#131316;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pn{
+  --bg:#0A0B0D;--line:#212226;--ink:#F0F1F3;--soft:#96989F;--faint:#575961;
+  --acc:#F0705A;--accf:rgba(240,112,90,.18);--accs:rgba(240,112,90,.09);
+  --btn:#F0F1F3;--btnT:#0A0B0D;--sbcol:#4A4C53;
+  --tabbg:#08090B;--tabline:#1A1B1F;--taboff:#4A4C53;--tabon:#F0F1F3;
+  background:var(--bg);color:var(--ink);
+}
+.pn .body{padding:0 18px 10px;}
+.pn .hd{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding-top:8px;}
+.pn .hd b{font-size:19px;font-weight:800;letter-spacing:1.2px;}
+.pn .hd span{font-size:10px;color:var(--faint);letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+.pn .hero{flex:none;margin-top:10px;display:flex;align-items:flex-end;gap:10px;}
+.pn .hero .n{display:flex;align-items:flex-end;gap:6px;}
+.pn .hero .n b{font-size:58px;line-height:.8;font-weight:800;letter-spacing:-3.2px;
+  font-variant-numeric:tabular-nums;}
+.pn .hero .n span{font-size:10.5px;color:var(--soft);letter-spacing:1.4px;padding-bottom:6px;}
+.pn .hero .d{margin-left:auto;text-align:right;padding-bottom:4px;}
+.pn .hero .d b{display:block;font-size:12px;font-weight:800;color:var(--acc);
+  font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.pn .hero .d span{display:block;margin-top:2px;font-size:9px;color:var(--faint);letter-spacing:.4px;}
+
+.pn .chart{flex:none;margin-top:10px;position:relative;}
+.pn .chart svg{display:block;width:100%;height:auto;overflow:visible;}
+.pn .chart stop{stop-color:var(--acc);}
+.pn .chart .ln{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.pn .chart .ar{fill:url(#gradN);}
+.pn .chart .gline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;}
+.pn .chart .dot{fill:var(--bg);stroke:var(--acc);stroke-width:2;opacity:.55;}
+.pn .chart .dot.now{opacity:1;stroke-width:2.4;fill:var(--acc);stroke:var(--bg);}
+.pn .bub{position:absolute;right:0;top:-3px;transform:translate(3px,0);
+  background:var(--acc);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.2px;
+  padding:3px 7px;border-radius:7px;font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 10px -4px rgba(217,80,60,.7);}
+.pn .axis{margin-top:5px;flex:none;display:flex;}
+.pn .axis span{flex:1 1 0;text-align:center;font-size:8.5px;color:var(--faint);letter-spacing:.2px;}
+.pn .axis span.now{color:var(--acc);font-weight:800;}
+
+.pn .g3{margin-top:11px;flex:none;display:flex;padding:11px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.pn .g3 > div{flex:1 1 0;}
+.pn .g3 > div + div{padding-left:13px;border-left:1px solid var(--line);}
+.pn .g3 b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px;}
+.pn .g3 > div:nth-child(1) b{color:var(--acc);}
+.pn .g3 span{display:block;margin-top:3px;font-size:9px;letter-spacing:.6px;color:var(--faint);}
+
+.pn .tl{margin-top:11px;flex:none;padding:10px 11px 9px;border-radius:10px;background:var(--accs);}
+.dark .pn .tl{background:rgba(240,112,90,.12);}
+.pn .tl .row{height:26px;}
+.pn .tl .row + .row .ln{top:-7px;height:17px;
+  background:repeating-linear-gradient(180deg,rgba(217,80,60,.28) 0 3px,transparent 3px 6px);}
+.dark .pn .tl .row + .row .ln{
+  background:repeating-linear-gradient(180deg,rgba(240,112,90,.30) 0 3px,transparent 3px 6px);}
+.pn .tl .pt{width:7px;height:7px;margin-right:10px;background:var(--bg);border:1.4px solid rgba(217,80,60,.35);}
+.pn .tl .row.done .pt{background:var(--acc);border-color:var(--acc);}
+.pn .tl .em{width:64px;font-size:10px;color:var(--soft);}
+.pn .tl .vn{font-size:12px;font-weight:800;letter-spacing:.2px;}
+.pn .tl .vn small{font-size:9px;color:var(--soft);margin-left:1px;}
+.pn .tl .nt{font-size:9.5px;color:var(--faint);}
+.pn .tl .row.done .nt{color:var(--acc);}
+
+.pn .rbtn{height:31px;margin-top:8px;background:var(--bg);border:1px solid rgba(217,80,60,.26);
+  border-radius:8px;font-size:10.5px;color:var(--acc);}
+.dark .pn .rbtn{background:rgba(240,112,90,.14);border-color:rgba(240,112,90,.42);}
+.pn .rbtn .bell{fill:none;stroke:currentColor;stroke-width:1.6;}
+.pn .rbtn.set{background:var(--acc);color:#FFFFFF;border-color:var(--acc);}
+.dark .pn .rbtn.set{color:#0A0B0D;}
+
+.pn .main{margin-top:auto;width:100%;height:46px;border:none;border-radius:10px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;}
+.pn .sec{width:100%;height:31px;margin-top:6px;border:1px solid var(--line);border-radius:9px;
+  background:transparent;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.6px;
+  color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;}
+.pn .more{height:24px;background:transparent;border:none;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:5px;padding:0;margin-top:3px;
+  font-size:10px;letter-spacing:.6px;color:var(--faint);font-family:inherit;}
+.pn .more::after{content:"›";font-size:12px;opacity:.7;}
+
+/* ================= I 头图 ================= */
+.pi{
+  --bg:#FAF6EC;--paper:#FFFFFF;--line:#E5DECC;--ink:#1D2329;--soft:#5F6A75;
+  --faint:#9BA3AC;--acc:#D9A441;--banner1:#1E2A38;--banner2:#3A5570;
+  --btn:#1D2329;--btnT:#FAF6EC;--sbcol:#7E8B98;--ok:#3F7350;
+  --tabbg:#FAF6EC;--tabline:#E5DECC;--taboff:#9BA3AC;--tabon:#1D2329;
+  background:var(--bg);color:var(--ink);
+}
+.dark .pi{
+  --bg:#0D1116;--paper:#141A21;--line:#232B35;--ink:#EFF3F7;--soft:#9BA7B4;
+  --faint:#5D6773;--acc:#E8B45E;--banner1:#182532;--banner2:#33506C;
+  --btn:#EFF3F7;--btnT:#0D1116;--sbcol:#4E5A66;--ok:#7FBF9A;
+  --tabbg:#0B0F14;--tabline:#1B232C;--taboff:#4E5A66;--tabon:#EFF3F7;
+  background:var(--bg);color:var(--ink);
+}
+.pi .appbar{border-bottom:none;}
+.pi .body{padding:0;}
+.pi .banner{flex:none;margin:0;padding:2px 20px 26px;
+  background:linear-gradient(158deg,var(--banner1) 0%,var(--banner2) 100%);
+  color:#F3F6F9;position:relative;overflow:hidden;}
+.pi .banner::after{content:"";position:absolute;right:-54px;top:-56px;width:186px;height:186px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.09);}
+.pi .banner::before{content:"";position:absolute;right:-6px;top:-6px;width:112px;height:112px;
+  border-radius:50%;border:1px solid rgba(217,164,65,.16);}
+.pi .brow{display:flex;align-items:center;justify-content:space-between;position:relative;}
+.pi .brow span{font-size:11px;letter-spacing:.4px;color:rgba(243,246,249,.62);}
+.pi .bchip{font-size:9.5px;font-weight:700;letter-spacing:1px;padding:3.5px 9px;border-radius:99px;
+  border:1px solid rgba(243,246,249,.26);color:var(--acc);}
+.pi .blabel{margin-top:18px;font-size:10.5px;letter-spacing:3px;color:rgba(243,246,249,.55);
+  position:relative;}
+.pi .bnum{margin-top:6px;display:flex;align-items:flex-end;gap:7px;position:relative;}
+.pi .bnum b{font-size:60px;line-height:.92;font-weight:800;letter-spacing:-3px;
+  font-variant-numeric:tabular-nums;}
+.pi .bnum span{font-size:11.5px;letter-spacing:1.4px;color:rgba(243,246,249,.66);padding-bottom:6px;}
+.pi .bstats{margin-top:16px;display:flex;align-items:center;position:relative;}
+.pi .bstats > div{flex:1 1 0;}
+.pi .bstats > div + div{padding-left:13px;border-left:1px solid rgba(243,246,249,.16);}
+.pi .bstats b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;
+  font-variant-numeric:tabular-nums;}
+.pi .bstats span{display:block;margin-top:3px;font-size:9px;letter-spacing:.9px;color:rgba(243,246,249,.55);}
+.pi .bcur{position:absolute;left:0;right:0;bottom:0;height:20px;
+  background:var(--bg);border-radius:18px 18px 0 0;}
+
+.pi .sheet{flex:1 1 auto;min-height:0;position:relative;z-index:2;
+  background:var(--bg);padding:8px 18px 10px;display:flex;flex-direction:column;}
+.pi .wkh{display:flex;align-items:baseline;justify-content:space-between;flex:none;}
+.pi .wkh b{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--soft);}
+.pi .wkh span{font-size:9.5px;color:var(--faint);letter-spacing:.4px;
+  font-variant-numeric:tabular-nums;}
+.pi .wk{margin-top:8px;flex:none;display:flex;align-items:flex-end;height:32px;}
+.pi .wk i{flex:1 1 0;max-width:17px;margin:0 auto;display:block;background:rgba(29,35,41,.12);
+  border-radius:2px 2px 1px 1px;height:var(--h);min-height:4px;}
+.pi .wk i.on{background:rgba(29,35,41,.22);}
+.pi .wk i.now{background:var(--banner2);
+  box-shadow:0 0 0 2.5px var(--bg), 0 0 0 3.6px rgba(58,85,112,.22);}
+.dark .pi .wk i{background:rgba(239,243,247,.14);}
+.dark .pi .wk i.on{background:rgba(239,243,247,.26);}
+.dark .pi .wk i.now{background:var(--acc);
+  box-shadow:0 0 0 2.5px var(--bg), 0 0 0 3.6px rgba(232,180,94,.28);}
+.pi .wkl{margin-top:5px;flex:none;display:flex;}
+.pi .wkl span{flex:1 1 0;max-width:17px;margin:0 auto;text-align:center;
+  font-size:8.5px;color:var(--faint);letter-spacing:.2px;}
+.pi .wkl span.now{color:var(--ink);font-weight:800;}
+
+.pi .tl{margin-top:12px;flex:none;padding:10px 12px 8px;border-radius:12px;
+  background:rgba(217,164,65,.10);}
+.dark .pi .tl{background:rgba(232,180,94,.10);}
+.pi .tl .row{height:26px;}
+.pi .tl .row + .row .ln{top:-7px;height:17px;
+  background:repeating-linear-gradient(180deg,rgba(217,164,65,.45) 0 3px,transparent 3px 6px);}
+.dark .pi .tl .row + .row .ln{
+  background:repeating-linear-gradient(180deg,rgba(232,180,94,.35) 0 3px,transparent 3px 6px);}
+.pi .tl .pt{width:7px;height:7px;margin-right:10px;background:transparent;border:1.4px solid rgba(217,164,65,.5);}
+.pi .tl .row.done .pt{background:var(--acc);border-color:var(--acc);}
+.pi .tl .em{width:64px;font-size:10px;color:var(--soft);}
+.pi .tl .vn{font-size:12px;font-weight:800;letter-spacing:.2px;}
+.pi .tl .vn small{font-size:9px;color:var(--soft);margin-left:1px;}
+.pi .tl .nt{font-size:9.5px;color:var(--faint);}
+.pi .tl .row.done .nt{color:var(--acc);font-weight:600;}
+
+.pi .rbtn{height:31px;margin-top:8px;background:#FFFFFF;border:1px solid rgba(217,164,65,.34);
+  border-radius:8px;font-size:10.5px;color:#A87C22;}
+.dark .pi .rbtn{background:#171D24;border-color:rgba(232,180,94,.32);color:var(--acc);}
+.pi .rbtn .bell{fill:none;stroke:currentColor;stroke-width:1.6;}
+.pi .rbtn.set{background:var(--acc);color:#2A1F0C;border-color:var(--acc);}
+.dark .pi .rbtn.set{color:#141008;}
+
+.pi .cells{margin-top:12px;flex:none;display:flex;padding-top:10px;border-top:1px solid var(--line);}
+.pi .cells > div{flex:1 1 0;}
+.pi .cells > div + div{padding-left:14px;border-left:1px solid var(--line);}
+.pi .cells b{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;}
+.pi .cells > div:nth-child(1) b{color:var(--ok);}
+.pi .cells span{display:block;margin-top:3px;font-size:9px;letter-spacing:.7px;color:var(--faint);}
+
+.pi .main{margin-top:auto;width:100%;height:46px;border:none;border-radius:11px;cursor:pointer;
+  background:var(--btn);color:var(--btnT);font-size:14.5px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;}
+.pi .sec{width:100%;height:31px;margin-top:6px;border:1px solid var(--line);border-radius:9px;
+  background:transparent;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.6px;
+  color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;}
+.pi .more{height:24px;background:transparent;border:none;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:5px;padding:0;margin-top:3px;
+  font-size:10px;letter-spacing:.6px;color:var(--faint);font-family:inherit;}
+.pi .more::after{content:"›";font-size:12px;opacity:.7;}
+
+/* ================= 说明脚注 ================= */
+.foot{max-width:1620px;margin:38px auto 0;padding-top:22px;border-top:1px dashed #2b3038;
+  font-size:12px;line-height:2;color:#8a919d;}
+.foot b{color:#cfd4dd;font-weight:600;}
+.foot em{font-style:normal;color:#e0a06a;}
+</style>
+</head>
+<body>
+
+<div class="page-hd">
+  <h1>词记 · 结算页终选 4 套 <span>补齐「提醒我」+「复习节奏」，四套信息完全对齐</span></h1>
+  <p>
+    这次修两个洞：<b>①</b> 上一轮重排版式时，主程序里原有的「<em>提醒我</em>」按钮和「开始复习」按钮被我弄丢了；
+    <b>②</b> 你说的「刚刚 / 1 小时后 / 明早 7:00」这条时间轴，不该只是装饰，它其实是唯一能解释「下一轮什么时候到」的东西。
+    于是把两件事合成一个模块：<b>复习节奏</b>——三段时间轴 + 底部的提醒按钮，提醒就长在「下一轮」旁边，语义不再悬空。
+  </p>
+  <div class="toolbar">
+    <button class="tbtn" id="btnTheme">切深色</button>
+    <button class="tbtn" id="btnRemind">看过提醒已设的状态</button>
+    <button class="tbtn" id="btnSheet">看最近记忆弹层</button>
+    <span class="hint">四套的按钮位置、文案、状态完全一致，可以纯比版式</span>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ============ K 票根 ============ -->
+  <div class="case">
+    <div class="phone pk">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar">
+        <div class="abt">今日学习</div>
+        <div class="abp"><em>33 / 33</em><i><b style="width:100%"></b></i><em>100%</em></div>
+        <div class="abacts">
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        </div>
+      </div>
+      <div class="datebar"><span>11.01 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="ticket">
+          <div class="face">
+            <div class="top"><span class="lab">TODAY · 短语</span><span class="no2">NO.000012</span></div>
+            <div class="dt"><b>11.01</b><span>周日 · 第 <i>12</i> 天</span></div>
+            <div class="big"><b>33</b><span>条完成</span></div>
+            <div class="g3">
+              <div><b>31</b><span>认识</span></div>
+              <div><b>2</b><span>回炉</span></div>
+              <div><b>4:28</b><span>用时</span></div>
+            </div>
+          </div>
+          <div class="tear"><i></i><span class="c l"></span><span class="c r"></span></div>
+          <div class="stub">
+            <div class="tl">
+              <div class="row done"><span class="pt"></span><em class="em">刚刚</em><b class="vn">33<small> 条</small></b><span class="nt">一次过完</span></div>
+              <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">1 小时后</em><b class="vn">5<small> 条</small></b><span class="nt">第一轮复习</span></div>
+              <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">明早 7:00</em><b class="vn">27<small> 条</small></b><span class="nt">第二轮</span></div>
+            </div>
+            <button class="rbtn"><svg class="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="rt">1 小时后提醒我</span></button>
+            <div class="sr2"><span>连续 <b class="hot">12 天</b> 一次没断</span><span>累计 <b>96 条</b></span></div>
+            <button class="main">去背单词 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+            <button class="sec">开始复习 5 条短语</button>
+            <button class="more">查看最近记忆</button>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>今日</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span>全部单词</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>生词本</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20V14"/></svg><span>统计</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8.7 1V1a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 15 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置</span></div>
+      </div>
+    </div>
+    <div class="cap">
+      <span class="no">K <i>票根</i></span>
+      <h3>票面记今天，存根记后面</h3>
+      <p>虚线和半圆缺口把「已经发生的 33 条」和「接下来怎么办」撕成两半。<b>提醒按钮做成虚线框的同款质感</b>，压在时间轴正下方，像小票底部的备注条。</p>
+    </div>
+  </div>
+
+  <!-- ============ F 日课帖 ============ -->
+  <div class="case">
+    <div class="phone pf">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar">
+        <div class="abt">今日学习</div>
+        <div class="abp"><em>33 / 33</em><i><b style="width:100%"></b></i><em>100%</em></div>
+        <div class="abacts">
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        </div>
+      </div>
+      <div class="datebar"><span>11 月 1 日 · 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="paper">
+          <div class="hd">
+            <div>
+              <div class="tt">今日任务完成</div>
+              <div class="ss">33 条短语走完 · 明天再见两次</div>
+            </div>
+            <div class="st">今日<br>完成</div>
+          </div>
+          <div class="dl">
+            <div class="dots" data-dots="13" data-on="12"></div>
+            <div class="drow"><span><b>连续 12 天</b><span>一次没断</span></span><em>10.26 — 11.01</em></div>
+          </div>
+          <div class="tbl">
+            <div><b>31</b><span>认识</span></div>
+            <div><b>2</b><span>回炉</span></div>
+            <div><b>4:28</b><span>用时</span></div>
+          </div>
+          <div class="tl">
+            <div class="row done"><span class="pt"></span><em class="em">刚刚</em><b class="vn">33<small> 条</small></b><span class="nt">一次过完</span></div>
+            <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">1 小时后</em><b class="vn">5<small> 条</small></b><span class="nt">第一轮复习</span></div>
+            <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">明早 7:00</em><b class="vn">27<small> 条</small></b><span class="nt">第二轮</span></div>
+          </div>
+          <button class="rbtn"><svg class="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="rt">1 小时后提醒我</span></button>
+          <div class="ft"><span>累计已学 <b>96 条</b></span><span>最后复习 <b>21:40</b></span></div>
+          <button class="main">去背单词 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          <button class="sec">开始复习 5 条短语</button>
+          <button class="more">查看最近记忆</button>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>今日</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span>全部单词</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>生词本</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20V14"/></svg><span>统计</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8.7 1V1a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 15 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置</span></div>
+      </div>
+    </div>
+    <div class="cap">
+      <span class="no">F <i>日课帖</i></span>
+      <h3>一天一张纸，印章在角上</h3>
+      <p>纸感最强的一套，也是最像「作业本」的。<b>提醒按钮用铅笔稿的虚线框</b>，跟时间轴的虚线连成一条，视觉上像在纸上补了一句「记得叫我」。</p>
+    </div>
+  </div>
+
+  <!-- ============ N 折线 ============ -->
+  <div class="case">
+    <div class="phone pn">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar">
+        <div class="abt">今日学习</div>
+        <div class="abp"><em>33 / 33</em><i><b style="width:100%"></b></i><em>100%</em></div>
+        <div class="abacts">
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        </div>
+      </div>
+      <div class="datebar"><span>11.01 周日</span><span class="chip">第 12 天</span></div>
+      <div class="body">
+        <div class="hd"><b>今日完成</b><span>11.01 周日 · 第 12 天</span></div>
+        <div class="hero">
+          <div class="n"><b>33</b><span>条短语</span></div>
+          <div class="d"><b>连续 12 天</b><span>累计 96 条</span></div>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 288 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gradN" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-opacity=".22"/>
+                <stop offset="1" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line class="gline" x1="0" y1="18" x2="288" y2="18"/>
+            <line class="gline" x1="0" y1="46" x2="288" y2="46"/>
+            <line class="gline" x1="0" y1="74" x2="288" y2="74"/>
+            <path class="ar" d="M6,62 L53,51 L100,56 L147,44 L194,62 L241,22 L282,35 L282,92 L6,92 Z"/>
+            <polyline class="ln" points="6,62 53,51 100,56 147,44 194,62 241,22 282,35"/>
+            <circle class="dot" cx="6" cy="62" r="2.6"/>
+            <circle class="dot" cx="53" cy="51" r="2.6"/>
+            <circle class="dot" cx="100" cy="56" r="2.6"/>
+            <circle class="dot" cx="147" cy="44" r="2.6"/>
+            <circle class="dot" cx="194" cy="62" r="2.6"/>
+            <circle class="dot" cx="241" cy="22" r="2.6"/>
+            <circle class="dot now" cx="282" cy="35" r="4"/>
+          </svg>
+          <div class="bub">33 条</div>
+        </div>
+        <div class="axis"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span class="now">日</span></div>
+        <div class="g3">
+          <div><b>31</b><span>认识</span></div>
+          <div><b>2</b><span>回炉</span></div>
+          <div><b>4:28</b><span>用时</span></div>
+        </div>
+        <div class="tl">
+          <div class="row done"><span class="pt"></span><em class="em">刚刚</em><b class="vn">33<small> 条</small></b><span class="nt">一次过完</span></div>
+          <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">1 小时后</em><b class="vn">5<small> 条</small></b><span class="nt">第一轮复习</span></div>
+          <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">明早 7:00</em><b class="vn">27<small> 条</small></b><span class="nt">第二轮</span></div>
+          <button class="rbtn"><svg class="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="rt">1 小时后提醒我</span></button>
+        </div>
+        <button class="main">去背单词 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        <button class="sec">开始复习 5 条短语</button>
+        <button class="more">查看最近记忆</button>
+      </div>
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>今日</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span>全部单词</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>生词本</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20V14"/></svg><span>统计</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8.7 1V1a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 15 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置</span></div>
+      </div>
+    </div>
+    <div class="cap">
+      <span class="no">N <i>折线</i></span>
+      <h3>先看趋势，再看今天</h3>
+      <p>信息密度最高的一套。<b>时间轴被装进一块淡朱色卡片里</b>，和上面的折线分开，提醒按钮做成卡内的一条分隔行 —— 不抢按钮，但一眼能找到。</p>
+    </div>
+  </div>
+
+  <!-- ============ I 头图 ============ -->
+  <div class="case">
+    <div class="phone pi">
+      <div class="sb"><span>9:41</span><span class="dots">●●● ▮</span></div>
+      <div class="appbar">
+        <div class="abt">今日学习</div>
+        <div class="abp"><em>33 / 33</em><i><b style="width:100%"></b></i><em>100%</em></div>
+        <div class="abacts">
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>
+          <div class="abbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="banner">
+          <div class="brow"><span>11 月 1 日 · 周日</span><span class="bchip">第 12 天</span></div>
+          <div class="blabel">今日任务完成</div>
+          <div class="bnum"><b>33</b><span>条短语</span></div>
+          <div class="bstats">
+            <div><b>31</b><span>认识</span></div>
+            <div><b>2</b><span>回炉</span></div>
+            <div><b>4:28</b><span>用时</span></div>
+          </div>
+          <div class="bcur"></div>
+        </div>
+        <div class="sheet">
+          <div class="wkh"><b>最近 7 天</b><span>合计 187 次</span></div>
+          <div class="wk" data-wk="7,42,28,34,20,26,33"></div>
+          <div class="wkl"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span class="now">日</span></div>
+          <div class="tl">
+            <div class="row done"><span class="pt"></span><em class="em">刚刚</em><b class="vn">33<small> 条</small></b><span class="nt">一次过完</span></div>
+            <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">1 小时后</em><b class="vn">5<small> 条</small></b><span class="nt">第一轮复习</span></div>
+            <div class="row"><span class="ln"></span><span class="pt"></span><em class="em">明早 7:00</em><b class="vn">27<small> 条</small></b><span class="nt">第二轮</span></div>
+            <button class="rbtn"><svg class="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="rt">1 小时后提醒我</span></button>
+          </div>
+          <div class="cells">
+            <div><b>12 天</b><span>连续天数</span></div>
+            <div><b>96 条</b><span>累计已学</span></div>
+            <div><b>27 条</b><span>明日预计</span></div>
+          </div>
+          <button class="main">去背单词 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          <button class="sec">开始复习 5 条短语</button>
+          <button class="more">查看最近记忆</button>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>今日</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span>全部单词</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>生词本</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20V14"/></svg><span>统计</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8.7 1V1a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 15 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置</span></div>
+      </div>
+    </div>
+    <div class="cap">
+      <span class="no">I <i>头图</i></span>
+      <h3>上半截是海报，下半截是清单</h3>
+      <p>层次最干净的一套。<b>提醒按钮放在米金浅卡的底部</b>，和上面三段时间轴同色系，构成一个完整的「接下来」区块；下面三格补上连续 / 累计 / 明日。</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot">
+  <b>四套统一补齐的东西</b>（上一版全丢了）：<br>
+  ① <b>提醒我</b> —— 与主程序 <code>#remindBtn</code> 同款逻辑：点一次向系统闹钟注册，文案变成「已设提醒 ✓ 21:00」，再点一次取消；通知权限没开就先弹权限、绝不做假成功。<br>
+  ② <b>开始复习 N 条</b> —— 主程序 <code>#reviewNowBtn</code>，只有存在到期复习时才出现。<br>
+  ③ <b>复习节奏三段时间轴</b> —— 刚刚（已完成，实心点）/ 下一轮（空心点，带倒计时）/ 明早（第二轮）。它替代了原来分散的「下一轮」和「明日」两行，把同一件事说完。<br>
+  ④ <b>查看最近记忆</b> —— 四套位置固定在按钮组最下方。
+</div>
+
+<!-- ============ 最近记忆弹层 ============ -->
+<div class="sheet-mask" id="sheetMask">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h4>最近记忆</h4>
+    <div class="sum">今天 33 条 · 昨天 41 条 · 前天 28 条</div>
+    <ul>
+      <li><span>11.01 周日</span><b>33 条</b><em>认识 31 · 回炉 2</em></li>
+      <li><span>10.31 周六</span><b>41 条</b><em>认识 38 · 回炉 3</em></li>
+      <li><span>10.30 周五</span><b>28 条</b><em>认识 25 · 回炉 3</em></li>
+      <li><span>10.29 周四</span><b>19 条</b><em>认识 17 · 回炉 2</em></li>
+      <li><span>10.28 周三</span><b>26 条</b><em>认识 24 · 回炉 2</em></li>
+      <li><span>10.27 周二</span><b>22 条</b><em>认识 20 · 回炉 2</em></li>
+      <li><span>10.26 周一</span><b>18 条</b><em>认识 16 · 回炉 2</em></li>
+    </ul>
+    <button class="close">收起</button>
+  </div>
+</div>
+
+<style>
+.sheet-mask{position:fixed;inset:0;background:rgba(10,12,14,.62);display:none;
+  align-items:flex-end;justify-content:center;padding:0 0 24px;z-index:99;}
+.sheet-mask.on{display:flex;}
+.sheet-mask .sheet{width:324px;background:#FBFAF3;color:#1E2620;border-radius:20px;
+  padding:12px 18px 18px;box-shadow:0 30px 70px rgba(0,0,0,.5);}
+.sheet-mask .grab{width:36px;height:4px;border-radius:3px;background:#D8D4C4;margin:0 auto 14px;}
+.sheet-mask h4{font-size:14px;font-weight:800;letter-spacing:1px;}
+.sheet-mask .sum{margin-top:6px;font-size:10.5px;color:#6A7162;letter-spacing:.2px;}
+.sheet-mask ul{list-style:none;margin-top:12px;}
+.sheet-mask li{display:flex;align-items:center;height:34px;border-bottom:1px solid #E7E3D2;font-size:11px;}
+.sheet-mask li:last-child{border-bottom:none;}
+.sheet-mask li span{flex:1;color:#6A7162;}
+.sheet-mask li b{font-weight:800;font-variant-numeric:tabular-nums;margin-right:10px;font-size:11.5px;}
+.sheet-mask li em{font-style:normal;width:96px;text-align:right;color:#9CA393;font-size:9.5px;}
+.sheet-mask .close{margin-top:14px;width:100%;height:42px;border:none;border-radius:10px;
+  background:#1E2620;color:#FBFAF0;font-size:13.5px;font-weight:700;letter-spacing:2px;
+  cursor:pointer;font-family:inherit;}
+</style>
+
+<script>
+/* ---------- 数据（与主程序口径一致，落地时由 renderDeckDone 直接填） ---------- */
+var DATA = {
+  done: 33, ok: 31, ng: 2, dur: "4:28",
+  streak: 12, total: 96, nextIn: "1 小时后", nextN: 5, tomorrowN: 27,
+  remindAt: "21:00"
+};
+
+/* ---------- 生成点阵 / 周柱 ---------- */
+document.querySelectorAll('[data-dots]').forEach(function (box) {
+  var n = +box.dataset.dots, on = +box.dataset.on;
+  for (var i = 0; i < n; i++) {
+    var d = document.createElement('i');
+    if (i === n - 1) d.className = 'today';
+    else if (i >= n - 1 - on) d.className = 'on';
+    box.appendChild(d);
+  }
+});
+document.querySelectorAll('[data-bars]').forEach(function (box) {
+  var arr = box.dataset.bars.split(',').map(Number), max = Math.max.apply(null, arr);
+  arr.forEach(function (v, i) {
+    var b = document.createElement('i'), pct = Math.round(v / max * 100);
+    b.style.setProperty('--h', pct + '%');
+    if (i === arr.length - 1) b.className = 'now';
+    else if (i >= arr.length - 3) b.className = 'on';
+    box.appendChild(b);
+  });
+});
+document.querySelectorAll('[data-wk]').forEach(function (box) {
+  var arr = box.dataset.wk.split(',').map(Number), max = Math.max.apply(null, arr);
+  arr.forEach(function (v, i) {
+    var b = document.createElement('i');
+    b.style.setProperty('--h', Math.round(v / max * 100) + '%');
+    if (i === arr.length - 1) b.className = 'now';
+    else if (i >= arr.length - 4) b.className = 'on';
+    box.appendChild(b);
+  });
+});
+
+/* ---------- 工具条 ---------- */
+var dark = false;
+document.getElementById('btnTheme').onclick = function () {
+  dark = !dark;
+  document.body.classList.toggle('dark', dark);
+  this.classList.toggle('on', dark);
+  this.textContent = dark ? '切浅色' : '切深色';
+};
+var remindSet = false;
+document.getElementById('btnRemind').onclick = function () {
+  remindSet = !remindSet;
+  this.classList.toggle('on', remindSet);
+  document.querySelectorAll('.rbtn').forEach(function (b) {
+    b.classList.toggle('set', remindSet);
+    b.querySelector('.rt').textContent = remindSet
+      ? '已设提醒 ✓ ' + DATA.remindAt
+      : DATA.nextIn + '提醒我';
+  });
+};
+document.getElementById('btnSheet').onclick = function () {
+  document.getElementById('sheetMask').classList.add('on');
+};
+document.getElementById('sheetMask').onclick = function (e) {
+  if (e.target === this) this.classList.remove('on');
+};
+document.querySelector('.sheet-mask .close').onclick = function () {
+  document.getElementById('sheetMask').classList.remove('on');
+};
+
+/* 截图用：?dark=1 / ?set=1 / ?sheet=1 直接落到对应状态 */
+if (/dark=1/.test(location.search)) document.getElementById('btnTheme').click();
+if (/set=1/.test(location.search)) document.getElementById('btnRemind').click();
+if (/sheet=1/.test(location.search)) document.getElementById('btnSheet').click();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+quality|n/adj|质量
+queen|n/v|女王
+quit|v/n|停止
+quiz|n/v|小测验
+queue|n/v|队列
+quarrel|n/v|争吵
+quilt|n/v|被子
+question|n/v|问题, 询问
+quick|adj/adv/n|快的, 迅速的, 敏捷的, 
+quarter|n/v|四分之一, 一刻钟, 季度,
+quiet|n/adj/v|安静, 闲适, 平静
+quote|n/v|引用
+quest|n/v|探索, 寻求, 调查
+qualify|v|取得资格, 有资格
+quantity|n|量, 数量, 总量
+quarterly|adj/adv/n|季度的, 按季度的, 每季的
+qualification|n|资格, 条件, 限制
+questionable|adj|可疑的
+queer|n/adj/v|怪人, 同性恋者
+quantitative|adj|数量的, 定量的
+quartz|n|石英
+quota|n|配额, 限额
+quotation|n|引用语, 语录, 牌价, 报
+quake|v/n|颤抖, 地震
+qualitative|adj|性质的, 质的, 定性的
+questionnaire|n|调查表, 问卷
+quantify|v|定量, 用数量表示, 测量
+quirk|n|古怪举动, 俏皮话, 急转
+quart|n|夸脱
+quench|v|熄灭, 结束, 使冷却, 将
+quicken|v|加快, 激发, 使有生气, 
+quiver|n/v/adj|震动, 颤抖, 箭袋

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遮盖中文 · 遮盖态样式候选</title>
+<style>
+/* 词记 · 「遮盖中文」遮盖态样式候选 Demo（2026-11-09）
+   只做样子给用户挑，不碰主程序。四个主题、屏宽可拖、每行三态可点。
+   自适应要点：行用 flex + 百分比列宽 + min-width:0，遮盖元素一律
+   max-width:100% / min(百分比,上限)（B 是铺满释义栏 100%），字号用 clamp，
+   按钮行允许横向滚动不换行。 */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  background:#EDE7D8;color:#3A342B;-webkit-font-smoothing:antialiased;
+}
+/* ---------- 四套主题变量（跟主程序取色对齐） ---------- */
+body[data-th="light"]{
+  --paper:#F7F1DF;--paper2:#FBF7EA;--ink:#3A342B;--soft-ink:#7C7568;--faint:#9E9482;
+  --line:#D8CCAC;--line2:#E8DFC6;--soft:#F6F0DD;--accent:#B9812F;--accent-soft:#F0E2BE;
+  --skel:#D3C4A0;--stripeA:#EFE6CE;--stripeB:#E4D8B8;
+  --chip:#3A342B;--chip-ink:#F7F1DF;
+}
+body[data-th="dark"]{
+  --paper:#161A21;--paper2:#1B2029;--ink:#E9EDF3;--soft-ink:#A4ACB8;--faint:#6F7885;
+  --line:#2E3540;--line2:#242A33;--soft:#1B1F27;--accent:#E3AC4C;--accent-soft:#3A3020;
+  --skel:#343C49;--stripeA:#222833;--stripeB:#2A313E;
+  --chip:#E9EDF3;--chip-ink:#161A21;
+}
+body[data-th="navy"]{
+  --paper:#122236;--paper2:#172A42;--ink:#DCE8F5;--soft-ink:#A8BACF;--faint:#7A8DA4;
+  --line:#2C4258;--line2:#22374E;--soft:#1C3049;--accent:#FFB86B;--accent-soft:#243B58;
+  --skel:#27405C;--stripeA:#1B304A;--stripeB:#25405E;
+  --chip:#DCE8F5;--chip-ink:#122236;
+}
+body[data-th="ice"]{
+  --paper:#EDF3FA;--paper2:#F6F9FD;--ink:#2C3947;--soft-ink:#69717B;--faint:#8C97A3;
+  --line:#AFC1D5;--line2:#D3DEEA;--soft:#E6EEF7;--accent:#3D6E9E;--accent-soft:#DCE8F5;
+  --skel:#C9D7E5;--stripeA:#DEE8F3;--stripeB:#CEDCEA;
+  --chip:#2C3947;--chip-ink:#EDF3FA;
+}
+/* ---------- 控制区（截图时隐藏） ---------- */
+.bar{padding:14px 18px 13px;background:#33302A;color:#F7F1DF}
+.bar h1{margin:0 0 3px;font-size:17px;letter-spacing:.4px}
+.bar .sub{font-size:11.5px;opacity:.7;line-height:1.5}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{
+  border:1px solid #6B6252;background:transparent;color:#E8E0CE;border-radius:999px;
+  padding:6px 13px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;
+}
+.tabs button.on{background:#F0C46A;border-color:#F0C46A;color:#332C1E;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;color:#CFC6B3}
+.thdots{display:flex;gap:5px;align-items:center}
+.thdots i{width:17px;height:17px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:block}
+.thdots i.on{border-color:#F0C46A}
+.opts input[type=range]{width:120px;accent-color:#F0C46A;vertical-align:middle}
+.opts b{color:#F7F1DF;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:4px}
+.presets button{border:1px solid #6B6252;background:transparent;color:#CFC6B3;border-radius:6px;
+  padding:3px 7px;font-size:10.5px;cursor:pointer;font-family:inherit}
+.presets button.on{background:#6B6252;color:#fff}
+.hint{font-size:11px;opacity:.6;margin-top:9px;line-height:1.55}
+/* ---------- 舞台 / 手机屏 ---------- */
+.stage{display:flex;justify-content:center;padding:18px 12px 6px}
+.phone{
+  width:min(var(--pw,324px),100%);background:var(--paper);color:var(--ink);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 26px rgba(60,50,30,.16);
+  display:flex;flex-direction:column;min-height:604px;
+}
+.p-head{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:700}
+.p-head .q{width:22px;height:22px;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;font-size:12px;color:var(--soft-ink);font-weight:400}
+.p-search{margin:9px 10px 8px;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;
+  background:var(--paper2);color:var(--faint);font-size:11.5px;flex:none}
+.p-filter{display:flex;align-items:center;gap:5px;padding:6px 10px;flex:none;
+  border-top:1px dashed var(--line2);border-bottom:1px solid var(--line2);
+  overflow-x:auto;scrollbar-width:none}
+.p-filter::-webkit-scrollbar{display:none}
+.p-filter .lb{font-size:11.5px;font-weight:700;flex:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--soft-ink);
+  border-radius:999px;
+  /* 跟着「模拟屏宽」走而不是浏览器视口：拖滑块才等于真的换了台手机 */
+  padding:4px clamp(7px,calc(var(--pw,324px)*0.028),11px);
+  font-size:clamp(10px,calc(var(--pw,324px)*0.034),12px);
+  white-space:nowrap;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--chip);color:var(--chip-ink);border-color:var(--chip);font-weight:700}
+.chip.cv.mid{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sp{flex:1 1 auto;min-width:3px}
+.list{flex:1 1 auto;overflow:hidden}
+.row{display:flex;align-items:stretch;border-bottom:1px solid var(--line2);
+  min-height:53px;padding:0 8px 0 10px}
+.row .w{flex:0 0 34%;min-width:0;padding:6px 8px 6px 0;
+  border-right:1.5px dashed var(--line);display:flex;flex-direction:column;justify-content:center}
+.en{font-size:clamp(12.5px,calc(var(--pw,324px)*0.045),15px);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:clip}
+.ph{font-size:10px;line-height:1.3;color:var(--soft-ink);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m{flex:1 1 auto;min-width:0;margin-left:9px;position:relative;
+  display:flex;align-items:center;cursor:pointer;padding:5px 0}
+.go{flex:0 0 19px;border:0;background:transparent;color:var(--soft-ink);
+  font-size:18px;line-height:1;cursor:pointer;padding:0;font-family:inherit;
+  align-self:center;text-align:right}
+/* ---------- 三种释义态 ---------- */
+.cu,.pv,.fu{display:none;flex:1 1 auto;min-width:0;max-width:100%}
+.m.is-covered .cu{display:flex;align-items:center;width:100%;max-width:100%}
+.m.is-preview .pv{display:block}
+.m.is-full .fu{display:block}
+.pv{border:1.5px dashed var(--line);border-radius:7px;background:var(--soft);
+  font-size:11.5px;color:var(--soft-ink);padding:6px 9px;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fu{font-size:11.5px;line-height:1.6;color:var(--ink);padding:4px 2px}
+.fu .pos{color:var(--accent);font-weight:700;margin-right:3px}
+.fu .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- 五个版本（只换遮盖态这一块） ---------- */
+.cu>span{display:none}
+.v-now .cu .cu-now{display:block}
+.v-a   .cu .cu-a  {display:inline-flex}
+.v-b   .cu .cu-b  {display:inline-flex}
+.v-c   .cu .cu-c  {display:inline-flex}
+.v-d   .cu .cu-d  {display:inline-flex}
+/* 现状：整格铺满的虚线空框（就是被吐槽的那个） */
+.v-now .m.is-covered{border:1.5px dashed var(--line);border-radius:7px;
+  background:transparent;min-height:30px}
+.v-now .cu .cu-now{width:100%}
+/* A 小胶囊：靠左一枚，不铺满 */
+.cu-a{align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--soft);color:var(--soft-ink);
+  font-size:11.5px;line-height:1;max-width:100%;white-space:nowrap;overflow:hidden}
+/* B 斜纹遮罩条：跟展开后的释义一样长（铺满释义栏），右端一枚眼睛。
+   只拉长横向，仍保持 26px 的一条窄带，不是整行高的空框。 */
+.cu-b{position:relative;align-items:center;justify-content:flex-end;
+  width:100%;min-width:0;max-width:100%;height:26px;border-radius:6px;padding:0 8px;
+  border:1px solid var(--line);color:var(--soft-ink);overflow:hidden;
+  background:repeating-linear-gradient(135deg,var(--stripeA) 0 5px,var(--stripeB) 5px 10px)}
+.cu-b .eye{position:relative;z-index:1}
+/* C 骨架线：三条长短不一的短线，暗示「这里有字被盖住」 */
+.cu-c{align-items:center;gap:9px;max-width:100%}
+/* 不能写百分比：父 .cu-c 是 inline-flex（宽度由内容决定），会互相收缩成一小撮。
+   改成按「模拟屏宽」算，280~460 之间稳定在 84~138px，永远不铺满释义栏。 */
+.sk{display:flex;flex-direction:column;gap:5px;flex:none;
+  width:clamp(70px,calc(var(--pw,324px)*0.30),142px)}
+.sk i{height:6px;border-radius:3px;background:var(--skel)}
+.sk i:nth-child(2){width:70%}
+.sk i:nth-child(3){width:45%}
+/* D 居中按钮：一个框都不画，整格只留这一枚 */
+.v-d .m.is-covered .cu{justify-content:center}
+.cu-d{align-items:center;gap:6px;padding:6px 12px;border-radius:8px;
+  border:1px solid var(--line);background:var(--soft);color:var(--soft-ink);
+  font-size:11.5px;font-weight:600;max-width:100%;white-space:nowrap}
+.eye{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+/* ---------- 底部导航 ---------- */
+.p-nav{height:44px;flex:none;display:flex;align-items:center;justify-content:space-around;
+  border-top:1px solid var(--line2);font-size:9.5px;color:var(--soft-ink)}
+.p-nav b{color:var(--ink)}
+/* ---------- 说明区 ---------- */
+.desc{max-width:920px;margin:10px auto 26px;padding:14px 18px;background:#FBF7EA;
+  border:1px solid #D8CCAC;border-radius:10px;font-size:12.5px;line-height:1.8}
+.desc h2{margin:0 0 4px;font-size:14px}
+.desc .gd{color:#4E7A4A}
+.desc .bd{color:#A2603C}
+.desc .note{margin-top:9px;padding-top:9px;border-top:1px dashed #D8CCAC;color:#6B5B3E;font-size:11.5px}
+/* ---------- 截图模式：只剩手机屏 ---------- */
+body.shot{background:var(--paper)}
+body.shot .bar,body.shot .desc{display:none}
+body.shot .stage{padding:0;display:block}
+body.shot .phone{border:0;border-radius:0;box-shadow:none;min-height:0;width:var(--pw,324px)}
+</style>
+</head>
+<body data-th="light" class="v-a">
+<div class="bar">
+  <h1>遮盖中文 · 遮盖态样式候选</h1>
+  <div class="sub">现在那个铺满的虚线空框是「现状」；A~D 是四个改法。点上面的按钮换版本；手机里每一行也能点（全盖 → 预览一行 → 完整释义 → 回全盖）。</div>
+  <div class="ctl">
+    <div class="tabs" id="tabs"></div>
+    <div class="opts">
+      <span>主题</span>
+      <span class="thdots" id="thdots"></span>
+      <span>屏宽</span>
+      <input type="range" id="pw" min="280" max="460" step="2" value="324">
+      <b id="pwv">324 px</b>
+      <span class="presets" id="presets"></span>
+    </div>
+  </div>
+  <div class="hint">拖屏宽滑块可以现场看 280~460 的自适应；四个主题都按主程序的取色做，挑的时候能直接对上手机里的样子。</div>
+</div>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="p-head"><span>全部单词</span><span class="q">?</span></div>
+    <div class="p-search">搜单词或中文释义（全库）</div>
+    <div class="p-filter">
+      <span class="lb">排序</span>
+      <button class="chip on">常考优先</button>
+      <button class="chip">字母顺序</button>
+      <span class="sp"></span>
+      <button class="chip cv on" id="cvBtn">遮盖中文</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="p-nav"><b>● 今日</b><span>☰ 全部单词</span><span>◔ 生词本</span><span>▥ 统计</span><span>⚙ 设置</span></div>
+  </div>
+</div>
+
+<div class="desc" id="desc"></div>
+
+<script>
+const DATA=[
+  {en:"government",ph:"/'gʌvənmənt/",pv:"n. 政府，内阁 · n. 政体，政治制度",fu:[["n.","政府，内阁；[经] 政府，政治"],["n.","政体，政治制度"],["adj.","政府的，官方的"]]},
+  {en:"system",ph:"/'sɪstəm/",pv:"n. 系统，体系 · n. 制度，方式",fu:[["n.","系统，体系；制度，方式"],["n.","分类原则；[计] 系统"],["n.","身体；宇宙，世界"]]},
+  {en:"develop",ph:"/dɪ'veləp/",pv:"v. 发展，开发 · v. 研制，形成",fu:[["v.","发展，开发；生长，进化"],["v.","研制，形成；阐明，展开"],["v.","显影；逐渐产生"]]},
+  {en:"important",ph:"/ɪm'pɔːtnt/",pv:"adj. 重要的 · adj. 有地位的",fu:[["adj.","重要的，重大的；紧要的"],["adj.","有地位的，显要的"],["adj.","大量的；自大的"]]},
+  {en:"language",ph:"/'læŋgwɪdʒ/",pv:"n. 语言 · n. 语言文字，措辞",fu:[["n.","语言；语言文字"],["n.","措辞，表达方式"],["n.","术语；[计] 语言"]]},
+  {en:"remember",ph:"/rɪ'membə(r)/",pv:"v. 记得，想起 · v. 记住，牢记",fu:[["v.","记得，想起；记住"],["v.","代…问好，代…致意"],["v.","纪念；给…小费"]]}
+];
+const EYE='<svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+const VERS=[
+  {k:"now",n:"现状 · 铺满空框"},
+  {k:"a",  n:"A · 小胶囊"},
+  {k:"b",  n:"B · 斜纹遮罩条"},
+  {k:"c",  n:"C · 骨架短线"},
+  {k:"d",  n:"D · 居中按钮"}
+];
+const THS=[{k:"light",n:"浅色",c:"#F7F1DF"},{k:"dark",n:"深色",c:"#161A21"},
+           {k:"navy",n:"海军蓝",c:"#122236"},{k:"ice",n:"冰蓝",c:"#EDF3FA"}];
+const DESC={
+  now:{h:"现状 · 铺满的虚线空框",b:"现在是把整个释义栏画成一个空的虚线大方框，324 宽的手机上量到 161×51 像素，跟整行一样高。一屏排下来像一排没填的表格，也看不出这里能点。",g:"（保留作对照，不建议继续用）",d:""},
+  a:{h:"A · 小胶囊",b:"不画大框了，只靠左放一枚窄窄的小胶囊「点看中文」，右边全部留白。",g:"最干净、最省地方，一眼知道这里能点；点开后跟预览态的胶囊是同一套语言。",d:"「被盖住」的感觉弱一些，更像一个普通按钮。"},
+  b:{h:"B · 斜纹遮罩条（已加长）",b:"换成一条斜纹遮罩，长度跟点开之后的释义一样，从释义栏左边一直盖到右边，右端一枚小眼睛，像整行字被贴住了。",g:"四个里最像「遮盖」；盖住的长度和揭开一样，点开时不会突然跳宽，也不会误认成加载中。只有 26px 高，不是原来那个整行高的大空框。",d:"铺满释义栏，比短条更显眼；屏特别窄时斜纹会略细。"},
+  c:{h:"C · 骨架短线",b:"三条长短不一的浅色短线，模拟被盖住的文字行，旁边一枚小眼睛，其余留白。",g:"最轻、最不抢眼，能暗示「这里本来有内容」。",d:"少数人会以为还在加载；遮盖的暗示比 B 弱。"},
+  d:{h:"D · 居中按钮",b:"整格一个框都不画，只在正中间放一枚「显示释义」小按钮，其余全留白。",g:"点哪儿最明确、最好按，绝不会误触；视觉上最安静。",d:"每行一枚按钮，词多了看着有点重复。"}
+};
+const LABEL=["遮盖中文","预览一行","全部释义"];
+let S={v:"a",th:"light",w:324,st:0,shot:false};
+const rowSt=DATA.map(()=>0);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function readHash(){
+  const h=location.hash.replace(/^#/,"");
+  h.split("&").forEach(kv=>{const i=kv.indexOf("=");if(i>0)S[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+  S.w=Math.max(280,Math.min(460,parseInt(S.w,10)||324));
+  S.st=Math.max(0,Math.min(2,parseInt(S.st,10)||0));
+  if(!VERS.some(v=>v.k===S.v))S.v="a";
+  if(!THS.some(t=>t.k===S.th))S.th="light";
+  S.shot=(S.shot===1||S.shot==="1"||S.shot===true);
+}
+function buildRows(){
+  $("#list").innerHTML=DATA.map((d,i)=>
+    '<div class="row" data-i="'+i+'">'
+      +'<div class="w"><div class="en">'+esc(d.en)+'</div><div class="ph">'+esc(d.ph)+'</div></div>'
+      +'<div class="m is-covered" data-i="'+i+'" title="点一下：全盖 → 预览一行 → 完整释义">'
+        +'<div class="cu">'
+          +'<span class="cu-now"></span>'
+          +'<span class="cu-a">'+EYE+'点看中文</span>'
+          +'<span class="cu-b"><i></i>'+EYE+'</span>'
+          +'<span class="cu-c"><span class="sk"><i></i><i></i><i></i></span>'+EYE+'</span>'
+          +'<span class="cu-d">'+EYE+'显示释义</span>'
+        +'</div>'
+        +'<div class="pv">'+esc(d.pv)+'</div>'
+        +'<div class="fu">'+d.fu.map(x=>'<div class="ln"><span class="pos">'+esc(x[0])+'</span>'+esc(x[1])+'</div>').join("")+'</div>'
+      +'</div>'
+      +'<button class="go" title="查看单词详情">›</button>'
+    +'</div>').join("");
+}
+function setRow(i,st){
+  const m=$('.m[data-i="'+i+'"]');
+  if(!m)return;
+  m.classList.remove("is-covered","is-preview","is-full");
+  m.classList.add(["is-covered","is-preview","is-full"][st]);
+  rowSt[i]=st;
+}
+function setAll(st){
+  S.st=st;DATA.forEach((_,i)=>setRow(i,st));
+  const b=$("#cvBtn");
+  b.textContent=LABEL[st];
+  b.classList.toggle("on",st===0);
+  b.classList.toggle("mid",st!==0);
+}
+function buildCtl(){
+  $("#tabs").innerHTML=VERS.map(v=>'<button data-v="'+v.k+'">'+v.n+'</button>').join("");
+  $("#thdots").innerHTML=THS.map(t=>'<i data-th="'+t.k+'" title="'+t.n+'" style="background:'+t.c+'"></i>').join("");
+  $("#presets").innerHTML=[280,324,360,412].map(w=>'<button data-w="'+w+'">'+w+'</button>').join("");
+}
+function renderDesc(){
+  const d=DESC[S.v];
+  $("#desc").innerHTML='<h2>'+d.h+'</h2><div>'+d.b+'</div>'
+    +(d.g?'<div><span class="gd">好处：</span>'+d.g+'</div>':"")
+    +(d.d?'<div><span class="bd">代价：</span>'+d.d+'</div>':"")
+    +'<div class="note">四个版本都只用比例和相对单位：行按百分比分栏、遮盖元素最宽不超过释义栏、字号随屏宽微调、按钮行宁可横向滚动也不换行。拖上面的屏宽滑块从 280 到 460，版式不会溢出、不会换行、不会错位。</div>';
+}
+function apply(){
+  document.body.className="v-"+S.v+(S.shot?" shot":"");
+  document.body.dataset.th=S.th;
+  document.documentElement.style.setProperty("--pw",S.w+"px");
+  $("#pw").value=S.w; $("#pwv").textContent=S.w+" px";
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.v));
+  $$("#thdots i").forEach(i=>i.classList.toggle("on",i.dataset.th===S.th));
+  $$("#presets button").forEach(b=>b.classList.toggle("on",+b.dataset.w===S.w));
+  setAll(S.st);
+  renderDesc();
+}
+function $$(s){return [].slice.call(document.querySelectorAll(s));}
+function set(o){
+  if(o.v!=null)S.v=o.v;
+  if(o.th!=null)S.th=o.th;
+  if(o.w!=null)S.w=Math.max(280,Math.min(460,+o.w||324));
+  if(o.st!=null)S.st=Math.max(0,Math.min(2,+o.st||0));
+  apply();
+  return {v:S.v,th:S.th,w:S.w,st:S.st};
+}
+window.__demoSet=set;
+readHash();buildCtl();buildRows();apply();
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)set({v:b.dataset.v});});
+$("#thdots").addEventListener("click",e=>{const i=e.target.closest("i[data-th]");if(i)set({th:i.dataset.th});});
+$("#presets").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(b)set({w:+b.dataset.w});});
+$("#pw").addEventListener("input",e=>set({w:+e.target.value}));
+$("#cvBtn").addEventListener("click",()=>setAll((S.st+1)%3));
+$("#list").addEventListener("click",e=>{
+  const m=e.target.closest(".m");if(!m)return;
+  const i=+m.dataset.i;setRow(i,(rowSt[i]+1)%3);
+});
+</script>
+</body>
+</html>

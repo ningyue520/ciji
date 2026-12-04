@@ -1,0 +1,1163 @@
+A->v|apply|reapply|v|再次申请|re-|ly
+N->v|assistant|assist|v|帮助|词根|ist
+A->n|advance|advancement|n|进步|-ment|ent
+A->n|achieve|achievement|n|成就|-ment|ent
+A->n|argue|argument|n|争论|-ment|ent
+A->n|announce|announcement|n|公告|-ment|ent
+A->n|approve|approval|n|批准|-al|al
+A->n|approve|disapproval|n|不赞成|dis-否定|al
+A->n|adjust|adjustment|n|调整|-ment|ent
+A->n|abandon|abandonment|n|放弃|-ment|ent
+A->n|accompany|accompaniment|n|伴奏|-ment|ent
+A->n|attach|attachment|n|附件|-ment|ent
+A->n|advertise|advertisement|n|广告|-ment|ent
+A->n|attain|attainment|n|成就|-ment|ent
+A->v|able|disable|v|使丧失能力|dis-否定|able
+A->n|amazing|amazement|n|惊异|同根|ent
+A->n|add|additive|n|添加剂|-itive|ive
+A->n|addition|additive|n|添加剂|同根|ive
+A->n|additional|additive|n|添加剂|同根|ive
+A->n|agree|agreement|n|同意|-ment|ent
+N->v|agree|disagree|v|不同意|dis-否定|ee
+A->n|annual|anniversary|n|周年纪念日|同根|ary
+N->v|administration|administer|v|管理, 料理, 执行|同根|er
+N->v|agreement|agree|v|同意, 赞成, 应允, 适合|词根|ee
+N->v|agreement|disagree|v|不同意|同根|ee
+A->v|application|apply|v|申请|同根|ly
+A->v|application|reapply|v|再次申请|同根|ly
+A->v|alive|outlive|v|比…活得长|同根|ive
+A->v|alive|relive|v|重温|同根|ive
+A->n|advanced|advancement|n|进步|同根|ent
+A->n|alcohol|alcoholic|n|酒鬼, 酒精中毒者|-ic|ic
+N->v|assistance|assist|v|帮助|词根|ist
+A->n|anniversary|annual|n|年刊, 年报|同根|al
+A->n|approval|disapproval|n|不赞成|dis-否定|al
+A->v|arrival|arrive|v|到达, 抵达|词根|ive
+A->n|Arab|Arabic|n|阿拉伯语|同根|ic
+A->n|arrive|arrival|n|到达|-al|al
+A->n|acknowledge|acknowledgement|n|承认|-ment|ent
+A->n|annually|annual|n|年刊, 年报|词根|al
+A->n|annually|anniversary|n|周年纪念日|同根|ary
+A->n|admission|dismissal|n|解雇|同根|al
+A->n|admission|missionary|n|传教士|同根|ary
+N->adj|accordance|accordant|adj|一致的|同根|ant
+A->v|applicable|apply|v|申请|同根|ly
+A->v|applicable|reapply|v|再次申请|同根|ly
+A->n|alternate|alternative|n|可供选择的事物|-ive|ive
+A->n|assess|assessment|n|评估|-ment|ent
+A->n|accomplish|accomplishment|n|成就|-ment|ent
+N->adj|accordingly|accordant|adj|一致的|同根|ant
+A->n|arrange|arrangement|n|安排|-ment|ent
+A->v|appealing|appeal|v|呼吁|词根|al
+A->n|adverse|adversary|n|对手|同根|ary
+N->adj|abundance|abundant|adj|丰富的, 充分的, 大量的|同根|ant
+A->n|antique|antiquary|n|古物收藏家|同根|ary
+A->n|accidental|accident|n|意外事件, 机遇, 事故, 次要方面|词根|ent
+N->adj|accord|accordant|adj|一致的|-ant|ant
+A->n|appoint|appointment|n|约会|-ment|ent
+A->v|accomplishment|accomplish|v|完成, 达到, 实现, 使完美|词根|ish
+A->n|assign|assignment|n|任务|-ment|ent
+A->v|applicant|apply|v|申请|同根|ly
+A->v|applicant|reapply|v|再次申请|同根|ly
+A->n|assemble|assembly|n|集会|-ly|ly
+A->n|adjustable|adjustment|n|调整|同根|ent
+A->n|announcer|announcement|n|公告|同根|ent
+A->n|adhere|adherent|n|追随者|-ent|ent
+A->n|amend|amendment|n|修正案|-ment|ent
+A->n|Arabian|Arabic|n|阿拉伯语|同根|ic
+A->v|appliance|apply|v|申请|词根|ly
+A->v|appliance|reapply|v|再次申请|同根|ly
+N->v|alteration|alter|v|改变|词根|er
+A->n|amends|amendment|n|修正案|同根|ent
+A->n|ascertain|ascertainment|n|查明|-ment|ent
+N->adj|abound|abundant|adj|丰富的|同根|ant
+N->adj|ascend|ascendant|adj|上升的|-ant|ant
+A->n|ascend|ascent|n|上升|同根|ent
+A->n|ascend|descent|n|降落, 家系, 侵袭, 血统|同根|ent
+N->v|agreeable|agree|v|同意, 赞成, 应允, 适合|词根|ee
+A->n|agreeable|agreement|n|同意|同根|ent
+N->v|agreeable|disagree|v|不同意|同根|ee
+A->n|agreeable|disagreement|n|分歧|同根|ent
+A->n|amaze|amazement|n|惊异|-ment|ent
+A->n|amuse|amusement|n|娱乐|-ment|ent
+A->n|arouse|arousal|n|唤起|-al|al
+A->v|astonishment|astonish|v|使惊讶|词根|ish
+A->n|appraise|appraisal|n|评价|-al|al
+A->n|astonish|astonishment|n|惊讶|-ment|ent
+N->v|administrate|administer|v|管理, 料理, 执行|同根|er
+A->n|benefit|beneficiary|n|受益人|同根|ary
+A->n|bound|boundary|n|边界|同根|ary
+A->n|better|betterment|n|改良|-ment|ent
+A->n|base|basement|n|地下室|-ment|ent
+A->n|box|boxful|n|一箱之量|-ful|ful
+A->n|basic|basement|n|地下室|同根|ent
+A->n|basis|basement|n|地下室|同根|ent
+A->n|bag|bagful|n|一袋之量|-ful|ful
+N->v|balance|counterbalance|v|抗衡|counter-否定|ance
+A->n|basically|basement|n|地下室|同根|ent
+A->n|bowl|bowlful|n|一碗之量|-ful|ful
+N->v|battery|batter|v|连续猛击|词根|er
+N->adj|bite|bitter|adj|苦的|同根|er
+N->v|bat|batter|v|连续击打|-er|er
+A->n|boxing|boxful|n|一箱之量|同根|ful
+A->n|beneficial|beneficiary|n|受益人|同根|ary
+A->n|basket|basketful|n|一篮之量|-ful|ful
+A->n|bucket|bucketful|n|一桶之量|-ful|ful
+A->n|bowling|bowlful|n|一碗之量|同根|ful
+A->n|bury|burial|n|埋葬|-al|al
+A->n|baggage|bagful|n|一袋之量|同根|ful
+N->adj|bitterness|bitter|adj|苦的, 痛苦的, 怀恨的|词根|er
+A->n|betray|betrayal|n|背叛|-al|al
+A->n|burglar|burglary|n|入室盗窃|-y|ary
+N->adj|bitterly|bitter|adj|苦的, 痛苦的, 怀恨的|词根|er
+A->n|bestow|bestowal|n|授予|-al|al
+A->n|baffle|bafflement|n|困惑|-ment|ent
+A->n|bewilder|bewilderment|n|困惑|-ment|ent
+A->n|conceal|concealment|n|隐藏|-ment|ent
+A->n|correspond|correspondent|n|通讯员|-ent|ent
+A->n|coincide|incident|n|事件|同根|ent
+A->n|commemorate|memorial|n|纪念碑|同根|al
+A->n|compose|component|n|零件|同根|ent
+A->n|criterion|critic|n|批评家, 鉴定家|同根|ic
+N->v|considerate|consider|v|考虑, 思考, 认为|词根|er
+N->v|considerate|reconsider|v|重新考虑|同根|er
+N->v|conqueror|conquer|v|克服, 征服, 战胜|词根|er
+A->n|confer|conferment|n|授予|-ment|ent
+N->v|counteract|counterbalance|v|抗衡|同根|ance
+A->v|contrived|contrive|v|发明, 设计, 图谋|词根|ive
+A->n|convene|convent|n|修道院|同根|ent
+A->n|confine|confinement|n|拘禁|-ment|ent
+A->n|confine|finish|n|完成, 结束, 末道漆, 磨光, 完美|同根|ish
+A->n|confine|refinement|n|优雅|同根|ent
+A->n|content|contentment|n|满足感|-ment|ent
+A->n|content|discontent|n|不满|dis-否定|ent
+A->n|comment|commentary|n|实况解说|同根|ary
+A->n|camp|encampment|n|营地|en-|ent
+A->n|command|commandment|n|戒律|-ment|ent
+N->adj|constant|inconstant|adj|易变的|in-否定|ant
+A->n|contain|containment|n|遏制|-ment|ent
+A->n|contain|content|n|含量|同根|ent
+A->n|case|casement|n|窗框|-ment|ent
+A->n|cup|cupful|n|一满杯|-ful|ful
+N->v|cover|recover|v|恢复|re-|er
+N->v|cover|discover|v|发现|dis-否定|er
+N->v|cover|uncover|v|揭露|un-否定|er
+A->n|currently|current|n|涌流, 趋势, 流|词根|ent
+A->n|century|percent|n|百分比|同根|ent
+A->n|committee|commitment|n|承诺|同根|ent
+N->v|conference|confer|v|授予, 带来|词根|er
+A->n|conference|conferment|n|授予|同根|ent
+N->v|consider|reconsider|v|重新考虑|re-|er
+A->n|commission|commitment|n|承诺|同根|ent
+A->n|commission|dismissal|n|解雇|同根|al
+A->n|commission|missionary|n|传教士|同根|ary
+A->n|crime|criminal|n|罪犯|同根|al
+A->n|cent|percent|n|百分比|同根|ent
+A->n|critical|critic|n|批评家, 鉴定家|词根|ic
+A->v|concept|conceive|v|构思, 认为|词根|ive
+N->v|coverage|discover|v|发现|同根|er
+N->v|coverage|recover|v|恢复|同根|er
+N->v|coverage|uncover|v|揭露|同根|er
+N->adj|careful|carefree|adj|无忧无虑的|同根|ee
+A->n|constitution|constituent|n|成分|同根|ent
+A->n|clinical|clinic|n|诊所, 临床教学|词根|ic
+A->n|commander|commandment|n|戒律|同根|ent
+A->n|convention|convent|n|修道院|词根|ent
+A->n|criticism|critic|n|批评家, 鉴定家|词根|ic
+N->v|consistent|consist|v|组成, 存在于, 一致|词根|ist
+A->n|capture|captive|n|俘虏|同根|ive
+A->n|currency|current|n|涌流, 趋势, 流|同根|ent
+A->v|consent|dissent|v|持异议|同根|ent
+A->n|commit|commitment|n|承诺|-ment|ent
+A->n|composition|component|n|零件|同根|ent
+A->n|courage|discouragement|n|灰心|dis-否定|ent
+A->n|courage|encouragement|n|鼓励|en-|ent
+N->v|consideration|consider|v|考虑, 思考, 认为|词根|er
+N->v|consideration|reconsider|v|重新考虑|同根|er
+N->v|considerable|consider|v|考虑, 思考, 认为|词根|er
+N->v|considerable|reconsider|v|重新考虑|同根|er
+A->n|conventional|convent|n|修道院|同根|ent
+N->v|consistently|consist|v|组成, 存在于, 一致|同根|ist
+A->n|commentary|comment|n|评论|同根|ent
+A->v|compliance|comply|v|顺从, 依从|词根|ly
+N->adj|compliance|compliant|adj|服从的|同根|ant
+N->adj|compliance|noncompliant|adj|不服从的|同根|ant
+A->n|corresponding|correspondent|n|通讯员|同根|ent
+N->adj|cognitive|cognizant|adj|察觉到的|同根|ant
+A->n|consensus|consent|n|同意, 许可|同根|ent
+N->adj|comply|compliant|adj|服从的|-ant|ant
+N->adj|comply|noncompliant|adj|不服从的|non-否定|ant
+A->n|container|containment|n|遏制|同根|ent
+A->n|container|content|n|含量|同根|ent
+A->n|continental|continent|n|大陆|词根|ent
+A->n|capitalism|capital|n|首都|词根|al
+A->n|composite|component|n|零件|同根|ent
+A->n|composer|component|n|零件|同根|ent
+A->n|constitute|constituent|n|成分|同根|ent
+A->n|correspondence|correspondent|n|通讯员|同根|ent
+N->v|conquest|conquer|v|克服, 征服, 战胜|同根|er
+A->v|conception|conceive|v|构思, 认为|词根|ive
+A->n|clergy|cleric|n|教士|同根|ic
+A->n|counterpart|apartment|n|公寓|同根|ent
+N->v|counterpart|counterbalance|v|抗衡|同根|ance
+A->n|criticize|critic|n|批评家, 鉴定家|词根|ic
+N->adj|careless|carefree|adj|无忧无虑的|同根|ee
+N->v|chant|enchant|v|施魔法, 使入迷|en-|ant
+N->v|cheerful|cheer|v|欢呼|词根|er
+A->n|commence|commencement|n|毕业典礼|-ment|ent
+A->n|courageous|discouragement|n|灰心|同根|ent
+A->n|courageous|encouragement|n|鼓励|同根|ent
+A->n|document|documentary|n|纪录片|同根|ary
+N->v|discover|rediscover|v|重新发现|re-|er
+N->v|discover|recover|v|恢复|同根|er
+N->v|discover|uncover|v|揭露|同根|er
+A->n|decrease|increment|n|增量|同根|ent
+A->v|dial|redial|v|重拨|re-|al
+A->n|dismiss|dismissal|n|解雇|-al|al
+N->v|different|differ|v|不同于|词根|er
+N->adj|door|outdoor|adj|户外的|out-|or
+N->v|difference|differ|v|不同于|词根|er
+N->adj|distance|distant|adj|遥远的|同根|ant
+N->adj|distance|equidistant|adj|等距的|同根|ant
+N->v|dangerous|endanger|v|危及|同根|er
+A->n|develop|development|n|发展|-ment|ent
+N->v|danger|endanger|v|危及|en-|er
+N->v|delivery|deliver|v|递送|词根|er
+N->v|delivery|redeliver|v|再递送|同根|er
+N->v|deliver|redeliver|v|再递送|re-|er
+N->v|discovery|discover|v|发现|词根|er
+N->v|discovery|recover|v|恢复|同根|er
+N->v|discovery|rediscover|v|重新发现|同根|er
+N->v|discovery|uncover|v|揭露|同根|er
+A->n|decent|percent|n|百分比|同根|ent
+A->n|deny|denial|n|否认|-al|al
+A->n|define|finish|n|完成, 结束, 末道漆, 磨光, 完美|同根|ish
+A->n|define|refinement|n|优雅|同根|ent
+N->v|disorder|reorder|v|重新排序|同根|er
+A->n|documentary|document|n|文件|同根|ent
+A->n|devil|devilment|n|恶作剧|-ment|ent
+A->v|disabled|disable|v|使残废|词根|able
+A->n|disabled|disablement|n|残废|同根|ent
+N->adj|dominant|predominant|adj|占主导的|pre-|ant
+A->n|departure|department|n|部门, 系, 机关|同根|ent
+A->v|disability|disable|v|使残废|词根|able
+A->n|disability|disablement|n|残废|同根|ent
+A->n|dish|dishful|n|一盘|-ful|ful
+A->n|depend|dependent|n|依赖他人者|-ent|ent
+N->adj|distant|equidistant|adj|等距的|同根|ant
+N->v|disagree|agree|v|同意, 赞成, 应允, 适合|词根|ee
+A->n|disagree|disagreement|n|分歧|-ment|ent
+A->n|disagree|agreement|n|同意|同根|ent
+A->n|detection|detective|n|侦探|同根|ive
+A->n|detect|detective|n|侦探|-ive|ive
+A->n|dignity|dignitary|n|显要人物|同根|ary
+N->adj|dignity|indignant|adj|愤怒的, 愤慨的|同根|ant
+A->n|disappointment|appointment|n|约会|词根|ent
+N->adj|dominate|dominant|adj|占优势的, 支配的|同根|ant
+A->n|decree|decretal|n|教令|同根|al
+A->n|distribute|tributary|n|支流|同根|ary
+A->n|detector|detective|n|侦探|同根|ive
+A->n|deploy|deployment|n|部署|-ment|ent
+A->n|depart|department|n|部门, 系, 机关|-ment|ent
+A->n|depart|apartment|n|公寓|同根|ent
+A->n|disappoint|disappointment|n|失望|-ment|ent
+A->n|disappoint|appointment|n|约会|同根|ent
+A->n|dictator|dictionary|n|字典, 词典|同根|ary
+N->v|disagreement|agree|v|同意, 赞成, 应允, 适合|词根|ee
+A->n|disagreement|agreement|n|同意|词根|ent
+N->v|disagreement|disagree|v|不同意|词根|ee
+A->n|displacement|placement|n|安置|词根|ent
+A->n|displacement|replacement|n|替换|同根|ent
+N->v|differentiate|differ|v|不一致, 不同|同根|er
+A->n|dictate|dictionary|n|字典, 词典|同根|ary
+N->adj|dorm|dormant|adj|休眠的|-ant|ant
+A->n|discourage|discouragement|n|灰心|-ment|ent
+A->n|discourage|encouragement|n|鼓励|同根|ent
+A->n|dispose|disposal|n|丢掉, 处理, 排列, 销毁, 布置|-al|al
+A->n|disable|disablement|n|残废|-ment|ent
+A->n|disable|enablement|n|赋能|同根|ent
+N->v|deposition|reposition|v|重置|同根|tion
+A->n|derive|derivative|n|派生词|-ative|ive
+N->adj|descend|ascendant|adj|上升的|同根|ant
+A->n|descend|ascent|n|上升|同根|ent
+A->n|descend|descent|n|降落, 家系, 侵袭, 血统|同根|ent
+A->n|disposition|disposal|n|处理|同根|al
+N->adj|defy|defiant|adj|挑衅的|-ant|ant
+A->v|deceptive|deceive|v|欺骗, 行骗|同根|ive
+A->n|descendant|descent|n|降落, 家系, 侵袭, 血统|同根|ent
+A->n|disperse|dispersal|n|分散|-al|al
+N->adj|discrepancy|discrepant|adj|有差异的|同根|ant
+A->n|degrade|gradient|n|坡度|同根|ent
+A->n|disapproval|approval|n|批准|词根|al
+A->v|deceit|deceive|v|欺骗, 行骗|同根|ive
+A->n|discern|discernment|n|洞察力|-ment|ent
+A->n|disillusioned|disillusionment|n|幻灭|同根|ent
+A->n|disapprove|disapproval|n|不赞成|-al|al
+A->n|disapprove|approval|n|批准|同根|al
+N->adj|dormitory|dormant|adj|休眠的|同根|ant
+A->v|derivation|derive|v|得自|词根|ive
+A->n|derivation|derivative|n|派生词|同根|ive
+A->n|dazzle|dazzlement|n|炫目|-ment|ent
+A->n|detach|detachment|n|分离|-ment|ent
+A->n|detach|attachment|n|附件|同根|ent
+A->n|displace|displacement|n|换置, 移位, 移动, 取代|-ment|ent
+A->n|displace|placement|n|安置|同根|ent
+A->n|displace|replacement|n|替换|同根|ent
+A->n|decompose|component|n|零件|同根|ent
+A->n|discontented|content|n|满足|词根|ent
+A->n|discontented|discontent|n|不满|词根|ent
+A->n|disillusion|disillusionment|n|幻灭|-ment|ent
+A->v|disorient|orient|v|定向|词根|ent
+A->v|disorient|reorient|v|重新定位|同根|ent
+N->v|engineer|reengineer|v|再造|re-|er
+N->v|entrance|enter|v|进入|同根|er
+N->v|entrance|reenter|v|重新进入|同根|er
+A->n|employ|employment|n|雇佣|-ment|ent
+A->n|employ|unemployment|n|失业|un-否定|ent
+A->n|enlarge|enlargement|n|放大|-ment|ent
+N->adv|ever|forever|adv|永远|同根|er
+N->adv|ever|however|adv|然而|同根|er
+A->n|enjoy|enjoyment|n|乐趣|-ment|ent
+N->adj|expect|expectant|adj|期待的|-ant|ant
+N->v|enter|reenter|v|重新进入|re-|er
+A->n|edition|editorial|n|社论|同根|al
+N->v|engineering|reengineer|v|再造|同根|er
+N->v|exist|coexist|v|共存|co-|ist
+A->n|environmental|environment|n|环境, 外界, 围绕|词根|ent
+N->v|entry|enter|v|进入, 参加, 开始, 输入, 回车|同根|er
+A->n|editor|editorial|n|社论|-al|al
+A->n|employment|unemployment|n|失业|un-否定|ent
+A->n|excuse|excusal|n|原谅|-al|al
+N->adj|error|errant|adj|迷途的|同根|ant
+N->v|existence|coexist|v|共存|同根|ist
+A->n|exciting|excitement|n|兴奋|同根|ent
+A->n|employee|employment|n|雇佣|同根|ent
+A->n|employee|unemployment|n|失业|同根|ent
+A->n|extensive|extent|n|范围, 程度, 区域|同根|ent
+A->n|establish|establishment|n|建立|-ment|ent
+A->v|establish|reestablish|v|重建|re-|ish
+A->v|establish|disestablish|v|废除|dis-否定|ish
+A->n|encourage|encouragement|n|鼓励|-ment|ent
+A->n|encourage|discouragement|n|灰心|同根|ent
+A->n|ear|earful|n|训斥|-ful|ful
+A->n|efficient|coefficient|n|系数|co-|ent
+A->v|establishment|establish|v|建立, 确立, 制定|词根|ish
+A->n|establishment|reestablishment|n|重建|re-|ent
+A->v|establishment|disestablish|v|废除|同根|ish
+A->v|establishment|reestablish|v|重建|同根|ish
+A->n|evolution|evolvement|n|发展|同根|ent
+A->n|engage|engagement|n|约定|-ment|ent
+A->n|extend|extent|n|范围, 程度, 区域|同根|ent
+A->n|elementary|element|n|元件, 元素, 要素|同根|ent
+A->n|engagement|disengagement|n|脱离|dis-否定|ent
+A->n|edit|editorial|n|社论|同根|al
+A->n|enable|enablement|n|赋能|-ment|ent
+A->v|enable|disable|v|使丧失能力|同根|able
+A->n|execution|executive|n|执行部门, 执行委员会, 执行者, …|同根|ive
+A->n|experimental|experiment|n|实验|词根|ent
+N->v|encounter|reencounter|v|再相遇|re-|er
+N->adj|export|important|adj|重要的|同根|ant
+A->n|employer|employment|n|雇佣|同根|ent
+A->n|employer|unemployment|n|失业|同根|ent
+A->n|ethical|ethic|n|伦理|词根|ic
+A->n|enhance|enhancement|n|增强|-ment|ent
+A->n|essence|essential|n|要素, 要点, 本质|同根|al
+N->adj|expectation|expectant|adj|期待的|同根|ant
+A->n|enforce|enforcement|n|执行|-ment|ent
+N->adj|elegant|inelegant|adj|不雅的|in-否定|ant
+A->n|execute|executive|n|执行部门, 执行委员会, 执行者, …|-ive|ive
+A->n|enjoyable|enjoyment|n|乐趣|同根|ent
+A->n|exterior|external|n|外部, 外面|同根|al
+A->n|envelope|envelopment|n|包封|-ment|ent
+A->n|entertain|entertainment|n|娱乐, 款待, 娱乐表演|-ment|ent
+A->n|evolutionary|evolvement|n|发展|同根|ent
+A->n|eclipse|ecliptic|n|黄道|同根|ic
+A->n|epidemic|pandemic|n|大流行|同根|ic
+A->n|evolve|evolvement|n|发展|-ment|ent
+A->n|encouragement|discouragement|n|灰心|同根|ent
+A->v|extinction|extinguish|v|熄灭|同根|ish
+A->n|emission|emissary|n|使者|同根|ary
+A->v|extinct|extinguish|v|扑灭|同根|ish
+A->n|equip|equipment|n|装备, 设备, 才能|-ment|ent
+A->n|experimentation|experiment|n|实验|词根|ent
+A->n|enroll|enrollment|n|注册|-ment|ent
+A->n|embarrass|embarrassment|n|尴尬|-ment|ent
+A->n|embark|embarkment|n|登船|-ment|ent
+A->n|extravagant|vagary|n|奇想|同根|ary
+A->n|elemental|element|n|元件, 元素, 要素|词根|ent
+A->n|enlist|enlistment|n|入伍|-ment|ent
+N->v|enlist|reenlist|v|再次入伍|re-|ist
+A->n|enrich|enrichment|n|丰富|-ment|ent
+A->n|excite|excitement|n|刺激, 兴奋|-ment|ent
+N->v|embroidery|embroider|v|刺绣|词根|er
+A->n|endanger|endangerment|n|危害|-ment|ent
+A->n|enlighten|enlightenment|n|启蒙|-ment|ent
+N->adj|erroneous|errant|adj|迷途的|同根|ant
+A->n|entail|entailment|n|蕴含|-ment|ent
+A->n|equate|equivalent|n|同等物, 等价物, 相等物|同根|ent
+A->n|embody|embodiment|n|体现|-ment|ent
+N->adj|errand|errant|adj|游荡的|同根|ant
+A->n|extinguish|extinguishment|n|消灭|-ment|ent
+A->n|experimentally|experiment|n|实验|词根|ent
+A->n|embed|embedment|n|埋入|-ment|ent
+A->n|entitle|entitlement|n|权利|-ment|ent
+A->n|envisage|envisagement|n|展望|-ment|ent
+A->n|enchant|enchantment|n|魅力|-ment|ent
+N->v|enchant|disenchant|v|使清醒|dis-否定|ant
+A->n|endow|endowment|n|捐赠|-ment|ent
+A->n|equipe|equipment|n|装备|-ment|ent
+A->n|force|enforcement|n|执行|en-|ent
+A->n|fan|fanatic|n|狂热者|同根|ic
+A->n|fresh|refreshment|n|茶点|re-|ent
+N->v|finance|refinance|v|再融资|re-|ance
+A->n|familiar|family|n|家庭, 家人, 族|同根|ly
+A->n|fundamental|fundament|n|基础|词根|ent
+A->n|fist|fistful|n|一把|-ful|ful
+N->v|flee|reflee|v|再逃|re-|ee
+N->adj|free|unfree|adj|不自由的|un-否定|ee
+A->n|full|fulfilment|n|实现|同根|ent
+N->adj|far|farther|adj|更远的|同根|er
+N->adj|further|farther|adj|更远的|同根|er
+A->n|final|semifinal|n|半决赛|semi-|al
+A->n|fine|finish|n|完成, 结束, 末道漆, 磨光, 完美|-ish|ish
+A->n|fine|refinement|n|优雅|re-|ent
+A->n|finally|final|n|期末考试, 结局, 决赛|词根|al
+A->n|finally|finish|n|完成, 结束, 末道漆, 磨光, 完美|同根|ish
+A->n|finally|refinement|n|优雅|同根|ent
+A->n|finally|semifinal|n|半决赛|同根|al
+N->v|financial|refinance|v|再融资|同根|ance
+A->v|finish|refinish|v|重新抛光|re-|ish
+A->n|finish|refinement|n|优雅|同根|ent
+A->v|fish|overfish|v|过度捕捞|over-|ish
+N->adj|freedom|unfree|adj|不自由的|同根|ee
+A->v|fly|outfly|v|超越|out-|ly
+A->n|factor|factorial|n|阶乘|-al|al
+N->adj|fruit|fruity|adj|果味的|-y|ity
+A->v|flower|flourish|v|繁荣, 茂盛, 活跃, 手舞足蹈|同根|ish
+A->n|foster|foster-parent|n|养父母|复合|ent
+A->v|furniture|furnish|v|布置|同根|ish
+A->v|furniture|refurnish|v|重新布置|同根|ish
+A->v|forgive|misgive|v|疑虑|同根|ive
+N->adj|formerly|former|adj|从前的, 前者的|词根|er
+N->adj|furthermore|further|adj|更远的, 此外的, 更多的|同根|er
+N->adj|freely|unfree|adj|不自由的|同根|ee
+A->n|fraction|fragment|n|碎片|同根|ent
+A->n|fragile|fragment|n|碎片|同根|ent
+A->n|fulfill|fulfillment|n|实现|-ment|ent
+A->n|fulfill|fulfilment|n|履行|同根|ent
+N->adj|farther|further|adj|进一步的|同根|er
+N->adj|foremost|former|adj|从前的, 前者的|同根|er
+A->v|furnished|furnish|v|布置|词根|ish
+A->v|furnished|refurnish|v|重新布置|同根|ish
+A->v|famine|famish|v|使挨饿|同根|ish
+A->n|fulfil|fulfillment|n|实现|-ment|ent
+A->n|fulfil|fulfilment|n|履行|-ment|ent
+A->n|finely|finish|n|完成, 结束, 末道漆, 磨光, 完美|同根|ish
+A->n|finely|refinement|n|优雅|同根|ent
+N->adj|fore|former|adj|从前的, 前者的|同根|er
+A->n|fabrication|fabric|n|织物, 布, 结构, 构造, 建筑物|词根|ic
+N->v|foreseeable|foresee|v|预见|词根|ee
+N->adj|fruitful|fruity|adj|果味的|词根|ity
+A->v|fishery|overfish|v|过度捕捞|同根|ish
+N->adj|fragrant|flagrant|adj|公然的|同根|ant
+A->n|flask|flaskful|n|一瓶|-ful|ful
+N->v|foresee|oversee|v|监督|同根|ee
+A->v|furnish|refurnish|v|重新布置|re-|ish
+N->v|flutter|flitter|v|轻快地飞|同根|er
+N->adj|fluctuate|fluctuant|adj|波动的|同根|ant
+A->n|fabricate|fabric|n|织物, 布, 结构, 构造, 建筑物|词根|ic
+N->adj|fluctuation|fluctuant|adj|波动的|同根|ant
+A->n|freshen|refreshment|n|茶点|同根|ent
+A->n|garage|garageful|n|一车库|-ful|ful
+N->v|gather|regather|v|再聚集|re-|er
+N->adv|gather|together|adv|一起, 共同, 彼此|同根|er
+A->v|give|forgive|v|原谅|同根|ive
+A->n|government|self-government|n|自治|复合|ent
+A->n|government|misgovernment|n|恶政|mis-否定|ent
+A->n|grade|gradient|n|坡度|同根|ent
+A->n|governor|self-government|n|自治|复合|ent
+A->n|governor|government|n|政府, 内阁|同根|ent
+A->n|governor|misgovernment|n|恶政|同根|ent
+A->n|golden|goldfish|n|金鱼|同根|ish
+N->v|grant|regrant|v|再授予|re-|ant
+N->v|gender|engender|v|产生|en-|er
+N->v|gathering|gather|v|聚集|词根|er
+N->v|gathering|regather|v|再聚集|同根|er
+A->n|grandfather|grandparent|n|祖父母|同根|ent
+A->n|grandmother|grandparent|n|祖父母|同根|ent
+A->n|graduation|gradient|n|坡度|同根|ent
+N->v|glow|glower|v|怒视|-er|er
+A->n|gardening|gardenful|n|满园|同根|ful
+A->n|govern|government|n|政府, 内阁|-ment|ent
+A->n|garment|undergarment|n|内衣|under-|ent
+A->v|garment|garnish|v|装饰|同根|ish
+A->n|gardener|gardenful|n|满园|同根|ful
+A->n|gradient|ingredient|n|成分, 因素|同根|ent
+A->n|handle|handful|n|一把|-ful|ful
+A->n|host|hospital|n|医院|同根|al
+A->n|house|houseful|n|满屋|-ful|ful
+N->adv|however|howsoever|adv|无论如何|同根|er
+A->n|hand|handful|n|一把|-ful|ful
+A->n|housing|houseful|n|满屋|同根|ful
+N->v|headquarters|headquarter|v|设总部|词根|er
+A->n|handy|handful|n|一把|-ful|ful
+A->n|hospitality|hospital|n|医院|词根|al
+A->n|hut|hutment|n|临时营房|-ment|ent
+N->adj|hesitate|hesitant|adj|迟疑的|同根|ant
+N->v|harness|reharness|v|重新套上|re-|ness
+N->v|harness|unharness|v|解开马具|un-否定|ness
+A->n|hymn|hymnal|n|赞美诗集|-al|al
+A->n|harass|harassment|n|困扰, 烦扰, 烦恼|-ment|ent
+A->n|hamper|hamperful|n|满篮|-ful|ful
+N->adv|hitherto|hither|adv|到这里|同根|er
+N->adv|hitherto|thither|adv|到那里|同根|er
+N->v|hoist|rehoist|v|再升起|re-|ist
+N->adj|hindrance|hinder|adj|后面的|同根|er
+A->n|increase|increment|n|增量|同根|ent
+A->n|independent|dependent|n|依赖他人者|词根|ent
+A->n|improve|improvement|n|改进|-ment|ent
+A->n|initial|initiative|n|主动性|同根|ive
+N->adj|import|important|adj|重要的|-ant|ant
+A->n|inspect|perspective|n|远景, 透视感, (观察问题的)视角…|同根|ive
+N->adj|important|unimportant|adj|不重要的|un-否定|ant
+A->n|idea|ideal|n|理想|同根|al
+A->n|internet|netful|n|一网|同根|ful
+A->n|investment|reinvestment|n|再投资|re-|ent
+A->n|investment|disinvestment|n|撤资|dis-否定|ent
+A->n|internal|external|n|外部, 外面|同根|al
+A->n|Italian|Italy|n|意大利|同根|ly
+N->adj|importance|important|adj|重要的|同根|ant
+N->adj|importance|unimportant|adj|不重要的|同根|ant
+A->n|improvement|self-improvement|n|自我提升|复合|ent
+A->n|initially|initiative|n|主动性|同根|ive
+A->n|ignore|ignorement|n|忽视|-ment|ent
+N->adj|ignore|ignorant|adj|无知的|-ant|ant
+A->n|increasingly|increment|n|增量|同根|ent
+A->n|intention|intent|n|意图|词根|ent
+A->n|invest|investment|n|投资|-ment|ent
+A->n|involve|involvement|n|参与|-ment|ent
+N->v|implement|reimplement|v|重新实施|re-|ment
+A->v|implement|reimplement|v|重新实施|re-|ent
+N->v|insight|sightsee|v|观光|同根|ee
+A->n|installation|installment|n|分期付款|同根|ent
+A->n|install|installment|n|分期付款|-ment|ent
+A->n|inventory|invent|n|发明|同根|ent
+N->adj|indoor|indoor-outdoor|adj|室内外的|复合|or
+N->adj|indoor|outdoor|adj|户外的|同根|or
+A->n|ignorant|ignorement|n|忽视|同根|ent
+N->adj|ignorance|ignorant|adj|无知的|同根|ant
+A->n|ignorance|ignorement|n|忽视|同根|ent
+N->adj|ignorance|unignorant|adj|非无知的|同根|ant
+A->n|intermediate|intermediary|n|中介|同根|ary
+A->v|invention|invent|v|发明|词根|ent
+A->v|invention|coinvent|v|共同发明|同根|ent
+A->v|invention|reinvent|v|重新发明|同根|ent
+N->v|insist|reinsist|v|再坚持|re-|ist
+A->n|instrumental|instrument|n|工具, 手段, 仪器|词根|ent
+A->n|incentive|disincentive|n|抑制因素|dis-否定|ive
+N->adj|inferior|superior|adj|上级的|同根|or
+A->n|immortal|mortuary|n|太平间|同根|ary
+A->n|ideally|ideal|n|理想, 典范, 观念, 思想, 最后…|词根|al
+A->n|ingredient|gradient|n|梯度|同根|ent
+A->n|initiate|initiative|n|主动性|-ive|ive
+A->n|integrate|integral|n|整体, 积分, 整数|同根|al
+A->n|intentional|intent|n|意图|同根|ent
+A->n|induction|inducement|n|诱因|同根|ent
+A->n|intern|internment|n|拘留|-ment|ent
+A->n|incidence|incident|n|事件|同根|ent
+N->adj|indoors|indoor|adj|户内的, 室内的|词根|or
+N->adj|indoors|indoor-outdoor|adj|室内外的|复合|or
+N->adj|indoors|outdoor|adj|户外的|同根|or
+A->v|inventor|invent|v|发明|词根|ent
+A->v|inventor|coinvent|v|共同发明|同根|ent
+A->v|inventor|reinvent|v|重新发明|同根|ent
+N->adj|improper|proper|adj|适当的|词根|er
+A->v|invent|coinvent|v|共同发明|co-|ent
+A->v|invent|reinvent|v|重新发明|re-|ent
+A->v|invent|prevent|v|预防, 防止, 阻止, 妨碍|同根|ent
+A->v|implication|imply|v|暗示, 意味|同根|ly
+A->n|induce|inducement|n|诱因|-ment|ent
+N->adj|insignificant|significant|adj|重要的|词根|ant
+A->n|incidentally|incident|n|事件|词根|ent
+A->n|intellect|intellectual|n|有知识者, 知识分子, 凭理智做事者|-ual|al
+A->n|inefficient|coefficient|n|系数|同根|ent
+A->v|implicit|imply|v|暗示, 意味|同根|ly
+N->v|indifferent|differ|v|不同于|词根|er
+N->adj|invariably|invariant|adj|不变的|同根|ant
+A->n|illuminate|luminary|n|发光体|同根|ary
+N->v|inference|infer|v|推断|词根|er
+A->n|idealism|ideal|n|理想|词根|al
+A->n|impart|impartment|n|给予|-ment|ent
+N->adj|indignation|indignant|adj|愤怒的|同根|ant
+N->v|insistent|insist|v|坚持, 坚决主张, 强调|词根|ist
+N->v|insistent|reinsist|v|再坚持|同根|ist
+A->n|innumerable|numeral|n|数字|同根|al
+N->adj|inferiority|inferior|adj|次等的, 较差的, 下方的, 下级的|词根|or
+N->adj|inferiority|superior|adj|上级的|同根|or
+A->n|impair|impairment|n|损害|-ment|ent
+A->n|imprison|imprisonment|n|监禁|-ment|ent
+A->n|intonation|intonement|n|吟唱|同根|ent
+A->n|instrumentalist|instrument|n|工具, 手段, 仪器|同根|ent
+N->adj|invariable|invariant|adj|不变的|同根|ant
+A->n|impoverish|impoverishment|n|贫穷|-ment|ent
+A->n|judge|judgement|n|判断|-ment|ent
+A->n|judge|judgment|n|判断|-ment|ent
+A->n|judge|judiciary|n|司法系统|同根|ary
+A->n|jar|jarful|n|一罐|-ful|ful
+A->n|July|mid-July|n|七月中旬|复合|ly
+A->n|journalist|journal|n|日记, 杂志, 日报|词根|al
+A->n|judicial|judgment|n|判断|异写|ent
+A->n|judicial|judgement|n|判断|同根|ent
+A->n|judicial|judiciary|n|司法系统|同根|ary
+N->adj|jerk|jerkwater|adj|偏僻的|复合|er
+A->n|judgement|judgment|n|判断|异写|ent
+A->n|judgement|misjudgement|n|误判|mis-否定|ent
+A->n|judgement|judiciary|n|司法系统|同根|ary
+A->n|jeep|jeepful|n|一吉普车|-ful|ful
+A->n|jug|jugful|n|一壶|-ful|ful
+A->n|kettle|kettleful|n|一壶|-ful|ful
+A->v|living|outlive|v|比…活得长|同根|ive
+A->v|living|relive|v|重温|同根|ive
+N->v|list|enlist|v|征募, 参与, 谋取|en-|ist
+N->v|list|relist|v|重新列出|re-|ist
+A->n|lap|lapful|n|满膝|-ful|ful
+A->n|lantern|lanternfish|n|灯笼鱼|复合|ish
+A->n|lantern|lanternfly|n|蜡蝉|复合|ly
+A->n|lot|allotment|n|分配|同根|ent
+A->v|live|outlive|v|比…活得长|out-|ive
+A->v|live|relive|v|重温|re-|ive
+N->adj|later|latter|adj|后者的|同根|er
+A->n|large|enlargement|n|放大|en-|ent
+N->adv|late|later|adv|以后, 随后|-er|er
+N->adj|low|lower|adj|低的, 下级的, 下层的|-er|er
+N->adj|latest|later|adj|后来的|同根|er
+A->n|largely|enlargement|n|放大|同根|ent
+N->adv|latter|later|adv|以后, 随后|同根|er
+N->adv|lately|later|adv|以后, 随后|同根|er
+N->adj|lately|latter|adj|后者的|同根|er
+N->adj|layer|multilayer|adj|多层的|multi-|er
+N->adj|luxury|luxuriant|adj|繁茂的|-ant|ant
+A->n|logical|logic|n|逻辑, 逻辑学, 推理的方法, 推理…|词根|ic
+A->n|lung|lungful|n|一肺|-ful|ful
+A->n|lodge|lodgement|n|立足点|-ment|ent
+N->v|laundry|launder|v|洗涤|同根|er
+A->n|lottery|allotment|n|分配|同根|ent
+A->v|lively|outlive|v|比…活得长|同根|ive
+A->v|lively|relive|v|重温|同根|ive
+A->n|logistics|logic|n|逻辑, 逻辑学, 推理的方法, 推理…|同根|ic
+N->adj|limb|limber|adj|柔软的|-er|er
+A->n|lure|allurement|n|诱惑|同根|ent
+A->n|librarian|library|n|图书馆, 藏书, 库|词根|ary
+N->adj|luxurious|luxuriant|adj|繁茂的|同根|ant
+A->n|locomotive|motive|n|动机|同根|ive
+N->adj|longing|longing-for|adj|渴望的|复合|or
+A->n|lodging|lodgement|n|立足点|同根|ent
+N->adj|lessen|lesser|adj|较小的|同根|er
+N->adv|latent|later|adv|后来|同根|er
+A->n|luminous|luminary|n|发光体|同根|ary
+A->n|lorry|lorryful|n|满卡车|-ful|ful
+A->v|lamentation|lament|v|哀悼|词根|ent
+A->n|medical|medic|n|军医|词根|ic
+A->n|medical|paramedic|n|护理人员|同根|ic
+A->n|metal|nonmetal|n|非金属|non-否定|al
+A->n|metal|semi-metal|n|半金属|同根|al
+N->adj|minimum|minor|adj|较小的|同根|or
+A->n|measure|measurement|n|测量|-ment|ent
+A->n|manage|management|n|管理|-ment|ent
+A->n|motor|locomotive|n|火车头, 机车|同根|ive
+A->n|musical|music|n|音乐|词根|ic
+N->v|memorial|remember|v|记得, 回忆起, 记住, 铭记, 纪…|同根|er
+N->adj|minority|minor|adj|较小的|词根|or
+A->v|minus|diminish|v|减少|同根|ish
+N->adj|minus|minor|adj|较小的|同根|or
+A->n|matter|material|n|材料|同根|al
+A->n|move|movement|n|运动|-ment|ent
+A->n|move|removal|n|移除|re-|al
+N->adj|morning|morning-after|adj|事后的|复合|er
+N->adj|military|militant|adj|好战的|同根|ant
+N->v|member|disremember|v|忘记|同根|er
+A->n|member|memorial|n|纪念碑|同根|al
+A->n|management|self-management|n|自我管理|复合|ent
+A->n|management|mismanagement|n|管理不善|mis-否定|ent
+A->n|manager|self-management|n|自我管理|复合|ent
+A->n|manager|management|n|管理|同根|ent
+A->n|manager|mismanagement|n|管理不善|同根|ent
+A->n|movement|removal|n|移除|同根|al
+N->adj|majority|major|adj|主要的|词根|or
+A->v|multiple|multiply|v|乘|-ly|ly
+A->n|mission|dismissal|n|解雇|同根|al
+A->n|mission|missionary|n|传教士|同根|ary
+A->n|mouth|mouthful|n|一口|-ful|ful
+A->n|memory|memorial|n|纪念碑|-al|al
+N->v|memory|remember|v|记得, 回忆起, 记住, 铭记, 纪…|同根|er
+N->v|ministry|administer|v|管理|同根|er
+A->n|motion|motive|n|动机|同根|ive
+N->v|membership|disremember|v|忘记|同根|er
+A->n|membership|memorial|n|纪念碑|同根|al
+A->n|mystery|mystic|n|神秘主义者|同根|ic
+A->n|mechanical|mechanic|n|技工|词根|ic
+A->n|mechanism|mechanic|n|机械工, 技工|同根|ic
+A->n|motivation|motive|n|动机|词根|ive
+A->n|mysterious|mystic|n|神秘主义者|同根|ic
+A->n|mathematics|mathematic|n|数学的|词根|ic
+A->n|mechanics|mechanic|n|技工|词根|ic
+N->adj|minimal|minor|adj|较小的|同根|or
+A->n|momentum|moment|n|片刻, 瞬间, 重要, 阶段, 力矩|同根|ent
+N->adj|majesty|major|adj|主要的|同根|or
+A->n|mathematical|mathematic|n|数学的|词根|ic
+A->n|musician|music|n|音乐|词根|ic
+A->n|motive|locomotive|n|火车头, 机车|同根|ive
+A->n|mortality|immortal|n|不朽人物, 神仙|同根|al
+A->n|mortality|mortuary|n|太平间|同根|ary
+A->n|mortal|immortal|n|不朽人物, 神仙|im-否定|al
+A->n|mortal|mortuary|n|太平间|同根|ary
+A->n|merry|merriment|n|欢乐|-ment|ent
+A->n|missionary|dismissal|n|解雇|同根|al
+A->n|metallic|metal|n|金属|词根|al
+A->n|metallic|nonmetal|n|非金属|同根|al
+A->n|metallic|semi-metal|n|半金属|同根|al
+A->n|memo|memorial|n|纪念物|同根|al
+N->v|microwave|waver|v|摇摆|同根|er
+N->adj|minimize|minor|adj|较小的|同根|or
+A->n|maths|mathematic|n|数学的|同根|ic
+A->n|mug|mugful|n|一大杯|-ful|ful
+N->adj|malicious|malignant|adj|恶性的|同根|ant
+A->n|militant|military|n|军队|同根|ary
+A->n|motivate|motive|n|动机, 目的, 主题, 基调|词根|ive
+A->v|multitude|multiply|v|增加|同根|ly
+A->n|muse|music|n|音乐|-ic|ic
+A->n|miner|mineral|n|矿物|-al|al
+A->n|managerial|management|n|管理|同根|ent
+A->n|magician|magic|n|魔术|词根|ic
+N->adj|Marxism|Marxist|adj|马克思主义的|同根|ist
+A->n|mechanically|mechanic|n|技工|词根|ic
+N->adj|malice|malignant|adj|恶性的|同根|ant
+A->n|mend|amendment|n|修正案|同根|ent
+A->n|measurable|measurement|n|测量|同根|ent
+A->v|multiplication|multiply|v|乘|同根|ly
+A->n|memorize|memorial|n|纪念碑|同根|al
+A->n|momentary|moment|n|片刻, 瞬间, 重要, 阶段, 力矩|同根|ent
+A->n|materialism|material|n|材料|词根|al
+A->n|metallurgy|metal|n|金属|同根|al
+N->adj|malign|malignant|adj|有恶意的, 恶性的, 有害的|-ant|ant
+A->n|maltreat|maltreatment|n|虐待|-ment|ent
+A->n|net|netful|n|一网|-ful|ful
+A->n|nest|nestful|n|一窝|-ful|ful
+N->adj|next|next-door|adj|隔壁的|复合|or
+N->v|number|outnumber|v|数量超过|out-|er
+N->v|number|renumber|v|重新编号|re-|er
+A->n|nutrition|nutrient|n|营养物|同根|ent
+A->n|numerical|numeral|n|数字|同根|al
+A->n|nutrient|nourishment|n|滋养品, 养料, 营养|同根|ent
+A->n|narration|narrative|n|叙述, 故事|同根|ive
+A->v|nourishment|nourish|v|滋养|词根|ish
+A->n|nourishment|malnourishment|n|营养不良|同根|ent
+A->n|nourishment|nutrient|n|养分|同根|ent
+A->n|nourish|nourishment|n|滋养品, 养料, 营养|-ment|ent
+A->n|narrate|narrative|n|叙述, 故事|-ive|ive
+N->v|offer|reoffer|v|重新提供|re-|er
+A->n|obtain|obtainment|n|获得|-ment|ent
+N->adj|observe|observant|adj|善于观察的|-ant|ant
+A->n|oppose|opponent|n|对手|同根|ent
+N->v|overlook|oversee|v|监督|同根|ee
+N->adj|outward|outer|adj|外部的, 外面的, 在外的, 远离中…|同根|er
+N->v|order|reorder|v|重新排序|re-|er
+N->adj|otherwise|other|adj|其他的|词根|er
+A->n|offensive|counteroffensive|n|反攻|counter-否定|ive
+A->n|odd|oddment|n|零碎物|-ment|ent
+N->adj|outdoor|indoor-outdoor|adj|室内外的|复合|or
+N->adj|outdoor|indoor|adj|室内的|同根|or
+N->adj|observation|observant|adj|善于观察的|同根|ant
+A->n|optical|optic|n|光学|词根|ic
+A->v|orientation|orient|v|定向|词根|ent
+A->v|orientation|disorient|v|使失去方向, 使迷惑|同根|ent
+A->n|overtime|timetable|n|时间表|同根|able
+N->adj|observer|observant|adj|善于观察的|同根|ant
+A->n|oriental|orient|n|东方|词根|ent
+N->adj|outdoors|outdoor|adj|户外的|词根|or
+N->adj|outdoors|indoor-outdoor|adj|室内外的|复合|or
+N->adj|outdoors|indoor|adj|户内的, 室内的|同根|or
+A->n|overlap|lapful|n|满膝|同根|ful
+N->v|orderly|reorder|v|重新排序|同根|er
+A->n|orient|oriental|n|东方人, 亚洲人|-al|al
+A->v|orient|reorient|v|重新定位|re-|ent
+A->v|orient|disorient|v|使失去方向, 使迷惑|dis-否定|ent
+A->n|ornamental|ornament|n|装饰|词根|ent
+A->n|ornament|ornamental|n|装饰物, 观赏植物|-al|al
+N->adj|outermost|outer|adj|外部的, 外面的, 在外的, 远离中…|同根|er
+A->n|precede|precedent|n|先例, 前例|-ent|ent
+A->v|publicize|publish|v|出版|同根|ish
+A->n|publicize|republic|n|共和国|同根|ic
+A->n|pail|pailful|n|满桶|-ful|ful
+N->adj|predominate|dominant|adj|占优势的|同根|ant
+N->adj|predominate|predominant|adj|占主导地位的, 卓越的|同根|ant
+A->n|postbox|boxful|n|一箱之量|同根|ful
+A->n|public|republic|n|共和国|re-|ic
+A->v|public|publish|v|出版|同根|ish
+A->n|period|periodical|n|期刊|-ical|al
+N->v|position|reposition|v|重置|re-|tion
+A->n|partner|apartment|n|公寓|同根|ent
+A->n|prison|imprisonment|n|监禁|im-否定|ent
+N->adj|proper|improper|adj|不合适的, 错误的, 不成体统的, …|im-否定|er
+A->n|pocket|pocketful|n|一袋之量|-ful|ful
+A->n|pot|potful|n|一锅|-ful|ful
+A->n|pan|panful|n|满锅|-ful|ful
+A->n|preserve|preservative|n|防腐剂|-ative|ive
+A->v|publish|republish|v|再版|re-|ish
+A->n|puzzle|puzzlement|n|困惑|-ment|ent
+A->n|punish|punishment|n|惩罚|-ment|ent
+A->n|prejudice|prejudgment|n|预判|同根|ent
+A->n|postpone|postponement|n|延期|-ment|ent
+A->n|part|apartment|n|公寓|同根|ent
+A->n|place|placement|n|安置|-ment|ent
+A->n|place|replacement|n|替换|re-|ent
+A->n|place|displacement|n|换置, 移位, 移动, 取代|dis-否定|ent
+N->v|power|empower|v|授权|em-|er
+A->n|president|vice-president|n|副总统|同根|ent
+A->n|pay|payment|n|付款|-ment|ent
+A->v|present|represent|v|代表|re-|ent
+N->adj|property|proper|adj|适当的|词根|er
+N->adj|property|improper|adj|不适当的|同根|er
+N->adv|perhaps|perchance|adv|或许|同根|ance
+A->n|professor|professional|n|专业人才|同根|al
+N->v|plant|replant|v|重新种植|re-|ant
+N->v|plant|transplant|v|移植|trans-|ant
+N->v|powerful|empower|v|授权|同根|er
+A->v|prevent|invent|v|发明, 创作, 虚构|同根|ent
+A->n|presence|present|n|现在, 礼品, 瞄准|同根|ent
+A->v|presence|represent|v|代表|同根|ent
+A->n|payment|overpayment|n|多付|over-|ent
+A->n|payment|repayment|n|偿还|re-|ent
+A->n|payment|nonpayment|n|未付款|non-否定|ent
+N->adj|properly|proper|adj|适当的|词根|er
+N->adj|properly|improper|adj|不合适的, 错误的, 不成体统的, …|同根|er
+N->adj|pleasure|pleasant|adj|愉快的|同根|ant
+N->adj|pleasure|unpleasant|adj|使人不愉快的, 使人厌恶的, 煞风景…|同根|ant
+A->n|prefer|preferment|n|晋升|-ment|ent
+N->adj|pregnant|nonpregnant|adj|未孕的|non-否定|ant
+A->n|plate|plateful|n|一盘|-ful|ful
+A->n|percentage|percent|n|百分比, 百分数, 部分|词根|ent
+A->v|poverty|impoverish|v|使贫穷, 耗尽...的力气|同根|ish
+A->n|poverty|impoverishment|n|贫穷|同根|ent
+A->v|publication|publish|v|出版|同根|ish
+A->n|publication|republic|n|共和国|同根|ic
+A->v|publication|republish|v|再版|同根|ish
+N->adj|pleased|pleasant|adj|愉快的|同根|ant
+N->adj|priority|prior|adj|更重要的, 较早的, 在先的|词根|or
+A->n|principle|principal|n|校长, 首长, 本金, 主犯, 资本…|-al|al
+A->v|punishment|punish|v|惩罚|词根|ish
+N->adj|pregnancy|nonpregnant|adj|未孕的|同根|ant
+N->adj|pregnancy|pregnant|adj|怀孕的, 充满的, 思想丰富的, 成…|同根|ant
+A->n|presentation|present|n|现在, 礼品, 瞄准|词根|ent
+A->v|presentation|represent|v|代表|同根|ent
+A->n|partly|apartment|n|公寓|同根|ent
+A->v|prevention|prevent|v|预防, 防止, 阻止, 妨碍|词根|ent
+A->v|publicly|publish|v|出版|同根|ish
+A->n|publicly|republic|n|共和国|同根|ic
+N->adj|pursue|pursuant|adj|依据的|-ant|ant
+N->adj|pleasant|unpleasant|adj|不愉快的|un-否定|ant
+A->n|portrait|portrayal|n|描绘|同根|al
+A->n|prisoner|imprisonment|n|监禁|同根|ent
+A->n|partially|apartment|n|公寓|同根|ent
+A->v|perception|perceive|v|察觉|词根|ive
+A->n|physician|physic|n|医术|词根|ic
+A->n|partial|apartment|n|公寓|同根|ent
+A->n|presidency|president|n|总统, 总裁, 董事长, (学院)院…|同根|ent
+A->n|presidency|vice-president|n|副总统|同根|ent
+A->n|profession|professional|n|专业人才|-al|al
+A->n|prospect|perspective|n|远景, 透视感, (观察问题的)视角…|同根|ive
+N->v|preference|prefer|v|宁可, 较喜欢, 提出|词根|er
+A->n|preference|preferment|n|晋升|同根|ent
+A->n|Portuguese|Portugal|n|葡萄牙|同根|al
+A->n|preservation|preservative|n|防腐剂|同根|ive
+A->v|publicity|publish|v|出版|同根|ish
+A->n|publicity|republic|n|共和国|同根|ic
+A->n|propose|proposal|n|提议, 计划, 求婚|-al|al
+N->v|prosperity|prosper|v|繁荣|词根|er
+A->n|particle|apartment|n|公寓|同根|ent
+N->v|persistent|persist|v|坚持, 固执, 持续, 坚称|词根|ist
+A->n|petroleum|petrochemical|n|石化产品|同根|al
+A->n|proposition|proposal|n|提议, 计划, 求婚|同根|al
+N->adj|predominantly|dominant|adj|支配的|词根|ant
+N->adj|predominantly|predominant|adj|占主导的|词根|ant
+A->n|preceding|precedent|n|先例|同根|ent
+A->n|petrol|petrochemical|n|石化产品|同根|al
+N->v|plantation|replant|v|重新种植|同根|ant
+N->v|plantation|transplant|v|移植|同根|ant
+A->n|presently|present|n|现在, 礼品, 瞄准|词根|ent
+A->v|presently|represent|v|代表|同根|ent
+A->n|pedestrian|pedal|n|踏板|同根|al
+A->n|preach|preachment|n|说教|-ment|ent
+A->n|partition|apartment|n|公寓|同根|ent
+A->n|pronounce|pronouncement|n|声明|-ment|ent
+A->n|periodic|periodical|n|期刊|-al|al
+A->n|portray|portrayal|n|描绘|-al|al
+N->v|prosperous|prosper|v|繁荣|词根|er
+N->v|persistence|persist|v|坚持, 固执, 持续, 坚称|词根|ist
+A->n|pronunciation|pronouncement|n|声明|同根|ent
+N->v|preferable|prefer|v|宁可, 较喜欢, 提出|词根|er
+A->n|preferable|preferment|n|晋升|同根|ent
+A->n|principally|principal|n|校长, 首长, 本金, 主犯, 资本…|词根|al
+N->adj|perseverance|perseverant|adj|坚忍的|同根|ant
+N->v|perseverance|persist|v|坚持, 固执, 持续, 坚称|同根|ist
+N->adj|predominant|dominant|adj|占优势的, 支配的|词根|ant
+A->n|puzzled|puzzlement|n|困惑|同根|ent
+A->n|payoff|payment|n|付款|同根|ent
+A->n|prerequisite|requirement|n|需求, 必要条件, 要求|同根|ent
+A->n|pave|pavement|n|路面, 人行道, 铺面路, 铺路材料|-ment|ent
+A->n|preside|president|n|总统, 总裁, 董事长, (学院)院…|-ent|ent
+N->v|persevere|persist|v|坚持, 固执, 持续, 坚称|同根|ist
+A->v|perceptual|perceive|v|察觉|同根|ive
+A->n|quit|acquittal|n|无罪判决|同根|al
+A->n|quarterly|quarterfinal|n|四分之一决赛|同根|al
+A->n|quota|quotient|n|商数|同根|ent
+A->n|quiver|quiverful|n|满箭袋|-ful|ful
+N->adj|result|resultant|adj|结果的|-ant|ant
+A->n|range|arrangement|n|排列|同根|ent
+N->v|reference|refer|v|提到|词根|er
+A->n|reference|referral|n|转介|同根|al
+A->n|remove|removal|n|移除|-al|al
+A->n|remove|movement|n|运动|同根|ent
+N->v|register|deregister|v|注销|de-否定|er
+A->n|rent|rental|n|租金|-al|al
+A->n|represent|present|n|现在, 礼品, 瞄准|词根|ent
+A->n|represent|representative|n|代表人|-ative|ive
+A->v|represent|misrepresent|v|歪曲|mis-否定|ent
+A->v|representative|represent|v|代表|词根|ent
+A->v|representative|misrepresent|v|歪曲|同根|ent
+A->n|respond|respondent|n|应答者|-ent|ent
+A->n|refer|referral|n|转介|-al|al
+A->n|refuse|refusal|n|拒绝|-al|al
+N->v|recover|discover|v|发现|同根|er
+N->v|recover|uncover|v|揭露|同根|er
+A->n|relate|relative|n|亲戚|-ive|ive
+N->adj|resist|resistant|adj|抵抗的|-ant|ant
+A->n|retire|retirement|n|退休|-ment|ent
+A->n|refresh|refreshment|n|茶点|-ment|ent
+A->n|remember|memorial|n|纪念碑|同根|al
+A->n|relationship|relative|n|亲戚|同根|ive
+A->n|response|respondent|n|应答者|同根|ent
+A->n|receive|recipient|n|接受者|同根|ent
+A->n|require|requirement|n|要求|-ment|ent
+A->n|responsibility|respondent|n|应答者|同根|ent
+A->n|republican|republic|n|共和国|同根|ic
+A->n|relatively|relative|n|亲戚|词根|ive
+N->adj|relevant|irrelevant|adj|不相关的|ir-否定|ant
+N->v|recovery|recover|v|恢复|词根|er
+N->v|recovery|discover|v|发现|同根|er
+N->v|recovery|uncover|v|揭露|同根|er
+A->n|replace|replacement|n|替换|-ment|ent
+A->n|replace|displacement|n|移位|同根|ent
+A->n|replace|placement|n|安置|同根|ent
+N->v|resistance|resist|v|抵抗|词根|ist
+N->adj|resistance|resistant|adj|抵抗的|同根|ant
+N->adj|recognize|cognizant|adj|察觉到的|同根|ant
+N->adj|recognition|cognizant|adj|察觉到的|同根|ant
+A->n|replacement|placement|n|安置|词根|ent
+A->n|replacement|displacement|n|移位|同根|ent
+A->n|resort|assortment|n|种类|同根|ent
+A->n|reverse|reversal|n|逆转|-al|al
+A->n|residence|resident|n|居民, 常驻程序, 居住者, 留鸟|同根|ent
+A->n|removal|movement|n|运动|同根|ent
+A->n|representation|present|n|现在, 礼品, 瞄准|词根|ent
+A->v|representation|represent|v|代表|词根|ent
+A->v|representation|misrepresent|v|歪曲|同根|ent
+A->n|representation|representative|n|代表人|同根|ive
+A->n|radical|radish|n|小萝卜|同根|ish
+A->n|residential|resident|n|居民, 常驻程序, 居住者, 留鸟|词根|ent
+A->n|relation|relative|n|亲戚|同根|ive
+A->n|regime|regiment|n|（军队）团, 大量（人或物）|-ent|ent
+N->adj|reliable|reliant|adj|依赖的|同根|ant
+N->adj|rely|reliant|adj|依赖的|-ant|ant
+N->adj|radiation|radiant|adj|光芒四射的|同根|ant
+A->v|reception|receive|v|收到, 接到, 得到, 接待, 迎接…|词根|ive
+A->v|recipe|receive|v|接受|同根|ive
+A->n|recipe|recipient|n|接受者|同根|ent
+A->v|receiver|receive|v|收到, 接到, 得到, 接待, 迎接…|词根|ive
+A->n|receiver|recipient|n|接受者|同根|ent
+N->v|resistant|resist|v|抵抗|词根|ist
+A->v|revelation|reveal|v|露出, 显示, 透露, 揭露, 泄露…|同根|al
+A->v|recipient|receive|v|收到, 接到, 得到, 接待, 迎接…|同根|ive
+A->v|receipt|receive|v|收到, 接到, 得到, 接待, 迎接…|同根|ive
+N->adj|reliability|reliant|adj|依赖的|同根|ant
+A->n|recruit|recruitment|n|新兵征召|-ment|ent
+N->v|referee|refer|v|提到|词根|er
+A->n|referee|referral|n|转介|同根|al
+A->n|remedy|paramedic|n|护理人员|同根|ic
+N->v|revision|envision|v|展望|同根|sion
+N->adj|reliance|reliant|adj|依赖的|同根|ant
+N->v|render|surrender|v|交出, 放弃, 使投降, 让与|同根|er
+A->n|renew|renewal|n|更新|-al|al
+A->n|retrieve|retrieval|n|检索|-al|al
+A->n|reinforce|reinforcement|n|增援|-ment|ent
+A->n|reinforce|enforcement|n|执行|同根|ent
+A->n|revive|revival|n|复兴|-al|al
+A->v|revive|survive|v|幸存|同根|ive
+A->n|reside|resident|n|居民, 常驻程序, 居住者, 留鸟|-ent|ent
+A->n|repay|repayment|n|偿还|-ment|ent
+A->n|repay|payment|n|付款|同根|ent
+N->adj|resonance|resonant|adj|共鸣的|同根|ant
+A->v|resentment|resent|v|怨恨|词根|ent
+A->n|radically|radical|n|激进分子, 词根, 基础, 根式, …|词根|al
+A->n|residual|resident|n|居民|同根|ent
+A->n|refinery|refinement|n|精炼|同根|ent
+A->n|retrospective|perspective|n|远景, 透视感, (观察问题的)视角…|同根|ive
+A->n|resent|resentment|n|怨恨, 愤恨|-ment|ent
+N->adj|repent|repentant|adj|悔过的|-ant|ant
+N->adj|repent|unrepentant|adj|不悔悟的|un-否定|ant
+N->adj|radiator|radiant|adj|光辉的|同根|ant
+A->n|relativity|relative|n|亲戚|词根|ive
+N->adj|redundancy|redundant|adj|多余的, 过多的, 冗长的|同根|ant
+A->n|recite|recital|n|独奏会|-al|al
+A->n|refine|refinement|n|优雅|-ment|ent
+A->n|refine|finish|n|完成, 结束, 末道漆, 磨光, 完美|同根|ish
+A->v|receptionist|receive|v|接收|同根|ive
+A->n|recurrent|current|n|涌流, 趋势, 流|词根|ent
+A->n|requisite|requirement|n|需求, 必要条件, 要求|同根|ent
+A->n|revolve|revolutionary|n|革命者, 革命党人|同根|ary
+A->n|rouse|arousal|n|唤起|同根|al
+A->n|reimburse|reimbursement|n|偿还|-ment|ent
+A->n|refreshments|refreshment|n|点心|词根|ent
+N->adj|radiate|radiant|adj|发光的, 明亮的, 辐射的, 容光焕…|同根|ant
+N->v|staggering|stagger|v|蹒跚|词根|er
+A->n|solitude|solitary|n|独居者|同根|ary
+A->v|strife|strive|v|斗争|同根|ive
+A->n|supplementary|supplement|n|补充物, 增刊, 补充, 补遗, 补…|同根|ent
+A->v|supplementary|supply|v|供应|同根|ly
+A->n|summarize|summary|n|摘要|词根|ary
+A->n|signify|signal|n|信号|同根|al
+N->adj|signify|significant|adj|重要的, 有效的, 有含义的, 暗示…|同根|ant
+A->n|settler|settlement|n|定居点|同根|ent
+A->n|sceptical|skeptic|n|怀疑者|变体|ic
+A->n|synthesize|synthetic|n|合成物质|同根|ic
+A->n|subsidize|subsidiary|n|子公司, 附件, 辅助者|同根|ary
+A->n|superficially|superficial|n|表面, 外表|词根|al
+A->n|skeptic|sceptic|n|怀疑者|变体|ic
+A->n|state|statement|n|陈述|-ment|ent
+A->n|sign|signal|n|信号|-al|al
+N->adj|sign|significant|adj|重要的|同根|ant
+N->adj|super|superior|adj|上级的|-or|or
+A->n|sort|assortment|n|种类|同根|ent
+A->n|secret|secretary|n|秘书|同根|ary
+A->n|supply|supplement|n|补充物|同根|ent
+N->adj|supreme|superior|adj|上级的|同根|or
+N->adj|signal|significant|adj|重要的|同根|ant
+A->n|survive|survival|n|幸存|-al|al
+A->n|survive|revival|n|复兴|同根|al
+A->v|survive|revive|v|使复活|同根|ive
+N->adj|superior|super|adj|极好的|词根|er
+N->adj|superior|inferior|adj|次等的, 较差的, 下方的, 下级的|同根|or
+A->n|settle|settlement|n|定居点|-ment|ent
+A->v|survival|survive|v|幸存|词根|ive
+A->n|survival|revival|n|复兴|同根|al
+A->v|survival|revive|v|使复活|同根|ive
+A->v|seal|reseal|v|重新密封|re-|al
+A->n|statue|statuary|n|雕像艺术|同根|ary
+A->n|spoon|spoonful|n|一匙的量|-ful|ful
+N->v|sightseeing|sightsee|v|观光|词根|ee
+N->v|see|foresee|v|预见|fore-|ee
+N->v|see|oversee|v|监督|over-|ee
+N->v|several|sever|v|切断|词根|er
+A->n|series|serial|n|连载小说|同根|al
+A->n|study|student|n|学生|-ent|ent
+A->n|station|statement|n|陈述|同根|ent
+N->adj|significant|insignificant|adj|无关紧要的, 无意义的, 琐碎的|in-否定|ant
+A->n|significant|signal|n|信号|同根|al
+A->n|statement|restatement|n|重申|re-|ent
+A->n|ship|shipment|n|装运|-ment|ent
+N->v|ship|transship|v|转运|trans-|ship
+N->adj|senate|senior|adj|年长的|同根|or
+A->n|solo|solitary|n|独居者|同根|ary
+N->adj|senator|senior|adj|年长的|同根|or
+N->v|suffering|suffer|v|受苦|词根|er
+A->n|sum|summary|n|摘要|同根|ary
+A->n|signature|signal|n|信号|同根|al
+A->n|substance|substantial|n|重要材料(或事物), 有实际价值的东…|同根|al
+N->adj|significance|insignificant|adj|无关紧要的, 无意义的, 琐碎的|同根|ant
+N->adj|significance|significant|adj|重要的|同根|ant
+N->v|surrender|render|v|给予|同根|er
+A->v|supplement|supply|v|供应|同根|ly
+A->n|substantially|substantial|n|重要材料(或事物), 有实际价值的东…|词根|al
+N->adj|superb|super|adj|极好的|同根|er
+N->adj|superb|superior|adj|上级的|同根|or
+N->v|supervision|envision|v|展望|同根|sion
+A->n|synthesis|synthetic|n|合成物质|同根|ic
+N->adj|supermarket|superior|adj|上级的|同根|or
+N->v|shipment|transship|v|转运|同根|ship
+A->n|skeptical|skeptic|n|怀疑者|词根|ic
+A->n|stationary|static|n|静电, 静电干扰|同根|ic
+A->n|spectacle|perspective|n|远景, 透视感, (观察问题的)视角…|同根|ive
+N->adj|superiority|superior|adj|更好的|词根|or
+N->adj|superiority|inferior|adj|次等的, 较差的, 下方的, 下级的|同根|or
+N->v|scissors|scissor|v|剪|词根|or
+A->n|subsidy|subsidiary|n|子公司, 附件, 辅助者|同根|ary
+N->adj|superficial|super|adj|极好的|同根|er
+A->n|sentimental|sentiment|n|感情, 感伤, 情操, 情绪, 感想…|词根|ent
+A->n|term|terminal|n|终点站|同根|al
+A->n|total|subtotal|n|小计|sub-|al
+A->n|trial|retrial|n|复审|re-|al
+A->n|treat|treatment|n|治疗|-ment|ent
+N->v|twist|untwist|v|解开|un-否定|ist
+A->n|tent|tentative|n|试验|-ative|ive
+A->n|tutor|tutorial|n|辅导课|-al|al
+A->n|try|trial|n|审判|-al|al
+N->v|together|gather|v|聚集|同根|er
+A->n|treatment|mistreatment|n|虐待|mis-否定|ent
+N->adv|therefore|thereafter|adv|其后, 从那时以后|同根|er
+A->n|totally|subtotal|n|小计|同根|al
+A->n|temperature|temperament|n|气质|同根|ent
+A->n|technique|technic|n|工艺|同根|ic
+A->n|transmission|dismissal|n|解雇|同根|al
+A->n|transmission|missionary|n|传教士|同根|ary
+A->n|treaty|treatment|n|处理|-ment|ent
+A->n|tribute|tributary|n|支流|同根|ary
+A->n|tropical|tropic|n|回归线|词根|ic
+A->n|tactics|tactic|n|战术|词根|ic
+A->n|testimony|testimonial|n|证明书|-al|al
+N->adj|tolerance|tolerant|adj|宽容的|同根|ant
+A->n|tablet|timetable|n|时刻表|同根|able
+N->adj|triumph|triumphant|adj|得胜的|-ant|ant
+A->n|timely|timetable|n|时间表|同根|able
+A->n|testify|testimonial|n|证明书|同根|al
+N->adj|tolerate|tolerant|adj|宽容的|同根|ant
+A->n|temper|temperament|n|气质|同根|ent
+N->v|transplant|replant|v|重新种植|同根|ant
+A->n|trench|entrenchment|n|壕沟|en-|ent
+A->n|terminology|terminal|n|终点站|同根|al
+A->n|terminate|terminal|n|终点站|同根|al
+N->adj|tolerant|intolerant|adj|不宽容的|in-否定|ant
+A->n|traverse|traversal|n|遍历|-al|al
+N->adj|transformer|former|adj|从前的, 前者的|词根|er
+A->n|temperamental|temperament|n|气质, 性格, 性情|词根|ent
+A->v|unable|disable|v|使丧失能力|同根|able
+A->n|upgrade|gradient|n|坡度|同根|ent
+N->adj|unexpected|expectant|adj|期待的|同根|ant
+A->n|unemployment|employment|n|雇佣|词根|ent
+A->n|unprecedented|precedent|n|先例, 前例|词根|ent
+N->adj|unpleasant|pleasant|adj|愉快的, 可爱的, 活泼的, 亲切的|词根|ant
+N->adj|unreliable|reliant|adj|依赖的|同根|ant
+N->v|unconditional|decondition|v|使退化|同根|tion
+N->v|uncover|discover|v|发现|同根|er
+N->v|uncover|recover|v|恢复|同根|er
+A->n|unconventional|convent|n|修道院|同根|ent
+N->adj|unimportant|important|adj|重要的, 有地位的, 大量的, 显要…|词根|ant
+A->n|vice|vice-president|n|副总统|同根|ent
+N->v|vision|envision|v|展望|en-|sion
+N->adj|vacation|vacant|adj|空缺的|同根|ant
+A->v|venture|invent|v|发明, 创作, 虚构|同根|ent
+A->v|venture|prevent|v|预防, 防止, 阻止, 妨碍|同根|ent
+A->n|vocal|vocabulary|n|词汇|同根|ary
+A->n|variable|invariable|n|不变的东西, 常数|in-否定|able
+N->adj|vacuum|vacant|adj|空的|同根|ant
+A->n|vicious|vice-president|n|副总统|同根|ent
+A->v|vent|prevent|v|预防, 防止, 阻止, 妨碍|pre-|ent
+A->n|vegetarian|vegetable|n|蔬菜, 植物, 无精打采之人|同根|able
+A->n|vegetation|vegetable|n|蔬菜, 植物, 无精打采之人|同根|able
+A->n|vocational|vocabulary|n|词汇|同根|ary
+N->adj|vibration|vibrant|adj|充满活力的|同根|ant
+A->n|vocation|vocabulary|n|词汇|同根|ary
+N->adj|vibrate|vibrant|adj|震动的|同根|ant
+N->v|wave|waver|v|摇摆|-er|er
+A->n|withdraw|withdrawal|n|撤退|-al|al
+N->v|wonderful|wonder|v|想知道|词根|er
+N->adv|whereby|wherever|adv|无论哪里|同根|er

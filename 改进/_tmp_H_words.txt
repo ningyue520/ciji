@@ -1,0 +1,245 @@
+hit|v/n|打
+hate|v/n|憎恨
+hurt|v|使受伤
+holy|adj/n|神圣的
+heat|n/v|热
+handle|v/n|处理
+host|n/v|主人
+hole|n/v|洞
+hang|v|悬挂
+hide|v/n|隐藏
+hunt|v/n|打猎
+harm|n/v|伤害
+hire|v/n|雇用
+hook|n/v|钩子
+habit|n|习惯
+hammer|n/v|锤子
+helicopter|n/v|直升机
+hunger|n/v|饥饿
+harvest|n/v|收获
+headline|n/v|标题
+helmet|n/v|头盔
+hay|n/v|干草
+heel|n/v|脚后跟
+hatch|v/n|孵化
+hawk|n/v|鹰
+hopeful|adj/n|有希望的
+heap|n/v|堆
+home|n/adj/adv|家, 避难所, 故乡
+help|n/v|帮忙, 帮助者, 补救办法,
+high|n/adj/adv|高度, 高处
+house|n/v|房子, 住宅, 机构, 议院
+however|adv/conj|然而, 无论如何, 究竟怎样
+hard|adj/adv|坚硬的, 硬的, 难的, 艰
+head|n/v/adj|头, 头脑, 领袖, 脑袋,
+health|n|健康, 卫生, 蓬勃, 健康
+hope|n/v|希望, 信心, 期待
+half|n/adj/adv|一半, 半场, 不完全
+hand|n/v|手, 爪, 指针, 掌握, 
+history|n|历史, 过去, 经历, 发展
+happy|adj|快乐的, 幸福的, 愉快的,
+human|n/adj|人, 人类
+heart|n/v|心, 心脏, 中心, 内心,
+himself|pron|他自己, 他亲自
+hear|v|听到, 倾听, 听说, 审理
+happen|v|发生, 发生, 恰巧
+hold|n/v|把握, 把持力, 柄, 控制
+hour|n|小时, 钟头, 时间, ..
+hot|adj/adv|热的, 热心的, 辣的, 热
+hey||嗨
+hell|n/v|地狱, 邪恶势力, 苦境, 
+hair|n|头发, 毛发, 些微
+hospital|n|医院
+huge|adj|极大的, 巨大的, 无限的
+hi||喂
+husband|n/v|丈夫, 管理人, 节俭的人
+heavy|adj/adv/n|重的, 巨大的, 沉重的, 
+hotel|n|旅馆, 客栈
+highly|adv|非常, 非常赞许地
+hall|n|门厅, 走廊, 会堂
+hearing|n|听, 听觉, 听讯
+hill|n/v|小山, 丘陵, 小土堆
+healthy|adj|健康的, 有益健康的, 卫生
+herself|pron|她自己, 她亲自
+housing|n|遮盖, 住房供给, 居留(处
+horse|n/v|马, 骑兵, 脚架
+honest|adj|诚实的, 坦直的, 可靠的
+hello||喂, 嘿
+hundred|n/num/adj|百, 百个东西
+historical|adj|历史的, 史实的, 历史上的
+honor|n/v|荣誉, 头衔, 信用, 尊敬
+hero|n|英雄, 超越常人者, 男主角
+holiday|n/v|假日, 假期, 节日
+ha||嘿, 哈, 哈哈
+heaven|n|天堂, 上帝, 天空
+heavily|adv|很重地, 严重地, 难以忍受
+hardly|adv|刚刚, 几乎不, 勉强是
+hat|n/v|帽子
+height|n|高度, 海拔, 高地, 顶点
+highway|n|公路, 大道, 捷径
+historic|adj|历史上著名的, 有历史性的
+heading|n|标题, 起始字, 方向
+household|n/adj|一家人, 家庭, 家族, 王
+hip|n/adj/v|臀部, 蔷薇果, 忧郁
+hungry|adj|饥饿的, 荒年的, 渴望的,
+happiness|n|快乐, 幸运, 适当
+horrible|adj|可怕的, 遭透的, 极讨厌的
+helpful|adj|有帮助的, 有益的, 有用的
+horror|n|惊骇, 恐怖, 惨状
+hop|n/v|单脚跳, 跳跃, 舞会, 飞
+hence|adv|因此, 从此
+honey|n/adj/v|蜂蜜, 甜蜜, 爱人
+honour|n/v|荣誉, 头衔, 信用, 尊敬
+hunter|n|猎人, 猎犬, 追求者
+headquarters|n|总部, 司令部, 总部人员
+heritage|n|遗产, 祖先遗留物, 继承物
+humanity|n|人性, 人类, 博爱
+hardware|n|硬件, 五金器具, 零件
+handsome|adj|英俊的, 大方的, 慷慨的,
+highlight|n/v|加亮区, 精彩场面
+holder|n|持有人, 所有人, 支持物
+humor|n/v|幽默, 诙谐, 心情
+heating|n/adj|加热, 供热, 暖气设备, 
+harbor|n/v|港, 避难所
+harsh|adj|粗糙的, 刺耳的, 严厉的
+horn|n/adj/v|角, 角质, 喇叭, 号角
+hurry|n/v|匆忙, 急忙, 急促
+homework|n|家庭作业, 家里做的工作
+ham|n/adj/v|火腿, 后腿, 笨拙演员
+heal|v|痊愈
+handful|n|少数, 一把, 棘手事
+happily|adv|幸福地, 快乐地, 幸好
+harmony|n|协调, 和睦, 调和
+humble|adj/v|低下的, 谦逊的, 粗陋的
+hurricane|n|飓风, 暴风, 暴风雨
+hug|n/v|紧抱, 拥抱
+hint|n/v|暗示, 提示
+horizon|n|地平线, 眼界, (天)视地
+hostile|adj/n|敌人的, 怀敌意的, 敌对的
+hull|n/v|壳, 皮, 船体
+hatred|n|憎恨, 仇恨, 憎恶
+harassment|n|困扰, 烦扰, 烦恼
+honesty|n|诚实, 公正, 正直
+habitat|n|栖息地, 居留地, 自生地,
+harbour|n/v|港, 避难所
+hazard|n/v|冒险, 危险, 机会
+hydrogen|n|氢
+handy|adj|便利的, 敏捷的, 容易取得
+harmful|adj|有害的, 伤害的
+headache|n|头痛, 令人头痛之事
+herald|n/v|使者, 传令官, 先驱
+hike|n/v|徒步旅行, 远足, 涨价, 
+hollow|n/adj/v|洞, 窟窿, 山谷
+homeland|n|本国, 故国
+hobby|n|嗜好, 癖好, 爱好
+halt|n/v|停止, 立定, 休息
+hail|n/v|冰雹, 致敬, 欢呼, 招呼
+heroin|n|海洛因, 吗啡
+hometown|n|故乡, 家乡
+humanitarian|n/adj|人道主义者, 博爱者, 基督
+historian|n|历史学家, 记事者
+horizontal|n/adj|水平线, 水平面, 水平位置
+hospitality|n|款待, 亲切, 殷勤
+hostage|n|人质, 抵押品
+heir|n|继承人, 嗣子, 后嗣
+haul|n/v|用力拖拉, 拖运, 强拉, 
+hypothesis|n|假设
+handbook|n|手册
+hardy|adj/adv|难的, 艰苦的, 坚硬的, 
+heroic|adj/n|英勇的, 英雄式的, 壮丽雄
+hut|n/v|小屋, 茅舍, 临时军营
+humidity|n|湿气, 潮湿, 湿度
+humour|n/v|幽默, 诙谐, 情绪, 体液
+honorable|adj|值得尊敬的, 荣耀的, 高贵
+harmless|adj|无害处的, 未受损害的, 无
+hesitate|v|犹豫, 迟疑, 踌躇, 支吾
+hierarchy|n|等级制度, 僧侣统治, 等级
+herb|n|药草, 香草
+herd|n/v|兽群, 人群, 牧人
+hedge|n/v/adj|树篱, 障碍, 套头交易
+hose|n/v|水管, 橡皮软管, 长统袜
+hydraulic|adj|与水有关的, 水力的, 水压
+hazardous|adj|危险的, 冒险的, 碰运气的
+hopeless|adj|无希望的, 绝望的, 不可救
+haircut|n|理发, (男子的)发式
+highland|n|高地, 苏格兰高地
+helpless|adj|无助的, 无能为力的, 无依
+hemisphere|n|半球, 地球的半面, 大脑半
+honeymoon|n/v|蜜月, 蜜月假期
+harness|n/v|马具, 挽具状带子, 甲胄
+honourable|adj|值得尊敬的, 荣耀的, 高贵
+hare|n/v|野兔
+hypocrisy|n|伪善
+handicap|n/v|障碍, 困难, 不利条件
+hymn|n/v|赞美诗, 圣歌
+humorous|adj|富幽默感的, 滑稽的, 诙谐
+hum|n/v|嗡嗡声, 哼声, 杂声
+handwriting|n|笔迹
+hassle|n/v|激烈而持久的争论
+hardship|n|艰难, 辛苦, 苦难
+hen|n|母鸡, 雌禽
+heater|n|加热器, 灯丝, 加热工
+humiliation|n|耻辱, 丢脸, 谦卑
+haunt|n/v|常到的地方, 生息地
+heroine|n|巾帼英雄, 烈妇, 女主角
+harden|v|使变硬, 使坚强, 使冷酷
+hateful|adj|憎恨的, 可恨的, 可恶的
+hive|n/v|蜂房, 闹区, 蜜蜂群
+humid|adj|潮湿的, 湿润的, 多湿气的
+horsepower|n|马力
+hysterical|adj|歇斯底里的, 异常兴奋的
+hush|n/v|肃静, 安静, 沉默
+hamburger|n|汉堡(德国港口), 肉饼, 
+hound|n/v|猎犬
+handbag|n|手提包
+harp|n/v|竖琴
+housewife|n|主妇, 家庭妇女
+hinder|adj/v|后面的
+hearty|adj|诚恳的, 健壮的, 热烈的,
+hillside|n|山坡, 山腹
+hysteria|n|歇斯底里症, 不正常的兴奋,
+haste|n|匆忙, 急忙
+hostess|n|女主人, 女房东, 女老板
+hinge|n/v|铰链, 关键, 枢纽
+hardworking|adj|苦干的, 不辞辛劳的
+hasty|adj|匆匆的, 轻率的, 性怠的
+harass|v|使困扰, 使烦恼, 折磨
+hamper|n/v|食篮, 阻碍物, 食盒
+hover|v/n|盘旋, 翱翔, 徘徊
+headmaster|n|(中小学)校长, 监工
+hoe|n/v|锄头
+homogeneous|adj|同种的, 同质的, 齐性的
+hooray|n/v|万岁
+hypotheses||假说, 前提, 假设, 假定
+handkerchief|n|手帕, 头巾, 围巾
+howl|n/v|嗥叫, 吠声, 号叫
+hilly|adj|多丘陵的, 多山岗的, 险峻
+harmonious|adj|和睦的, 调和的, 和谐的,
+hitherto|adv|迄今, 至今
+habitual|adj|习惯的, 惯常的, 平常的
+hoist|n/v|升高, 起重机, 推动
+hijack|v|抢劫, 劫持, 敲诈
+hearth|n|炉床, 灶台, 炉边
+henceforth|adv|自此以后, 今后
+housework|n|家事, 家务
+huddle|n/v|杂乱一团, 混乱, 拥挤
+humiliate|v|使丢脸, 使蒙羞, 屈辱
+hiss|n/v|嘘声, 嘶嘶声
+hydrocarbon|n|碳氢化合物
+hibernation|n|过冬, 冬眠, 避寒
+hindrance|n|妨害, 障碍, 阻碍物
+handout|n|施舍物, 救济品, 分发的印
+hurrah|n/v|欢呼声, 骚动, 欢乐
+hasten|v|催促, 加紧
+hurl|n/v|用力的投掷
+heave|n/v|举, 抛, 起伏, 鼓起
+homely|adj|家常的, 平凡的, 朴实无华
+heighten|v|增高, 提高, 加强
+headlong|adj/adv|头向前的, 仓猝而用力的, 
+hibernate|v|过冬, 冬眠, 避寒
+haughty|adj|傲慢的, 骄傲的, 崇高的
+headmistress|n|(中小学)女校长
+headteacher|n|中小学的校长
+hoarse|adj|沙哑的, 嘶哑的
+halve|v|二等分, 对半分享, 把..
+handtruck|n|手推车,手推运货车

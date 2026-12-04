@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页进度条 Demo · 调参</title>
+<style>
+:root{
+  --p-bg:#111318; --p-panel:#171A21; --p-line:#242833; --p-text:#E8ECF3; --p-soft:#8E97A8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;min-height:100%;}
+body{
+  background:var(--p-bg);color:var(--p-text);
+  font:14px/1.5 -apple-system,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  display:flex;justify-content:center;gap:24px;padding:24px;
+  align-items:flex-start;flex-wrap:wrap;
+}
+
+/* ================= 手机预览 ================= */
+.stage{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.phone{
+  width:360px;height:640px;position:relative;overflow:hidden;
+  border-radius:26px;border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;
+  transition:background .25s,color .25s;
+}
+.phone.bgpat::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+.stage-tip{font-size:12px;color:var(--p-soft);text-align:center;}
+
+/* ================= 顶栏（细条，不放格子） ================= */
+.hdr{
+  position:relative;z-index:3;display:flex;align-items:center;gap:6px;
+  padding:10px;border-bottom:1px solid var(--h-line);
+  font-size:11.5px;color:var(--h-soft);flex:0 0 auto;
+}
+.hdr .ttl{color:var(--h-text);font-weight:700;font-size:13px;letter-spacing:.2px;flex:0 0 auto;}
+.hdr b{font-weight:700;}
+.hdr .grow{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.thinbar{
+  flex:0 0 36px;height:6px;border-radius:3px;background:var(--c-off);
+  overflow:hidden;
+}
+.thinbar i{display:block;height:100%;border-radius:3px;background:var(--c-hdr);
+  box-shadow:0 0 6px var(--c-hdr);transition:width .22s;}
+.hb{
+  flex:0 0 auto;height:22px;padding:0 7px;border-radius:11px;
+  border:1px solid var(--h-line);background:transparent;
+  color:var(--c-accent);font-size:10.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.hb.ic{width:22px;padding:0;border-radius:50%;font-size:12px;}
+.hb.undo{width:22px;padding:0;border-radius:50%;font-size:13px;}
+
+/* ================= 主体 ================= */
+.body{
+  position:relative;z-index:1;flex:1 1 auto;display:flex;flex-direction:column;
+  padding:17px 14px 14px;gap:12px;overflow:hidden;
+}
+.card{
+  background:var(--h-card);border:1px solid var(--h-line);border-radius:16px;
+  padding:15px 14px 13px;
+}
+.date{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--h-soft);letter-spacing:.3px;}
+.big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1.5px;color:var(--h-text);margin:12px 0 3px;}
+.big span{font-size:12.5px;font-weight:400;color:var(--h-soft);margin-left:7px;letter-spacing:0;}
+.bigsub{font-size:11.5px;color:var(--h-soft);margin-bottom:15px;}
+.row{display:flex;align-items:center;gap:8px;margin:11px 0;font-size:12px;color:var(--h-soft);}
+.row .lb{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:70px;}
+.row .num{flex:0 0 auto;font-weight:700;color:var(--h-text);font-size:12px;font-variant-numeric:tabular-nums;}
+.row .bar{flex:1 1 auto;min-width:0;}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+.startbtn{
+  margin-top:16px;width:100%;height:48px;border-radius:14px;border:0;
+  background:linear-gradient(180deg,var(--c-btn),var(--c-btn2));
+  color:var(--c-btnText);font-size:16px;font-weight:800;letter-spacing:.5px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 8px 22px var(--c-btnsh);
+}
+.early{
+  margin-top:13px;text-align:center;font-size:12px;color:var(--c-accent);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.cd{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;color:var(--h-soft);padding:0 3px;
+}
+.cd b{color:var(--h-text);}
+.remind{
+  height:28px;padding:0 13px;border-radius:14px;border:1px solid var(--h-line);
+  background:transparent;color:var(--h-soft);font-size:11.5px;
+}
+.spacer{flex:1 1 auto;}
+.foot{text-align:center;font-size:11px;color:var(--h-soft);opacity:.85;padding-bottom:2px;}
+.foot b{color:var(--h-text);}
+
+/* ================= 底部留白区 =================
+   结构：鼓励语 + 原样数据行在上，装饰插画在下面独立占一条，两者不重叠。
+   （以前装饰是绝对定位铺满整块，文字浮在插画上，「记忆手记 / 换一句」
+     两个按钮正好压在楼阁和桃枝上，挡得看不清画面。） */
+.footzone{flex:0 0 auto;position:relative;display:flex;flex-direction:column;justify-content:flex-end;}
+
+.fz-deco{position:relative;z-index:1;pointer-events:none;overflow:hidden;
+  height:132px;margin:6px -8px 0;}
+.fz-deco svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+/* 生成图贴底：不抠图，靠混合模式融进底色（浅色用正片叠底、深色用滤色） */
+.fz-deco img.decoimg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 100%;display:block;
+  /* 上下边缘羽化：既消掉图片自带的浅灰纸底，也让插画上下沿不会切出一条硬边 */
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 20%,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 20%,#000 86%,rgba(0,0,0,0) 100%);}
+.fz-deco img.ink{mix-blend-mode:multiply;opacity:.92;}
+/* 深色机甲：不抠图直接正片混合——图自带的底 #0B0B0E 跟主题底几乎同色，
+   再用 brightness 把装甲细节提出来，比 screen 更保得住机体 */
+.fz-deco img.mecha{mix-blend-mode:normal;opacity:.94;filter:brightness(1.55) saturate(1.05);}
+.fz-deco .veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--h-bg) 0%,rgba(0,0,0,0) 46%);}
+.fz-content{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;padding:0 2px 2px;}
+/* 鼓励语：整句可点，点一下换一句。不再配「记忆手记 / 换一句」按钮 —— 那两个
+   压住插画最花的地方，而且一排按钮比一句话还抢眼。 */
+.fz-quote{position:relative;text-align:center;font-size:13.5px;line-height:1.8;color:var(--h-text);
+  letter-spacing:.2px;padding:12px 16px 0;cursor:pointer;
+  -webkit-user-select:none;user-select:none;transition:opacity .15s;}
+.fz-quote:active{opacity:.55;}
+.fz-quote .mark{position:absolute;left:2px;top:-2px;font:32px/1 Georgia,serif;color:var(--c-accent);opacity:.24;}
+.fz-data{text-align:center;font-size:11px;color:var(--h-soft);opacity:.9;padding-bottom:2px;}
+.fz-data b{color:var(--h-text);font-variant-numeric:tabular-nums;}
+
+/* 底部手势条安全区：真机 360×616，底下这条不能放内容 */
+.navsafe{flex:0 0 24px;position:relative;z-index:4;}
+.navsafe::after{content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+  width:104px;height:4px;border-radius:2px;background:var(--h-soft);opacity:.34;}
+.fz-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:14px;padding:11px 12px 10px;}
+.fz-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--h-soft);margin-bottom:9px;}
+.fz-hd .t{color:var(--h-text);font-weight:700;font-size:12px;letter-spacing:.2px;}
+.fz-hd b{color:var(--h-text);font-variant-numeric:tabular-nums;font-weight:700;}
+
+/* 方案 A · 词汇画像 */
+.stack{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--c-off);gap:2px;}
+.stack i{display:block;height:100%;border-radius:5px;transition:width .25s;}
+.stack i.s1{background:var(--c-on);}
+.stack i.s2{background:var(--c-alt);}
+.stack i.s3{background:var(--c-off);box-shadow:inset 0 0 0 1px var(--h-line);}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:10.5px;color:var(--h-soft);flex-wrap:wrap;}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legend i{width:6px;height:6px;border-radius:2px;flex:0 0 auto;}
+.legend b{color:var(--h-text);font-weight:700;font-variant-numeric:tabular-nums;}
+
+/* 方案 B · 打卡记录 */
+.week{display:flex;justify-content:space-between;}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9.5px;color:var(--h-soft);}
+.wd i{width:23px;height:23px;border-radius:8px;background:var(--c-off);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;
+  color:var(--h-soft);box-shadow:inset 0 0 0 1px var(--h-line);transition:.18s;}
+.wd.on i{background:var(--c-on);color:var(--c-btnText);box-shadow:none;font-weight:800;}
+.wd.today i{outline:1.5px solid var(--c-accent);outline-offset:1.5px;}
+
+/* 方案 C · 鼓励语 */
+.quote{position:relative;text-align:center;padding:12px 16px 6px;}
+.quote .mark{position:absolute;left:4px;top:-4px;font:34px/1 Georgia,serif;color:var(--c-accent);opacity:.26;}
+.quote .qt{font-size:13.5px;line-height:1.8;color:var(--h-text);letter-spacing:.2px;}
+.quote .qt b{color:var(--c-accent);font-weight:700;}
+.quote .from{margin-top:9px;font-size:10.5px;color:var(--h-soft);display:flex;align-items:center;justify-content:center;gap:7px;}
+.quote .from button{font:inherit;background:transparent;border:0;color:var(--c-accent);cursor:pointer;font-size:10.5px;padding:2px 5px;border-radius:6px;}
+.quote .from button:active{background:var(--c-off);}
+
+/* 方案 D · 装饰（自绘 SVG 版；容器复用 .fz-deco，不再单独定尺寸/负边距，
+   也不放任何浮在画面上的说明文字） */
+
+/* ================= 格子进度条（只用于首页两条） ================= */
+.bar{display:flex;align-items:center;gap:var(--gap,3px);}
+.bar i{
+  display:block;flex:1 1 0;height:var(--bh,9px);
+  background:var(--c-off);
+  transition:background .18s,box-shadow .18s;
+}
+.bar.para i{transform:skewX(-17deg);border-radius:1.5px;}
+.bar.round i{border-radius:calc(var(--bh,9px) / 2);}
+.bar.slant i{clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);}
+.bar i.on{background:var(--c-on);}
+.bar i.on.alt{background:var(--c-alt);}
+.bar.glow i.on{box-shadow:0 0 var(--gg,6px) var(--c-on-glow);}
+.bar.glow i.on.alt{box-shadow:0 0 var(--gg,6px) var(--c-alt-glow);}
+.bar.glow-weak i.on{box-shadow:0 0 calc(var(--gg,6px)*.5) var(--c-on-glow);}
+.bar.glow-weak i.on.alt{box-shadow:0 0 calc(var(--gg,6px)*.5) var(--c-alt-glow);}
+.bar.glow-strong i.on{box-shadow:0 0 calc(var(--gg,6px)*2.2) var(--c-on-glow);}
+.bar.glow-strong i.on.alt{box-shadow:0 0 calc(var(--gg,6px)*2.2) var(--c-alt-glow);}
+
+/* ================= 调参台 ================= */
+.panel{
+  flex:1 1 380px;max-width:440px;background:var(--p-panel);
+  border:1px solid var(--p-line);border-radius:14px;padding:16px 16px 22px;
+  max-height:calc(100vh - 48px);overflow:auto;
+}
+.panel h2{font-size:13px;margin:0 0 4px;letter-spacing:.5px;color:#fff;}
+.panel .hint{font-size:11.5px;color:var(--p-soft);margin:0 0 15px;line-height:1.65;}
+.grp{margin-bottom:15px;}
+.grp>label{display:block;font-size:11.5px;color:var(--p-soft);margin-bottom:6px;letter-spacing:.4px;}
+.grp>label em{font-style:normal;color:#5D6675;}
+.segs{display:flex;flex-wrap:wrap;gap:6px;}
+.seg{
+  padding:6px 11px;border-radius:8px;border:1px solid var(--p-line);
+  background:transparent;color:#B9C2D0;font-size:12px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.seg:hover{border-color:#3A4250;color:#fff;}
+.seg.on{background:#2A62C9;border-color:#2A62C9;color:#fff;font-weight:600;}
+.cols{display:flex;flex-direction:column;gap:8px;}
+.crow{display:flex;align-items:center;gap:10px;}
+.crow .nm{flex:0 0 84px;font-size:12px;color:#B9C2D0;line-height:1.3;}
+.crow input[type=color]{
+  flex:0 0 40px;width:40px;height:28px;padding:0;border:1px solid var(--p-line);
+  border-radius:7px;background:transparent;cursor:pointer;
+}
+.crow .hex{flex:0 0 70px;font:11.5px Consolas,monospace;color:#8E97A8;text-transform:uppercase;}
+.rng{display:flex;align-items:center;gap:10px;}
+.rng input[type=range]{flex:1;accent-color:#2A62C9;}
+.rng .v{font-size:12px;color:#fff;min-width:40px;text-align:right;font-variant-numeric:tabular-nums;}
+.pair{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--p-soft);}
+.pair input{
+  width:56px;background:#0F1218;border:1px solid var(--p-line);border-radius:7px;
+  color:#fff;padding:5px 7px;font-size:12px;text-align:center;
+}
+.actions{display:flex;gap:8px;margin-top:8px;}
+.btn2{
+  flex:1;padding:11px;border-radius:9px;border:1px solid var(--p-line);
+  background:#1E232D;color:#DDE4EE;font-size:13px;cursor:pointer;font-weight:600;
+}
+.btn2.primary{background:#2A62C9;border-color:#2A62C9;color:#fff;}
+.btn2:active{transform:translateY(1px);}
+.json{
+  margin-top:12px;width:100%;height:150px;background:#0E1116;color:#8FD3A8;
+  border:1px solid var(--p-line);border-radius:9px;padding:9px;
+  font:11.5px/1.55 Consolas,Menlo,monospace;resize:vertical;
+}
+hr{border:0;border-top:1px solid var(--p-line);margin:15px 0;}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="hdr" id="hdr"></div>
+    <div class="body">
+      <div class="card">
+        <div class="date">
+          <span>10 月 24 日 · 周六</span>
+          <span>↻ 重新排</span>
+        </div>
+        <div class="big" id="bigNum">30<span>个词待处理</span></div>
+        <div class="bigsub" id="bigSub">约 5 分钟</div>
+        <div class="row">
+          <span class="lb"><i class="dot" id="dotNew"></i>今日新词</span>
+          <span class="num" id="nwNum">12/30</span>
+          <span class="bar" id="barNew"></span>
+        </div>
+        <div class="row">
+          <span class="lb"><i class="dot" id="dotRev"></i>待复习</span>
+          <span class="num" id="rvNum">8/20</span>
+          <span class="bar" id="barRev"></span>
+        </div>
+        <button class="startbtn" id="goBtn">开始今日记忆 →</button>
+        <div class="early">→ 提前复习 69 个未到点的词</div>
+      </div>
+      <div class="cd">
+        <span>下一轮复习 <b>9 分 4 秒</b></span>
+        <button class="remind">提醒我</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="footzone" id="footzone"></div>
+      <div class="navsafe"></div>
+    </div>
+  </div>
+  <div class="stage-tip">点「开始今日记忆」= 进度 +1 格</div>
+</div>
+
+<div class="panel">
+  <h2>首页进度条 · 调参台</h2>
+  <p class="hint">整体风格四个（深色 / 浅色 / 浅蓝 / 深海军蓝，后者与深色同设计只换底色）。<b style="color:#CFE0EF">每个进度条、每个按钮的颜色都能单独调</b>，四套风格各自记住自己的配色，随便切着比。顶栏用的是细条，不放格子。<br>底部从下到上是<b style="color:#CFE0EF">装饰插画一条 + 鼓励语 + 7 天数据行</b>，文字都在插画外面、不压画面；<b style="color:#CFE0EF">点鼓励语本身就能换一句</b>（原来的「换一句 / 记忆手记」按钮已去掉）。词汇画像挪到「全部单词」页了。</p>
+
+  <div class="grp">
+    <label>整体风格</label>
+    <div class="segs" id="styleSegs">
+      <button class="seg" data-v="dark">深色</button>
+      <button class="seg" data-v="light">浅色</button>
+      <button class="seg" data-v="navy">浅蓝</button>
+      <button class="seg" data-v="deepnavy">深海军蓝</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="grp">
+    <label>进度条颜色 <em>（当前：<span id="curStyle">深色</span>）</em></label>
+    <div class="cols">
+      <div class="crow"><span class="nm">今日新词条</span><input type="color" id="cNew"><span class="hex" id="hNew"></span></div>
+      <div class="crow"><span class="nm">待复习条</span><input type="color" id="cRev"><span class="hex" id="hRev"></span></div>
+      <div class="crow"><span class="nm">顶栏细条</span><input type="color" id="cHdr"><span class="hex" id="hHdr"></span></div>
+    </div>
+    <div class="segs" style="margin-top:9px" id="presetSegs">
+      <button class="seg" data-v="bluecyan">蓝+青</button>
+      <button class="seg" data-v="orange">橙+棕金</button>
+      <button class="seg" data-v="green">绿+黄</button>
+      <button class="seg" data-v="purple">紫+粉</button>
+      <button class="seg" data-v="cyan2">青+紫</button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <label>按钮与强调色</label>
+    <div class="cols">
+      <div class="crow"><span class="nm">主按钮·上</span><input type="color" id="cBtn"><span class="hex" id="hBtn"></span></div>
+      <div class="crow"><span class="nm">主按钮·下</span><input type="color" id="cBtn2"><span class="hex" id="hBtn2"></span></div>
+      <div class="crow"><span class="nm">按钮文字</span><input type="color" id="cBtnT"><span class="hex" id="hBtnT"></span></div>
+      <div class="crow"><span class="nm">强调色</span><input type="color" id="cAcc"><span class="hex" id="hAcc"></span></div>
+    </div>
+    <div style="font-size:11px;color:#5D6675;margin-top:6px">强调色用在顶栏数字、顶栏图标、「提前复习」那行</div>
+  </div>
+
+  <hr>
+
+  <div class="grp">
+    <label>格子形状 <span style="color:#5D6675">（只作用于首页两条）</span></label>
+    <div class="segs" data-k="shape">
+      <button class="seg" data-v="para">平行四边形</button>
+      <button class="seg" data-v="round">圆角方块</button>
+      <button class="seg" data-v="slant">斜切</button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <label>格子数</label>
+    <div class="segs" data-k="cells">
+      <button class="seg" data-v="10">10</button>
+      <button class="seg" data-v="16">16</button>
+      <button class="seg" data-v="20">20</button>
+      <button class="seg" data-v="30">30</button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <label>格子间隙 <span id="gapV">3</span> px　·　高度 <span id="bhV">9</span> px</label>
+    <div class="rng" style="margin-bottom:7px"><input type="range" id="gap" min="0" max="8" step="1"></div>
+    <div class="rng"><input type="range" id="bh" min="5" max="16" step="1"></div>
+  </div>
+
+  <div class="grp">
+    <label>发光强度</label>
+    <div class="segs" data-k="glow">
+      <button class="seg" data-v="off">不发光</button>
+      <button class="seg" data-v="weak">弱</button>
+      <button class="seg" data-v="mid">中</button>
+      <button class="seg" data-v="strong">强</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="grp">
+    <label>数据（改这个看进度怎么走）</label>
+    <div class="pair" style="margin-bottom:7px;">
+      今日新词 <input id="nt" type="number" min="1" max="999"> 已学 <input id="nd" type="number" min="0" max="999">
+    </div>
+    <div class="pair">
+      待复习 <input id="rt" type="number" min="0" max="999"> 已复习 <input id="rd" type="number" min="0" max="999">
+    </div>
+  </div>
+
+  <div class="grp">
+    <label>主页底部 <span style="color:#5D6675">（可叠着开；词汇画像已挪到「全部单词」页）</span></label>
+    <div class="segs" data-k="footDeco">
+      <button class="seg" data-v="1">装饰</button>
+      <button class="seg" data-v="0">不要装饰</button>
+    </div>
+    <div class="segs" data-k="decoStyle" style="margin-top:6px">
+      <button class="seg" data-v="art">生成插画</button>
+      <button class="seg" data-v="line">手绘线条</button>
+    </div>
+    <div class="segs" data-k="footQuote" style="margin-top:6px">
+      <button class="seg" data-v="1">鼓励语</button>
+      <button class="seg" data-v="0">不要</button>
+    </div>
+    <div class="segs" data-k="footData" style="margin-top:6px">
+      <button class="seg" data-v="1">7 天数据行</button>
+      <button class="seg" data-v="0">不要</button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <label>背景点阵</label>
+    <div class="segs" data-k="bgpat">
+      <button class="seg" data-v="1">开</button>
+      <button class="seg" data-v="0">关</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn2 primary" id="copy">复制配置 JSON</button>
+    <button class="btn2" id="reset">重置</button>
+  </div>
+  <textarea class="json" id="json" readonly></textarea>
+</div>
+
+<script>
+/* ========== 三套整体风格：只决定底/卡/字/线，不决定进度条和按钮色 ========== */
+const STYLES = {
+  dark:    {name:"深色",       bg:"#0B1018", card:"#121A26", line:"#22303F", text:"#E6EEF8", soft:"#7C8B9E", off:"#1B2534"},
+  light:   {name:"浅色",       bg:"#FBF7EF", card:"#FFFDF8", line:"#E8DEC9", text:"#2B2419", soft:"#8C8272", off:"#EAE0CC"},
+  navy:    {name:"浅蓝",       bg:"#E9F1F9", card:"#FFFFFF", line:"#CFE0EF", text:"#16293B", soft:"#6C8299", off:"#D9E6F2"},
+  /* 第 4 风格：深海军蓝 —— 与深色同一套设计，只把底色压暗偏蓝（用户要求「只换背景色」） */
+  deepnavy:{name:"深海军蓝",   bg:"#070E1C", card:"#0D1726", line:"#1B2A40", text:"#E6EEF8", soft:"#7C8B9E", off:"#16233A"}
+};
+
+/* ========== 每套风格独立的颜色，用户各自调（2026-10-24 用户已选定这组） ========== */
+const COLORS = {
+  dark:{
+    new:"#4EA8FF", rev:"#2FE0C8", hdr:"#F5C445",
+    btn:"#076fdf", btn2:"#2E7CD6", btnText:"#061522", accent:"#F5C445"
+  },
+  light:{
+    new:"#E09B2D", rev:"#4A7FB5", hdr:"#E09B2D",
+    btn:"#ffa985", btn2:"#DE9526", btnText:"#3A2400", accent:"#C98A2A"
+  },
+  navy:{
+    new:"#2F7FD1", rev:"#77cabb", hdr:"#E09B2D",
+    btn:"#23d1bd", btn2:"#2C74B8", btnText:"#04141F", accent:"#D98F1F"
+  },
+  deepnavy:{
+    new:"#4EA8FF", rev:"#2FE0C8", hdr:"#F5C445",
+    btn:"#3E93F0", btn2:"#2E7CD6", btnText:"#061522", accent:"#F5C445"
+  }
+};
+
+/* ========== 与风格无关的参数 ========== */
+const GDEF = { style:"navy", shape:"para", cells:20, gap:3, bh:9, glow:"mid", bgpat:1,
+               footData:1, footQuote:1, footDeco:1, decoStyle:"art",
+               newTotal:30, newDone:12, revTotal:20, revDone:8 };
+let G = Object.assign({}, GDEF);
+let C = JSON.parse(JSON.stringify(COLORS));
+
+/* URL 参数：?style=light&foot=deco&cells=20 ，方便直接定位某种组合 */
+(function(){
+  try{
+    const qp = new URLSearchParams(location.search);
+    ["style","foot","shape","glow","decoStyle"].forEach(k=>{
+      const v = qp.get(k);
+      if(v && (k!=="style" || STYLES[v])) G[k] = v;
+    });
+    ["cells","gap","bh"].forEach(k=>{ const v=qp.get(k); if(v!==null) G[k]=Number(v); });
+    ["footDeco","footQuote","footData"].forEach(k=>{ const v=qp.get(k); if(v!==null) G[k]=Number(v); });
+    const bg = qp.get("bgpat"); if(bg!==null) G.bgpat = Number(bg);
+  }catch(e){}
+})();
+
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+
+/* #RRGGBB -> rgba()，光晕用 */
+function rgba(hex, a){
+  let h = String(hex).replace("#","");
+  if(h.length===3) h = h.split("").map(x=>x+x).join("");
+  const n = parseInt(h,16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+}
+
+/* ========== 应用样式 ========== */
+function apply(){
+  const t = STYLES[G.style], c = C[G.style], ph = $("#phone");
+  ph.style.background = t.bg;
+  ph.style.setProperty("--h-bg", t.bg);
+  ph.style.setProperty("--h-card", t.card);
+  ph.style.setProperty("--h-line", t.line);
+  ph.style.setProperty("--h-text", t.text);
+  ph.style.setProperty("--h-soft", t.soft);
+  ph.style.setProperty("--c-off", t.off);
+
+  ph.style.setProperty("--c-on", c.new);
+  ph.style.setProperty("--c-alt", c.rev);
+  ph.style.setProperty("--c-hdr", c.hdr);
+  ph.style.setProperty("--c-on-glow", rgba(c.new,.72));
+  ph.style.setProperty("--c-alt-glow", rgba(c.rev,.72));
+  ph.style.setProperty("--c-btn", c.btn);
+  ph.style.setProperty("--c-btn2", c.btn2);
+  ph.style.setProperty("--c-btnText", c.btnText);
+  ph.style.setProperty("--c-btnsh", rgba(c.btn2,.42));
+  ph.style.setProperty("--c-accent", c.accent);
+
+  ph.style.setProperty("--gap", G.gap+"px");
+  ph.style.setProperty("--bh", G.bh+"px");
+  ph.style.setProperty("--gg", (G.bh*0.72).toFixed(1)+"px");
+  ph.classList.toggle("bgpat", !!G.bgpat);
+
+  const dn = $("#dotNew"), dr = $("#dotRev");
+  if(dn) dn.style.background = c.new;
+  if(dr) dr.style.background = c.rev;
+}
+
+/* ========== 格子 ========== */
+function barCls(){
+  let s = "bar " + G.shape;
+  if(G.glow !== "off") s += " glow" + (G.glow==="mid" ? "" : "-"+G.glow);
+  return 'class="'+s.trim()+'"';
+}
+function barHtml(id, n, on, alt){
+  let h = '<span '+barCls()+' id="'+id+'">';
+  for(let i=0;i<n;i++){
+    h += '<i class="'+(i<on ? (alt?"on alt":"on") : "")+'"></i>';
+  }
+  return h+'</span>';
+}
+
+/* ========== 顶栏：细条，绝不放格子 ========== */
+function renderHdr(){
+  const c = C[G.style];
+  const tot = G.newTotal + G.revTotal;
+  const done = Math.min(G.newDone,G.newTotal) + Math.min(G.revDone,G.revTotal);
+  const p = tot>0 ? Math.min(100, Math.round(done/tot*100)) : 0;
+  const h = '<span class="ttl">今日学习</span>'
+    + '<span class="grow" style="font-size:11px;color:'+c.accent+'"><b>'+done+'</b>/'+tot+' · '+p+'%</span>'
+    + '<span class="thinbar"><i style="width:'+p+'%"></i></span>'
+    + '<button class="hb undo" title="撤销上一步">↶</button>'
+    + '<button class="hb">美音·女</button>'
+    + '<button class="hb ic" title="重新排">↻</button>'
+    + '<button class="hb ic" title="主题">☀</button>';
+  $("#hdr").innerHTML = h;
+}
+
+/* ========== 主体 ========== */
+function renderBody(){
+  const n = G.cells;
+  const onN = Math.round(n * Math.min(1, G.newDone/Math.max(1,G.newTotal)));
+  const onR = Math.round(n * Math.min(1, G.revDone/Math.max(1,G.revTotal)));
+  $("#nwNum").textContent = G.newDone+"/"+G.newTotal;
+  $("#rvNum").textContent = G.revDone+"/"+G.revTotal;
+  $("#barNew").outerHTML = barHtml("barNew", n, onN, false);
+  $("#barRev").outerHTML = barHtml("barRev", n, onR, true);
+  const left = Math.max(0,(G.newTotal-G.newDone)+(G.revTotal-G.revDone));
+  $("#bigNum").innerHTML = left+'<span>个词待处理</span>';
+  $("#bigSub").textContent = "约 "+Math.max(1,Math.round(left*0.17))+" 分钟";
+}
+
+/* ========== 底部留白：4 套方案 ========== */
+const PROFILE = { mastered:8240, learning:1380, star:156, total:37308 };
+const WEEK = ["一","二","三","四","五","六","日"];
+const WEEKON = [1,0,1,0,1,1,0];   // 一五六打卡，本周 3 天、连续 2 天
+const TODAY = 5;                   // 今天周六
+const QUOTES = [
+  "每一次重复，都是记忆在<b>变牢</b>。",
+  "今天多记一个词，明天多一分<b>底气</b>。",
+  "慢一点没关系，<b>别停下来</b>就好。",
+  "你走过的弯路，最后都会变成<b>语感</b>。",
+  "背不下去的时候，就<b>再背一个</b>。"
+];
+let quoteIdx = 0;
+
+function renderFoot(){
+  const z = $("#footzone"), c = C[G.style], t = STYLES[G.style];
+  const lightish = (G.style === "light" || G.style === "navy");
+
+  /* 文字在前、装饰在后：装饰现在是一条独立的底部区域，不再和文字抢同一块像素 */
+  let html = "";
+  let inner = "";
+  if(G.footQuote){
+    inner += '<div class="fz-quote" id="qtTap" title="点一下换一句">'
+           + '<span class="mark">“</span>' + QUOTES[quoteIdx] + '</div>';
+  }
+  if(G.footData){
+    inner += '<div class="fz-data">最近 7 天答了 <b>218</b> 次 · 连续 <b>2</b> 天</div>';
+  }
+  if(inner) html += '<div class="fz-content">'+inner+'</div>';
+
+  if(G.footDeco){
+    if(G.decoStyle === "art"){
+      html += lightish ? decoArt(true) : decoArt(false);
+    }else{
+      html += lightish ? decoInk(t,c) : decoNeon(t,c);
+    }
+  }
+  z.innerHTML = html || '<div class="fz-content"></div>';
+
+  const q = $("#qtTap");
+  if(q) q.onclick = ()=>{ quoteIdx = (quoteIdx+1) % QUOTES.length; renderFoot(); };
+}
+
+/* 装饰 · 生成插画（贴底 + 混合模式融进底色，不抠图）
+   明亮 = 藏书阁 + 柳枝桃枝 + 远山；深色 = 机甲装甲 + 线缆 + 青色灯带 */
+function decoArt(lightish){
+  const src = lightish ? "_assets/deco_ink.png" : "_assets/deco_mecha.png";
+  const cls = lightish ? "ink" : "mecha";
+  return '<div class="fz-deco">'
+    + '<img class="decoimg '+cls+'" src="'+src+'" alt="">'
+    + '<div class="veil"></div>'
+    + '</div>';
+}
+
+/* 装饰 · 明亮国风：远山 + 藏书阁 + 桃枝（自绘，无外部素材）
+   ⚠ 这版是占位，细腻版待定（见汇报：AI 生图 / CC0 素材 / 精修 SVG 三条路） */
+function decoInk(t,c){
+  const ink = t.text;
+  return '<div class="fz-deco">'
+    + '<svg viewBox="0 0 332 132" preserveAspectRatio="xMidYMax slice">'
+    +   '<path d="M0,98 L34,74 L62,90 L96,66 L130,92 L164,70 L198,94 L232,72 L266,92 L300,76 L332,92 L332,132 L0,132 Z" fill="'+ink+'" opacity=".06"/>'
+    +   '<path d="M0,110 L44,88 L82,104 L120,84 L160,108 L200,88 L244,106 L286,90 L332,104 L332,132 L0,132 Z" fill="'+ink+'" opacity=".09"/>'
+    +   '<g stroke="'+ink+'" fill="none" stroke-width="1.1" opacity=".2" stroke-linecap="round" stroke-linejoin="round">'
+    +     '<path d="M18,86 L40,75 L62,86"/>'
+    +     '<path d="M14,96 L40,83 L66,96"/>'
+    +     '<path d="M22,96 L22,117 M58,96 L58,117"/>'
+    +     '<rect x="33" y="104" width="14" height="13"/>'
+    +     '<path d="M24,121 L56,121"/>'
+    +   '</g>'
+    +   '<g stroke="'+c.accent+'" fill="none" stroke-width="1.1" opacity=".35" stroke-linecap="round">'
+    +     '<path d="M332,34 C302,40 274,52 252,66 C238,75 228,82 220,88"/>'
+    +     '<path d="M276,50 C268,42 262,36 258,28"/>'
+    +     '<path d="M254,66 C248,58 244,52 242,44"/>'
+    +   '</g>'
+    +   '<g fill="'+c.accent+'" opacity=".5">'
+    +     '<circle cx="256" cy="28" r="2.2"/><circle cx="260" cy="23.5" r="1.6"/><circle cx="252" cy="23.5" r="1.6"/><circle cx="256" cy="20" r="1.4"/>'
+    +     '<circle cx="242" cy="42" r="1.9"/><circle cx="246" cy="37.5" r="1.4"/><circle cx="238" cy="37.5" r="1.4"/>'
+    +     '<circle cx="218" cy="88" r="2"/><circle cx="222" cy="84" r="1.5"/><circle cx="214" cy="84" r="1.5"/>'
+    +   '</g>'
+    + '</svg>'
+    + '<div class="veil"></div>'
+    + '</div>';
+}
+
+/* 装饰 · 深色机甲：星野 + 双光晕 + 几何山（自绘，占位版） */
+function decoNeon(t,c){
+  const pts = [[18,18,1],[42,34,.8],[70,14,1.1],[96,40,.7],[124,22,.9],[150,46,.6],
+               [178,16,1],[204,38,.8],[232,20,1.1],[258,44,.7],[286,18,.9],[312,36,.8],
+               [54,58,.6],[140,62,.7],[264,62,.6],[106,12,.7],[196,10,.8]];
+  let stars = "";
+  pts.forEach(p=>{ stars += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'"/>'; });
+  return '<div class="fz-deco">'
+    + '<svg viewBox="0 0 332 132" preserveAspectRatio="xMidYMax slice">'
+    +   '<defs>'
+    +     '<radialGradient id="ng1" cx="76%" cy="14%" r="72%"><stop offset="0" stop-color="'+c.accent+'" stop-opacity=".30"/><stop offset="1" stop-color="'+c.accent+'" stop-opacity="0"/></radialGradient>'
+    +     '<radialGradient id="ng2" cx="14%" cy="88%" r="64%"><stop offset="0" stop-color="'+c.new+'" stop-opacity=".24"/><stop offset="1" stop-color="'+c.new+'" stop-opacity="0"/></radialGradient>'
+    +   '</defs>'
+    +   '<rect width="332" height="132" fill="url(#ng1)"/>'
+    +   '<rect width="332" height="132" fill="url(#ng2)"/>'
+    +   '<g fill="#FFFFFF" opacity=".72">'+stars+'</g>'
+    +   '<path d="M0,120 L54,68 L92,98 L136,56 L188,102 L228,74 L276,106 L332,80 L332,132 L0,132 Z" fill="'+c.new+'" opacity=".07"/>'
+    +   '<path d="M0,120 L54,68 L92,98 L136,56 L188,102 L228,74 L276,106 L332,80" fill="none" stroke="'+c.rev+'" stroke-width="1" opacity=".38"/>'
+    + '</svg>'
+    + '<div class="veil"></div>'
+    + '</div>';
+}
+
+function render(){
+  apply();
+  renderHdr();
+  renderBody();
+  renderFoot();
+  syncUI();
+}
+
+/* ========== UI 同步 ========== */
+function syncUI(){
+  $("#styleSegs").querySelectorAll(".seg").forEach(b=>b.classList.toggle("on", b.dataset.v===G.style));
+  $("#curStyle").textContent = STYLES[G.style].name;
+  const c = C[G.style];
+  const map = {cNew:["new","hNew"], cRev:["rev","hRev"], cHdr:["hdr","hHdr"],
+               cBtn:["btn","hBtn"], cBtn2:["btn2","hBtn2"], cBtnT:["btnText","hBtnT"], cAcc:["accent","hAcc"]};
+  Object.keys(map).forEach(id=>{
+    const k = map[id][0], hk = map[id][1];
+    $("#"+id).value = c[k];
+    $("#"+hk).textContent = String(c[k]).toUpperCase();
+  });
+  $$(".segs[data-k]").forEach(box=>{
+    const k = box.dataset.k;
+    box.querySelectorAll(".seg").forEach(b=>{
+      if(k==="bgpat") b.classList.toggle("on", String(G.bgpat)===b.dataset.v);
+      else if(k==="cells") b.classList.toggle("on", String(G.cells)===b.dataset.v);
+      else if(k.indexOf("foot")===0) b.classList.toggle("on", String(G[k])===b.dataset.v);
+      else b.classList.toggle("on", G[k]===b.dataset.v);
+    });
+  });
+  $("#gap").value = G.gap; $("#gapV").textContent = G.gap;
+  $("#bh").value = G.bh; $("#bhV").textContent = G.bh;
+  $("#nt").value = G.newTotal; $("#nd").value = G.newDone;
+  $("#rt").value = G.revTotal; $("#rd").value = G.revDone;
+  $("#json").value = JSON.stringify(exportCfg(), null, 2);
+}
+
+function exportCfg(){
+  return {
+    style: G.style, shape: G.shape, cells: G.cells, gap: G.gap, bh: G.bh,
+    glow: G.glow, bgpat: !!G.bgpat,
+    footDeco: !!G.footDeco, footQuote: !!G.footQuote, footData: !!G.footData, colors: C
+  };
+}
+
+/* ========== 预设配色（只改进度条三色） ========== */
+const PRESETS = {
+  bluecyan:{new:"#4EA8FF", rev:"#2FE0C8", hdr:"#F5C445"},
+  orange:  {new:"#E09B2D", rev:"#B5793A", hdr:"#E09B2D"},
+  green:   {new:"#3DDC9A", rev:"#D8E04A", hdr:"#3DDC9A"},
+  purple:  {new:"#A47BFF", rev:"#FF7BC4", hdr:"#A47BFF"},
+  cyan2:   {new:"#35D6E8", rev:"#8B7BFF", hdr:"#35D6E8"}
+};
+
+/* ========== 事件 ========== */
+$("#styleSegs").onclick = e=>{
+  const b = e.target.closest(".seg"); if(!b) return;
+  G.style = b.dataset.v;
+  render();
+};
+
+$("#presetSegs").onclick = e=>{
+  const b = e.target.closest(".seg"); if(!b) return;
+  const p = PRESETS[b.dataset.v]; if(!p) return;
+  const c = C[G.style];
+  c.new = p.new; c.rev = p.rev; c.hdr = p.hdr;
+  render();
+};
+
+const colorMap = {cNew:"new", cRev:"rev", cHdr:"hdr", cBtn:"btn", cBtn2:"btn2", cBtnT:"btnText", cAcc:"accent"};
+Object.keys(colorMap).forEach(id=>{
+  $("#"+id).oninput = e=>{
+    C[G.style][colorMap[id]] = e.target.value;
+    render();
+  };
+});
+
+$$(".segs[data-k]").forEach(box=>{
+  box.onclick = e=>{
+    const b = e.target.closest(".seg"); if(!b) return;
+    const k = box.dataset.k, v = b.dataset.v;
+    if(k==="bgpat") G.bgpat = Number(v);
+    else if(k==="cells") G.cells = Number(v);
+    else if(k.indexOf("foot")===0) G[k] = Number(v);
+    else G[k] = v;
+    render();
+  };
+});
+
+$("#gap").oninput = e=>{ G.gap = +e.target.value; render(); };
+$("#bh").oninput  = e=>{ G.bh  = +e.target.value; render(); };
+
+["nt","nd","rt","rd"].forEach(id=>{
+  $("#"+id).oninput = e=>{
+    const v = Math.max(0, Number(e.target.value)||0);
+    if(id==="nt") G.newTotal = Math.max(1,v);
+    if(id==="nd") G.newDone = v;
+    if(id==="rt") G.revTotal = v;
+    if(id==="rd") G.revDone = v;
+    render();
+  };
+});
+
+$("#goBtn").onclick = ()=>{
+  if(G.newDone < G.newTotal) G.newDone++;
+  else if(G.revDone < G.revTotal) G.revDone++;
+  else return;
+  render();
+};
+
+$("#copy").onclick = ()=>{ copyText(JSON.stringify(exportCfg(), null, 2)); };
+$("#reset").onclick = ()=>{
+  G = Object.assign({}, GDEF);
+  C = JSON.parse(JSON.stringify(COLORS));
+  render();
+};
+
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(
+      ()=>alert("配置已复制，发给我就行"),
+      ()=>fallback(txt)
+    );
+  }else fallback(txt);
+}
+function fallback(txt){
+  const ta = $("#json"); ta.value = txt; ta.select();
+  try{ document.execCommand("copy"); alert("配置已复制"); }
+  catch(e){ alert("复制失败，请手动选中下面的 JSON"); }
+}
+
+render();
+</script>
+</body>
+</html>

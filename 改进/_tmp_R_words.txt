@@ -1,0 +1,425 @@
+real|adj.|真的
+research|n.|研究
+record|n.|记录
+result|n.|结果
+rate|n.|比率
+reading|n.|阅读
+range|n.|范围
+review|n.|回顾
+race|n.|赛跑
+risk|n.|风险
+respect|n.|尊敬
+rock|n.|岩石
+regular|adj.|定期的
+reach|vt.|到达
+rule|n.|规则
+religious|adj.|宗教的
+royal|adj.|王室的
+rose|n.|玫瑰
+rise|vi.|上升
+rare|adj.|稀少的
+request|n.|请求
+roll|v.|滚动
+reference|n.|参考
+reduce|vt.|减少
+remove|vt.|移开
+ray|n.|光线
+reserve|vt.|预订
+row|n.|一排
+register|v.|登记
+rent|n.|租金
+represent|vt.|代表
+representative|n.|代表
+roof|n.|屋顶
+raw|adj.|生的
+reform|n.|改革
+respond|vi.|回答
+reply|v.|回答
+repeat|vt.|重复
+rough|adj.|粗糙的
+relative|n.|亲戚
+rescue|vt.|营救
+rush|vi.|冲
+refer|vi.|提到
+rank|n.|等级
+rail|n.|栏杆
+repair|vt.|修理
+root|n.|根
+reflect|vt.|反射
+refuse|v.|拒绝
+rapid|adj.|迅速的
+regret|vt.|后悔
+routine|n.|常规
+regard|vt.|把…视为
+reward|n.|报酬
+rocket|n.|火箭
+ruin|vt.|毁坏
+recover|vi.|康复
+relax|vi.|放松
+relate|vi.|有关
+rubber|n.|橡胶
+resist|v.|抵抗
+rat|n.|老鼠
+rainbow|n.|彩虹
+rope|n.|绳子
+rabbit|n.|兔子
+retire|vi.|退休
+reject|vt.|拒绝
+resign|vi.|辞职
+roast|vt.|烤
+razor|n.|剃刀
+rot|vi.|腐烂
+remark|n.|评论
+refresh|vt.|使恢复精神
+rag|n.|破布
+riddle|n.|谜
+right|n.|权利, 右边, 正义, 右派, 公正
+read|v.|读, 阅读, 理解
+run|n.|跑, 赛跑, 奔跑, 奔跑的路程, 趋向, 流出, 运转时间, 连续
+room|n.|房间, 空位, 场所
+remember|vt.|记得, 回忆起, 记住, 铭记, 纪念
+reason|n.|理由, 原因, 理智, 道理, 前提, 理性
+red|a.|红的, 红色的, 红肿的, 流血的
+report|n.|报告, 报道, 传说, 案情报告, 爆炸声, 成绩单
+ready|n.|预备好的状态, 现款
+road|n.|路, 道路, 公路, 途径, 方法
+rest|n.|休息, 睡眠, 安息, 稍息, 静止, 支架, 休息处, 其余者, 剩余部分
+running|n.|赛跑, 流出, 运转
+return|n.|回来, 返回, 来回票, 归还, 报答, 利润率, 报告书
+role|n.|角色, 职责, 任务
+relationship|n.|关系, 关联
+round|n.|圆, 圆形物, 巡回, 循环, 一轮, 一回合, 一局, 范围, 轮唱
+release|n.|释放, 发泄, 豁免, 发行, 释放证书
+recent|a.|最近的, 近代的, 最新的
+response|n.|反应, 回答, 响应
+river|n.|河, 江
+recently|adv.|最近
+radio|n.|无线电, 收音机, 无线电报, 无线电广播, 无线电台
+Russian|n.|俄国人, 俄语
+region|n.|区域, 地带, 地区, 领域, 范围, 区
+Russia|n.|俄国, 俄罗斯
+rich|a.|富裕的, 富饶的, 浓厚的, 贵重的
+reality|n.|实在, 事实, 实体, 逼真
+responsible|a.|有责任的, 负责的, 责任重大的
+receive|vt.|收到, 接到, 得到, 接待, 迎接, 承受
+ride|n.|骑马, 乘坐, 乘车, 搭便车
+realize|vt.|了解, 实现, 使显得逼真, 变卖
+remain|vi.|保持, 逗留, 剩余
+ring|n.|环, 环形物, 拳击场, 戒指, 角逐, 小集团, 铃声, 钟声, 声调
+remains|n.|剩余物, 废墟, 残余
+require|vt.|需要, 命令, 要求
+raise|n.|上升, 高地, 增高
+responsibility|n.|责任, 职责, 负担, 可靠性
+religion|n.|宗教, 信仰
+reaction|n.|反应, 反作用, 反动
+rain|n.|雨, 下雨, 雨天
+republican|n.|共和主义者, 共和党员
+restaurant|n.|餐馆, 饭店
+regarding|prep.|关于
+route|n.|路径, 途径, 路线
+relatively|adv.|相对地, 比较地, 相当地, 相关地
+revenue|n.|收入, 岁入, 税收, 税务局
+recommend|vt.|推荐, 介绍, 劝告, 使受欢迎, 托付
+relevant|a.|有关联的, 有关系的, 适当的, 相应的
+republic|n.|共和国, 共和政体, 团体, 界
+reasonable|a.|合理的, 明理的, 适当的
+resolution|n.|解析, 决心, 坚定, 决定, 决议, 消除, 解答, 分解
+rural|a.|乡下的, 田园的, 乡村风味的
+random|n.|随意, 随机
+recovery|n.|恢复, 复原, 痊愈, 重获
+replace|vt.|代替, 替换, 放回, 归还
+revolution|n.|革命, 大变革, 旋转, 转数, 循环
+relief|n.|减轻, 解除, 救济, 安慰, 调剂, 浮雕, 换班, (地势的)起伏
+resistance|n.|抵抗力, 反抗, 耐力, 阻力, 电阻
+retail|n.|零售
+rice|n.|米, 米饭, 稻
+retirement|n.|退休, 隐居, 撤退
+recognize|vt.|认出, 认可, 承认, 公认, 识别, 赏识
+regularly|adv.|有规则地, 一丝不苟地, 正式地
+rid|vt.|免除, 以...清除, 使获自由, 使摆脱
+Roman|n.|罗马人
+rape|n.|抢夺, 掠夺, 强奸, 葡萄渣, 芸苔
+regardless|a.|不管, 不注意, 不顾
+recognition|n.|赞誉, 认得, 识别, 承认, 认可, 认识
+reputation|n.|名誉, 名声, 声望
+railway|n.|铁路, 轨道
+ridiculous|a.|荒谬的, 可笑的
+rating|n.|等级, 额定功率, 责骂
+respectively|adv.|各自地, 独自地, 个别地, 分别地
+replacement|n.|归还, 更换, 代替者
+rear|n.|后面, 背后, 后方
+reveal|vt.|露出, 显示, 透露, 揭露, 泄露, (神)启示
+romantic|a.|浪漫的, 风流的, 传奇性的, 夸大的, 空想的, 浪漫派的
+rarely|adv.|很少地, 罕有地
+remote|a.|遥远的, 偏僻的, 疏远的, 微少的
+recall|n.|回忆, 召回, 撤消
+rugby|n.|橄榄球, 橄榄球赛
+reduction|n.|减少, 缩影, 变化
+resource|n.|资源, 财力, 办法, 策略, 急智, 消遣
+regulation|n.|规则, 管理, 调整
+resident|n.|居民, 常驻程序, 居住者, 留鸟
+ratio|n.|比, 比率
+remind|vt.|提醒, 使想起
+resort|n.|度假胜地, 手段, 凭借, 常去之地
+reverse|n.|相反, 背面, 倒退, 挫折, 失败
+residence|n.|住宅, 居留, 驻扎, 居住期间
+roughly|adv.|概略地, 粗糙地, 粗暴地
+removal|n.|移动, 移居, 迁移, 排除, 切除
+reporter|n.|记者, 报告者
+rob|v.|抢夺, 抢掠, 剥夺
+rally|n.|重振旗鼓, 集合, 群众集会, 跌停回升
+rapidly|adv.|飞快地, 迅速地, 赶紧地
+reader|n.|读者, 读物, 文选, 校对人, 讲师
+representation|n.|表示法, 表现, 陈述, 代表
+radical|n.|激进分子, 词根, 基础, 根式, 根
+residential|a.|住宅的, 与居住有关的
+railroad|n.|铁路, 铁路公司
+romance|n.|冒险故事, 浪漫史, 传奇文学
+relation|n.|关系, 联系, 叙述, 故事, 家属, 亲戚
+racial|a.|人种的, 种族的
+regime|n.|政权, 当权期间, 政体, 社会制度, 体制, 情态
+reliable|a.|可靠的, 可信赖的
+rely|vi.|信赖, 依赖, 信任
+remarkable|a.|不平常的, 值得注意的, 显著的
+revenge|n.|报仇, 复仇, 报复
+radiation|n.|辐射
+realise|vt.|实现, 认识到, 体会到, 了解, 认清, 使显得逼真, 变卖财产为现钱
+requirement|n.|需求, 必要条件, 要求
+rip|n.|裂痕, 破绽, 拉裂, 浪子, 巨浪
+rude|a.|粗鲁无礼的, 粗陋的, 粗暴的, 原始的, 未开化的, 大略的, 崎岖不平的, 狂暴的
+robot|n.|机械人, 自动机械, 机械般工作的人
+reception|n.|接待, 接受, 招待会
+recipe|n.|食谱, 处方, 秘诀
+repeatedly|adv.|重复地, 再三地
+radar|n.|雷达, 无线电探测器
+regards|n.|问候, 致意
+raid|n.|袭击, 突袭, 搜捕
+respective|a.|分别的, 各自的
+restore|vt.|回复, 恢复, 归还, 修补, 修复
+rifle|n.|来复枪, 步枪
+rival|n.|对手, 竞争者
+runner|n.|跑步者, 赛跑者, 送信人, 走私船, 操作者, 滑槽
+reflection|n.|反映, 沉思, 映像, 想法, 责难
+resolve|vi.|决定, 分解, 决心
+revolutionary|n.|革命者, 革命党人
+react|vi.|起反应, 起作用, 反攻
+realistic|a.|现实的, 逼真的, 现实主义的, 实在论的
+retain|vt.|保持, 保有, 留住, 记得, 付定金聘请
+rod|n.|竿, 笞鞭, 小枝
+retreat|n.|休息寓所, 撤退, 隐居, 退避
+rap|n.|轻敲, 拍击, 责骂, 无价值的东西
+resume|vt.|重新开始, 取回, 恢复
+ridge|n.|脊, 山脊, 山脉
+rage|n.|愤怒, 情绪激动, 狂暴
+receiver|n.|接收器
+recommendation|n.|推荐, 介绍, 推荐信, 劝告
+riot|n.|暴动, 喧闹, 放纵
+rebel|n.|叛徒, 反叛者
+repairs|n.|备件
+rotation|n.|旋转, 循环, 轮流
+reed|n.|芦苇, 芦笛, 簧舌, 纤弱的人
+reign|v.|为王，为君
+rational|a.|理性的, 合理的
+realm|n.|王国, 领土, 领域
+rhythm|n.|旋律, 节奏, 韵律, 匀称, 张弛节律
+recreation|n.|娱乐, 消遣, 休息, 再创造
+ranch|n.|大牧场
+remainder|n.|剩余物, 其他人, 残余, 余数
+resignation|n.|辞职, 辞呈, 听从
+rider|n.|骑手, (文件后的)附件, 扶手
+ritual|n.|仪式, 典礼, 宗教仪式
+reasoning|n.|推论, 推理, 论证
+recruitment|n.|新兵征召
+resistant|n.|抵抗者, 反抗者
+roller|n.|滚筒, 滚轴, 压路机
+refugee|n.|难民, 流亡者
+ruby|n.|红宝石, 深红色
+robbery|n.|抢掠, 抢夺
+rub|n.|摩擦, 困难, 障碍, 磨损处
+revelation|n.|揭露, 泄露, 发觉, 默示, 启示
+reservation|n.|保留, 预定, 保留品, 保留地
+rebellion|n.|谋反, 叛乱, 反抗
+recipient|a.|领受的, 容易接受的, 感受性强的
+refund|n.|偿还
+robust|a.|健康的, 强健的, 要用力气的, 坚定的, 粗野的
+readily|adv.|迅速地, 轻易地, 乐意地
+regiment|n.|（军队）团, 大量（人或物）
+reunion|n.|团圆, 重聚
+receipt|n.|收据, 收入, 收到
+recognise|vt.|认识, 辩认, 认出, 承认, 认可, 清楚地认识到, 自认, 公认, 赏识, 准许某人发言
+reliability|n.|信度, 可靠性
+researcher|n.|研究人员
+refuge|n.|避难所, 安全地带, 避难, 庇护
+rack|n.|架, 行李架, 饲草架, 搁物架, 痛苦, 折磨, 齿条, 行云团
+rebuild|vt.|改建, 重建, 改造
+rejection|n.|拒绝, 抛弃, 驳回, 被抛弃的东西, 呕出物
+reservoir|n.|贮水池, 贮藏处, 贮备, 水库
+recruit|n.|新兵, 新手, 新会员, 补给品
+regulate|vt.|管理, 控制, 调节, 调整, 校准
+renaissance|n.|复活, 复兴, 文艺复兴
+repeal|n.|废止, 撤消
+rubbish|n.|废物, 垃圾, 胡说
+radius|n.|半径, 范围, 辐射光线
+referee|n.|仲裁人, 调解人, 裁判员
+relay|n.|驿马, 替班, 中继, 接力
+rig|n.|装备, 帆装
+recession|n.|后退, 凹处, 衰退, 归还
+rim|n.|边, 轮缘, 框
+ruler|n.|统治者, 管理者, 尺, 直尺
+reactor|n.|反应者, 反应器, 反应堆, 电抗器
+reef|n.|暗礁, 礁, 缩帆
+refusal|n.|拒绝, 推却, 优先决定权
+rainfall|n.|降雨, 降雨量
+reckless|a.|不介意的, 大意的, 鲁莽的, 不顾后果的
+remedy|n.|药物, 治疗法, 治疗, 补救, 赔偿
+revision|n.|校订, 修正, 修订本, 修订版
+reliance|n.|信任, 信赖, 受信赖的人(或事)
+reluctant|a.|不情愿的, 勉强的
+retention|n.|保持, 留置, 保留, 保持力, 保留物, 记忆, 停滞, 固位
+ribbon|n.|缎带, 色带, 带状物
+rotten|a.|腐烂的, 恶臭的, 堕落的, 风化的, 虚弱的
+restrict|vt.|限制, 限定, 约束
+royalty|n.|皇室, 王族成员, 王权, 特权阶层, 庄严
+reproduction|n.|再现, 复制, 生殖, 繁殖, 复制品
+render|vt.|回报, 给于, 付给, 汇报, 提出, 舍弃, 反映, 表示, 表演, 致使, 执行, 实施
+relieve|vt.|减轻, 救济, 解除, 使免除, 换...的班, 使得到调剂, 使不单调, 衬托, 使显著
+reckon|vt.|计算, 总计, 估计, 认为, 猜想
+restriction|n.|限制, 限定, 约束
+rigid|a.|坚硬的, 刚性的, 严格的, 精密的, 刻板的
+rainy|a.|下雨的, 多雨的
+renovation|n.|革新, 刷新, 修理
+rust|n.|锈, 生锈, 衰退
+renew|vt.|使更新, 使恢复, 复兴, 修补, 补充, 继续, 重订, 重申, 续借
+resemble|vt.|相似, 类似
+revolt|n.|叛乱, 反抗, 反感
+rumor|n.|谣言, 传闻
+radioactive|a.|放射性的, 有放射能的
+realization|n.|实现, 领悟, 实得
+rug|n.|小块地毯, 揭露某人
+recorder|n.|记录员, 录音机
+respectable|a.|值得尊重的, 人格高尚的, 相当数量的
+respectful|a.|表示尊敬的, 有礼貌的, 谦恭的
+roar|n.|吼, 咆哮, 轰鸣
+retrieve|vt.|取回, 挽回, 弥补, 恢复, 补偿, 回忆, 检索
+reel|n.|卷轴, 一卷, 纺车, 旋转, 蹒跚
+rehearsal|n.|预演, 排演, 练习, 叙述, 复述
+reinforce|vt.|加强, 增援, 补充
+revive|vt.|使苏醒, 使复兴, 使振奋, 回想起, 重播
+rigorous|a.|严厉的, 严酷的, 严格的, 苛刻的, 严密的, 精确的
+rash|a.|轻率的, 匆忙的, 鲁莽的
+reside|vi.|住, 居留, 属于
+ripe|a.|成熟的, 熟练的, 成年的
+repay|v.|偿还, 报答, 报复
+resonance|n.|共鸣, 回声, 反响, 谐振, 共振
+ruthless|a.|无情的, 残忍的, 毫不留情的, 彻底的
+restraint|n.|抑制, 克制, 束缚
+refrain|n.|重复的话, 叠句, 副歌
+reproduce|v.|繁殖, 再生, 复制, 生殖
+rectangular|a.|成直角的
+refrigerator|n.|电冰箱, 冷藏库
+resentment|n.|怨恨, 愤恨
+rotary|a.|旋转的, 轮流的
+rusty|a.|生锈的, 腐蚀的, 生疏的, 顽固的, 腐烂的
+restless|a.|不安静的, 慌张的, 休息不充分的
+redundant|a.|多余的, 过多的, 冗长的
+resemblance|n.|相似处, 类似, 肖像
+rib|n.|肋骨, 肋状物, 笑话
+rotate|a.|辐状的
+rhyme|n.|韵, 押韵, 韵文
+radically|adv.|根本地, 完全地
+reap|vt.|收割, 收获, 获得
+residual|a.|残渣的, 剩余的
+robe|n.|宽松长袍, 礼服, 披肩, 覆盖物
+repression|n.|抑制, 压抑, 制止
+reconcile|vt.|使和解, 调停, 使和谐, 使一致, 使听从
+radiant|a.|发光的, 明亮的, 辐射的, 容光焕发的
+refinery|n.|精炼厂
+repetition|n.|重复, 背诵, 循环, 复制品, 副本
+retrospective|a.|回顾的, 怀旧的, 在后面的
+revise|n.|校订, 修正, 改样
+rinse|n.|清洗, 染发, 染发剂
+reviewer|n.|评论者, 书评作者, 评论家, 剧评家, 报刊评论家
+rewrite|vt.|重写, 改写, 改写新闻, 书面答复
+rejoice|vt.|使欢喜
+roam|v.|漫游, 闲逛, 徜徉
+radial|a.|光线的, 光线状的, 放射状的, 半径的, 径向的
+reclaim|vt.|开垦, 改造, 感化, 纠正, 回收
+repertoire|n.|全部剧目, 全部技能, 全部节目, 全部作品
+ripple|n.|涟波, 涟漪, 波纹, 粗钢梳
+rainforest|n.|雨林
+robber|n.|强盗, 盗贼
+rake|n.|耙子, 钱耙, 斜度, 浪子
+resent|vt.|愤恨, 憎恶, 怨恨
+rumour|n.|谣言, 传闻
+rein|n.|缰绳, 统治, 支配
+retard|n.|阻止, 延迟
+reuse|vt.|再使用
+rattle|vt.|使嘎嘎响, 喋喋不休地说
+recycle|vt.|使再循环, 重新利用, 再制
+repent|vi.|后悔, 懊悔, 忏悔
+radiator|n.|暖气装置, 散热器, 辐射体
+relativity|n.|有关系, 相关性, 相对性
+ridicule|n.|嘲笑, 愚弄, 笑柄
+racket|n.|球拍, 喧闹, 杂乱无章
+roundabout|a.|迂回的, 委婉的
+redundancy|n.|过多, 冗长, 累赘, 多余, 冗余位, 冗余度, 冗余码, 多余信息
+relish|n.|滋味, 风味, 美味, 爱好, 食欲, 调味品
+rooster|n.|公鸡, 栖息的鸟
+reassure|vt.|使...安心, 向...再保证
+remnant|n.|剩余, 零料, 遗迹
+retrospect|n.|回顾, 追忆, 回溯
+recite|v.|背诵, 朗读, 叙述
+refine|vt.|精炼, 净化, 使优雅, 使精炼
+rupture|n.|破裂, 断裂, 裂开, 决裂, 不和
+reassurance|n.|安心, 放心, 再保证
+restrain|vt.|抑制, 阻止, 束缚
+receptionist|n.|接待员
+reptile|n.|爬行动物, 爬虫, 卑鄙的人
+rectangle|n.|长方形, 矩形
+recurrent|a.|再发生的, 定期重复的, 循环的
+requisite|n.|必需品, 要素, 必要物品
+revolve|v.|(使)旋转, 反复考虑, 循环出现
+rewind|vt.|重绕
+reciprocal|a.|互惠的, 相互的, 相等的, 倒数的, 彼此相反的
+redirect|vt.|重新寄送, 使改道, 使改方向
+recurrence|n.|再现, 再发生, 反复, 循环
+repel|vt.|逐退, 抵制, 使厌恶, 抗御
+rapture|n.|兴高采烈, 着迷, 欢天喜地, 狂喜
+rectify|vt.|订正, 矫正, 改正, 调正, 校正, 精馏, 整流
+regenerate|vt.|使再生, 重建, 革新
+refute|vt.|反驳, 驳斥
+resultant|a.|结果的, 合成的
+resolute|n.|果断的人
+rut|n.|辙迹, 凹槽, 常规, 惯例, 发情期
+rebuke|n.|指责, 谴责, 非难
+rouse|n.|觉醒, 奋起, 干杯
+repressive|a.|压抑的, 抑制的, 镇压的
+rascal|n.|流氓, 无赖, 坏蛋, 淘气鬼
+regenerative|a.|再生的, 更生的, 更新的
+reimburse|vt.|付还, 偿还, 赔偿
+renovate|vt.|更新, 革新, 刷新, 修复, 使恢复活力
+regularity|n.|规则性, 匀整, 正规, 经常
+raisin|n.|葡萄干
+refreshments|n.|茶点
+radiate|vt.|放射, 散发, 辐射, 传播, 广播
+refreshment|n.|点心, 起提神作用的事物, 精神爽快
+reproach|n.|责备, 耻辱
+radioactivity|n.|放射性
+retort|n.|反驳, 顶嘴, 蒸馏器, 曲颈甑
+ramble|n.|漫步, 随笔
+repress|vt.|镇压, 抑制, 压制
+radium|n.|镭
+radish|n.|小萝卜
+recede|vi.|向后退, 退却, 收回, 降低, 减弱
+recollect|vt.|回忆, 回想, 忆起
+raincoat|n.|雨衣
+rejuvenate|vt.|使年轻, 使复原, 使恢复精神
+rigour|n.|严格, 严厉, 苛刻, 严酷, 严密, 精确
+recur|vi.|复发, 回到, 重现, 再来, 诉诸, 采用, 循环
+ripen|vt.|使成熟
+relegate|vt.|驱逐, 使降低地位, 把...归类, 把...委托给
+rapidity|n.|迅速, 急速, 速度
+retell|vt.|再讲, 重复, 重说
+reflexion|n.|反射, 反照 (reflection 的变体)
+retrospection|n.|回顾, 追忆, 反省
+reservior|n.|贮水池,贮藏处,贮备

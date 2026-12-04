@@ -1,0 +1,47 @@
+# 词形家族 · 伪词清理清单
+# 判据：该形式在英语里是否存在独立用法。存在→留（哪怕它是 -ing/-ed）；不存在→删。
+# 格式：词头 <TAB> 派生形式 <TAB> 中文 <TAB> 理由
+# 手工逐条判，分 7 批累加。批次 b1 已判（41 条）。
+
+appal	appalled	惊骇的	与 appall 条重复（同词异写，两条都列了）
+appall	appalled	惊骇的	上一条的重复项
+ban	banning	禁止	纯动名词，the banning of 是语法形式不是独立词条
+bang	banging	砰砰声	纯动名词硬造成名词
+bark	barking	吠叫声	纯动名词硬造成名词
+beg	begging	乞讨	纯动名词
+boost	boosting	推进	纯动名词
+boss	bossing	指挥	纯动名词
+bow	bowing	鞠躬	纯动名词
+bridge	bridging	架桥	纯动名词
+brush	brushing	刷拭	纯动名词
+bubble	bubbled	起泡的	bubbled 不是形容词，词性标错
+cage	caging	装笼	纯动名词，且 caging 英语无此名词用法
+cap	capping	封顶	纯动名词
+chase	chasing	追逐	纯动名词
+chatter	chattering	喋喋不休	纯动名词
+check	checking	检查	纯动名词
+chew	chewing	咀嚼	纯动名词
+chop	chopping	剁碎	纯动名词
+clap	clapping	鼓掌	纯动名词
+click	clicking	点击	纯动名词
+cling	clung	抓紧的	clung 是过去式，无形容词用法
+collapse	collapsing	虚脱的	collapsing 无「虚脱的」义项
+collide	colliding	相撞的	colliding 不作定语形容词
+comb	combing	梳理	纯动名词
+comprise	comprised	包含的	comprised 是过去式，不作定语形容词
+confront	confronting	令人面对的	英语无此词
+cough	coughing	咳嗽声	纯动名词
+count	counting	计数	纯动名词
+cradle	cradled	置于摇篮中的	英语无此形容词
+cradle	cradling	托住	纯动名词
+crane	craning	伸长脖子	纯动名词
+crawl	crawling	爬行	纯动名词
+crowd	crowding	拥挤	纯动名词
+curse	cursing	诅咒	纯动名词
+deafen	deafened	变聋的	英语无此形容词（只有 deafening）
+decree	decreed	法令的	英语无此形容词
+deem	deeming	认为	纯动名词，且 deem 极少这样用
+delegate	delegated	委派的	英语无此形容词
+delay	delaying	延误	纯动名词
+despatch	despatched	派遣的	英语无此形容词（despatch 本身是 dispatch 异写）
+devour	devouring	贪婪的	英语无此形容词

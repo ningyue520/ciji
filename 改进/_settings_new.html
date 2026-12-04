@@ -1,0 +1,292 @@
+  <!-- ===== 视图：设置 ===== -->
+  <section class="view" id="view-settings">
+    <!-- 顺序（按用户要求改回）：
+         ① 学习计划 ← 和词书是一件事，必须相邻
+         ② 词书范围
+         ③ 学习提醒
+         ④ 学习体验（可调项都在这儿）
+         ⑤ 手抄词 ⑥ 数据与备份
+         每一块都能折叠，summary 右侧直接显示当前值，折起来也看得见状态。 -->
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldPlan" open>
+        <summary><span class="p-num">#</span><span class="f-title">学习计划</span><span class="f-val" id="foldPlanVal">—</span></summary>
+        <div class="set-row">
+          <div>
+            <div class="s-label">每日新词数量</div>
+            <div class="s-desc">每天自动加入计划的新单词数，可用滚轴调整</div>
+          </div>
+          <div class="wheel-wrap">
+            <div class="wheel" id="dailyWheel"></div>
+            <div class="wheel-stepper">
+              <button id="dailyUp" title="每天 +1 个">▲</button>
+              <button id="dailyDown" title="每天 -1 个">▼</button>
+            </div>
+            <div class="wheel-tip">个/天</div>
+          </div>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">每日选词顺序</div>
+            <div class="s-desc">常考优先：按词频从高到低挑每日新词；字母顺序：按 A→Z 挑</div>
+          </div>
+          <div class="seg" id="orderSeg">
+            <button data-v="freq">常考优先</button>
+            <button data-v="alpha">字母顺序</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">复习间隔</div>
+            <div class="s-desc" id="ivSummary">—</div>
+          </div>
+          <button class="btn" id="ivBtn">调整</button>
+        </div>
+        <div class="set-actions">
+          <button class="btn primary" onclick="location.hash='#/plan'">查看学习计划</button>
+          <span id="planCount" class="s-desc"></span>
+        </div>
+        <details class="set-fold">
+          <summary>进阶：复习额度（一般不用管）</summary>
+          <div class="set-row">
+            <div style="flex:1;min-width:0;">
+              <div class="s-label">复习额度</div>
+              <div class="s-desc">默认<b>不限量</b>：到期的词全部加入复习，不打乱计划。<br>长期没复习、重新回归时，可开启来<b>只限制「已超时降档」的词</b>，避免一次堆几百个吓跑你；未降档的到期词不受影响。</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;">
+              <button id="quotaToggle" class="btn">关闭</button>
+              <div class="quota-stepper" id="quotaStepper">
+                <button id="quotaDown" title="减少">−</button>
+                <span id="quotaNum">30</span>
+                <button id="quotaUp" title="增加">＋</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldBooks">
+        <summary><span class="p-num">◈</span><span class="f-title">词书范围</span><span class="f-val" id="foldBooksVal">—</span></summary>
+        <div class="s-label" style="margin-bottom:6px;">学习词书</div>
+        <div class="seg wrap-seg" id="bookSeg" style="flex-wrap:wrap;">
+          <button data-v="gk">高考 3500</button>
+          <button data-v="cet4">四级</button>
+          <button data-v="cet6">六级</button>
+          <button data-v="ky">考研</button>
+          <button data-v="top2w">全部高频词</button>
+        </div>
+        <div class="s-label" style="margin:14px 0 6px;">剔除已掌握的层次</div>
+        <div class="s-desc" style="margin-bottom:6px;">选中学六级时排除四级已考词，只学新增部分；可多选。</div>
+        <div class="seg wrap-seg" id="excludeSeg" style="flex-wrap:wrap;">
+          <button data-v="gk">高考</button>
+          <button data-v="cet4">四级</button>
+          <button data-v="cet6">六级</button>
+          <button data-v="ky">考研</button>
+          <button data-v="simple">简单词</button>
+        </div>
+        <div class="set-actions">
+          <button class="btn" onclick="location.hash='#/import'">导入自己的词书</button>
+          <button class="btn red" onclick="resetToday()">重置今日进度</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldRemind">
+        <summary><span class="p-num">♪</span><span class="f-title">学习提醒</span><span class="f-val" id="foldRemindVal">—</span></summary>
+        <div class="set-row">
+          <div>
+            <div class="s-label">每日任务提醒</div>
+            <div class="s-desc">每天固定时间在通知栏提醒你完成今日任务；<b>默认关闭</b>。复习结束页也有单次「提醒我」按钮。</div>
+          </div>
+          <button id="dailyRemindToggle" class="btn">关闭</button>
+        </div>
+        <div class="set-row" id="dailyRemindTimeRow" style="display:none;">
+          <div>
+            <div class="s-label">提醒时间</div>
+            <div class="s-desc">每天这个时间发通知（24 小时制）</div>
+          </div>
+          <input type="time" id="dailyRemindTime" value="20:00">
+        </div>
+        <div class="set-row" id="testNotifRow" style="display:none;">
+          <div>
+            <div class="s-label">测试通知（仅调试版）</div>
+            <div class="s-desc">10 秒后发一条测试通知。若收不到：① 检查 系统设置→应用→词记→通知 是否允许 ② OPPO/小米等请把词记加入电池白名单</div>
+          </div>
+          <button id="testNotifBtn" class="btn">发测试</button>
+        </div>
+        <div class="set-row" id="debugStatusRow" style="display:none;">
+          <div>
+            <div class="s-label">提醒自检（仅调试版）</div>
+            <div class="s-desc">一键检查：通知权限、通知渠道、精确闹钟、电池白名单、已注册提醒、最近触发记录</div>
+          </div>
+          <button id="debugStatusBtn" class="btn">查看自检</button>
+        </div>
+        <div id="debugStatusOut" style="display:none;"></div>
+        <div id="debugStatusOps" style="display:none;">
+          <button class="btn" onclick="try{window.AndroidBridge.openNotificationSettings()}catch(e){}">通知设置</button>
+          <button class="btn" onclick="try{window.AndroidBridge.openChannelSettings()}catch(e){}">通知渠道</button>
+          <button class="btn" onclick="try{window.AndroidBridge.openBatterySettings()}catch(e){}">电池白名单</button>
+          <button class="btn" onclick="try{window.AndroidBridge.openExactAlarmSettings()}catch(e){}">闹钟设置</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldFeel">
+        <summary><span class="p-num">↻</span><span class="f-title">学习体验</span><span class="f-val" id="foldFeelVal">—</span></summary>
+        <div class="set-row">
+          <div>
+            <div class="s-label">外观</div>
+            <div class="s-desc">深色：夜里看眼睛不刺，纸面转成墨蓝；浅色：原来的米色纸感</div>
+          </div>
+          <div class="seg" id="themeSeg">
+            <button data-v="dark">深色</button>
+            <button data-v="light">浅色</button>
+          </div>
+        </div>
+
+        <div class="set-sub">动作反应</div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">认识 · 切卡动画</div>
+            <div class="s-desc" id="exitAnimDesc">—</div>
+          </div>
+          <select id="exitAnimSel" class="mini-select"></select>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">回炉 · 怎么退场</div>
+            <div class="s-desc" id="forgetAnimDesc">—</div>
+          </div>
+          <select id="forgetAnimSel" class="mini-select"></select>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">收藏 · 卡片反应</div>
+            <div class="s-desc" id="favAnimDesc">—</div>
+          </div>
+          <select id="favAnimSel" class="mini-select"></select>
+        </div>
+
+        <div class="set-sub">声音</div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">按键音效</div>
+            <div class="s-desc" id="sfxSummary">—</div>
+          </div>
+          <button class="btn" id="sfxBtn">选择</button>
+        </div>
+
+        <div class="set-sub">释义与发音</div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">释义展示</div>
+            <div class="s-desc">「完整」：揭盖后直接列出全部词性与释义；「提示」：遮盖时先提示该词有几个释义</div>
+          </div>
+          <div class="seg" id="meaningSeg">
+            <button data-v="full" class="active">完整</button>
+            <button data-v="hint">提示</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">发音来源</div>
+            <div class="s-desc">「真人发音」更标准（在线词典录音，需联网）；「系统语音」离线可用</div>
+          </div>
+          <div class="seg" id="sourceSeg">
+            <button data-v="real" class="active">真人发音</button>
+            <button data-v="tts">系统语音</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">发音口音</div>
+            <div class="s-desc">美音 / 英音，点击单词即可朗读</div>
+          </div>
+          <div class="seg" id="accentSeg">
+            <button data-v="us" class="active">美音</button>
+            <button data-v="uk">英音</button>
+          </div>
+        </div>
+        <div class="set-row" id="genderRow">
+          <div>
+            <div class="s-label">音色</div>
+            <div class="s-desc">男声 / 女声 / 交替轮流（仅系统语音模式生效）</div>
+          </div>
+          <div class="seg" id="genderSeg">
+            <button data-v="male">男声</button>
+            <button data-v="female">女声</button>
+            <button data-v="alt" class="active">交替</button>
+          </div>
+        </div>
+        <div class="muted" id="voiceInfo" style="margin-top:6px;"></div>
+        <details class="set-fold">
+          <summary>进阶：下载英音包（离线真人发音）</summary>
+          <div class="s-desc">下载后断网也能用英音。按层次下载，随时可继续。</div>
+          <div class="seg wrap-seg" id="ukPackSeg" style="flex-wrap:wrap;margin-top:8px;">
+            <button data-pk="gk">高考 3500</button>
+            <button data-pk="cet4">四级</button>
+            <button data-pk="cet6">六级</button>
+            <button data-pk="ky">考研</button>
+            <button data-pk="top2w">全部高频词</button>
+          </div>
+          <div id="ukPackInfo" class="s-desc" style="margin-top:6px;"></div>
+          <div id="ukProgress" class="muted" style="margin-top:6px;"></div>
+        </details>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldHw">
+        <summary><span class="p-num">✍</span><span class="f-title">手抄词</span><span class="f-val" id="foldHwVal">—</span></summary>
+        <div class="s-desc" style="margin-bottom:4px;">把单词加入手抄词库，可导出一张 A4 三栏打印表（中文释义｜英文单词｜抄写默写区），离线生成。</div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">手抄词管理与打印</div>
+            <div class="s-desc">查看已加词、多开抄写行、A4 预览、导出打印表</div>
+          </div>
+          <button class="btn primary" style="white-space:nowrap;" onclick="location.hash='#/hwprint'">打开打印页</button>
+        </div>
+        <div class="set-row" style="flex-direction:column;align-items:stretch;gap:8px;" id="hwDirRow">
+          <div style="width:100%;">
+            <div class="s-label">导出保存位置</div>
+            <div class="s-desc" id="hwDirDesc" style="white-space:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.4;margin-top:4px;"></div>
+          </div>
+          <div class="hw-dir" id="hwDirOps" style="flex:none;width:100%;flex-wrap:wrap;gap:8px;">
+            <button class="btn" onclick="pickDir()">选择文件夹…</button>
+            <button class="btn" onclick="resetHwDir()">恢复默认</button>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details class="set-fold panel-fold" id="foldData">
+        <summary><span class="p-num">⤓</span><span class="f-title">数据与备份</span><span class="f-val">备份 / 恢复 / 重置</span></summary>
+        <div class="set-row">
+          <div>
+            <div class="s-label">导出备份</div>
+            <div class="s-desc">把全部词库和学习记录下载为 JSON 文件</div>
+          </div>
+          <button class="btn" onclick="exportData()">导出</button>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">恢复备份</div>
+            <div class="s-desc">从 JSON 备份恢复数据（会覆盖当前数据）</div>
+          </div>
+          <button class="btn" onclick="document.getElementById('restoreInput').click()">恢复</button>
+          <input type="file" id="restoreInput" accept=".json" style="display:none">
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="s-label">重置示例数据</div>
+            <div class="s-desc">清空所有数据，重新载入内置示例词库</div>
+          </div>
+          <button class="btn red" onclick="resetAll()">重置</button>
+        </div>
+      </details>
+    </div>
+  </section>

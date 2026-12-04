@@ -1,0 +1,357 @@
+/* ================= 结算页：三套样式（v8.33）=================
+   用户 2026-11-02 从 15 套方案里挑定：**默认票根**，折线 / 头图在设置里可切。
+   数据只算一次（buildDoneMeta），三套渲染函数只负责排版，按钮统一由
+   wireDoneButtons 挂载 —— v8.32 就是在重排版式时手删了 #remindBtn / #reviewNowBtn，
+   用户才问「那个提醒我这个按键哪去了」。渲染和接线分开，以后加一套不会再漏。 */
+const DONE_BELL_SVG='<svg class="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+
+/* 时间轴用短格式：「1 小时 20 分」放不进 68px 那一列 */
+function fmtShortLeft(ms){
+  const s=Math.max(0,Math.round(ms/1000));
+  if(s<60) return s+" 秒";
+  if(s<3600) return Math.round(s/60)+" 分";
+  if(s<86400){
+    const h=Math.floor(s/3600), mm=Math.round((s%3600)/60);
+    return h+" 时"+(mm?" "+mm+" 分":"");
+  }
+  return Math.round(s/86400)+" 天";
+}
+/* 批次时刻：今天→21:30，明天→明天 07:00 */
+function fmtBatchTime(ts){
+  const d=new Date(ts);
+  const hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  const a=new Date(d); a.setHours(0,0,0,0);
+  const b=new Date(); b.setHours(0,0,0,0);
+  const diff=Math.round((a-b)/86400000);
+  if(diff<=0) return hm;
+  if(diff===1) return "明天 "+hm;
+  if(diff===2) return "后天 "+hm;
+  return diff+" 天后";
+}
+/* 「第 N 天」的起点：老存档没有 settings.since，就用有记录的最早一天倒推；
+   连记录都没有（刚装）就是今天 → 第 1 天。只写一次存档。 */
+function doneSince(){
+  if(settings.since) return settings.since;
+  let earliest=0;
+  try{
+    Object.keys(studyStats.days||{}).forEach(k=>{
+      const p=String(k).split("-");
+      if(p.length<3) return;
+      const t=new Date(+p[0], +p[1]-1, +p[2]).getTime();
+      if(t && (!earliest || t<earliest)) earliest=t;
+    });
+  }catch(e){}
+  settings.since = earliest || Date.now();
+  try{ saveData(); }catch(e){}
+  return settings.since;
+}
+function doneDayN(){
+  const a=new Date(doneSince()); a.setHours(0,0,0,0);
+  const b=new Date(); b.setHours(0,0,0,0);
+  return Math.max(1, Math.round((b-a)/86400000)+1);
+}
+/* 未来复习分成几批（同一分钟算一批），取最近的 limit 批 */
+function reviewBatches(limit){
+  const now=Date.now(), map=new Map();
+  try{
+    planAllWords().forEach(w=>{
+      if(w.archived || !w.learnedAt || !w.nextReviewAt) return;
+      if(w.nextReviewAt<=now+60000) return;      /* 一分钟内到期的算"现在"，不进时间轴 */
+      const t=Math.round(w.nextReviewAt/60000);
+      map.set(t,(map.get(t)||0)+1);
+    });
+  }catch(e){}
+  return Array.from(map.entries()).sort((a,b)=>a[0]-b[0]).slice(0,limit)
+    .map(p=>({at:p[0]*60000, n:p[1]}));
+}
+/* 过去 7 天的星期标签（最后一个是今天） */
+function weekAxis(){
+  const out=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    out.push({t:"日一二三四五六"[d.getDay()], now:i===0});
+  }
+  return out;
+}
+/* 结算页的全部数据。三套只读这一个对象。 */
+function buildDoneMeta(mLearned){
+  const ph=isPhraseMode();
+  const left=nextReviewIn();
+  const dueN=getTodayPool().reviewDue.length;
+  const remindDelay = (left!=null) ? left : (dueN>0 ? 3600000 : null);
+  const remindLabel = (left!=null) ? "提醒我" : "1 小时后提醒我";
+  const remindText  = (left!=null) ? ("复习时间到，该复习这轮"+phTn()+"了")
+                                  : ("有 "+phTd(dueN)+"还没复习，点开继续");
+  const durSec = mSessT0 ? Math.max(1, Math.round((Date.now()-mSessT0)/1000)) : 0;
+  const durTxt = durSec ? (Math.floor(durSec/60)+":"+String(durSec%60).padStart(2,"0")) : "—";
+  const now=new Date();
+  const wkNm="日一二三四五六"[now.getDay()];
+
+  /* 时间轴三段：刚刚（已完成）→ 下一批 → 再下一批。
+     原来结算页把「下一轮」和「明日」拆成两行，看不出它们说的是同一件事。 */
+  const segs=[{when:"刚刚", n:mLearned, note:"一次过完", done:true}];
+  const NAMES=["第一轮复习","第二轮","第三轮"];
+  reviewBatches(2).forEach((b,i)=>{
+    segs.push({when:fmtBatchTime(b.at), n:b.n, note:NAMES[i]||"再后面", at:b.at});
+  });
+
+  /* 累计已学 = 已学过的条目数（不是答题次数 —— 那是 weekStat().total） */
+  let learnedAll=0, tomorrowN=0;
+  try{
+    const t0=new Date(); t0.setHours(0,0,0,0);
+    const a=t0.getTime()+86400000, b=a+86400000;
+    planAllWords().forEach(w=>{
+      if(w.learnedAt) learnedAll++;
+      if(!w.archived && w.nextReviewAt>=a && w.nextReviewAt<b) tomorrowN++;
+    });
+  }catch(e){}
+
+  const wk=weekStat();
+  const days=lastDays(7).map(k=>{ const d=statGet(k); return d.ok+d.ng; });
+  return {
+    ph, left, dueN, remindDelay, remindLabel, remindText, durTxt,
+    dayN: doneDayN(),
+    segs, learnedAll, tomorrowN,
+    ok: mSessOk, ng: mSessNg,
+    streak: wk.streak,
+    days, weekTotal: days.reduce((s,v)=>s+v,0),
+    learned: mLearned,
+    dateTxt:(now.getMonth()+1)+"."+String(now.getDate()).padStart(2,"0"),
+    dateCn:(now.getMonth()+1)+" 月 "+now.getDate()+" 日 · 周"+wkNm,
+    weekCn:"周"+wkNm,
+    otherCn: ph?"单词":"短语",
+    unit: ph?"条":"个",
+    thing: ph?"短语":"词",
+    justFinished: mLearned>0      /* 只有本次真的答过才播盖章动画，回看不播 */
+  };
+}
+/* 三套共用的「复习节奏」零件：三段时间轴 + 提醒按钮 */
+function doneTimelineHtml(m){
+  let h='<div class="rsb-tl">';
+  m.segs.forEach((s,i)=>{
+    h+='<div class="rsb-row'+(s.done?' done':'')+'">'
+      +(i?'<span class="rsb-ln"></span>':'')
+      +'<span class="rsb-pt"></span>'
+      +'<em class="rsb-em"'+(s.at?(' id="cdTxt" data-at="'+s.at+'"'):'')+'>'+s.when+'</em>'
+      +'<b class="rsb-vn">'+s.n+'<small> '+m.unit+'</small></b>'
+      +'<span class="rsb-nt">'+s.note+'</span></div>';
+  });
+  h+='<button class="rsb-rem" id="remindBtn">'+DONE_BELL_SVG+'<span class="rt">'+m.remindLabel+'</span></button>';
+  return h+'</div>';
+}
+/* 三套共用的按钮组（主 = 换模式，次 = 现在复习） */
+function doneActsHtml(m){
+  return '<button class="rs-main" id="toModeBtn">去背'+m.otherCn+ICO_ARROW+'</button>'
+    +(m.dueN>0?('<button class="rs-sec" id="reviewNowBtn">开始复习 '+phTd(m.dueN)+'</button>'):'');
+}
+function doneG3Html(m){
+  return '<div class="k-g3">'
+    +'<div><b>'+m.ok+'</b><span>认识</span></div>'
+    +'<div><b>'+m.ng+'</b><span>回炉</span></div>'
+    +'<div><b>'+m.durTxt+'</b><span>用时</span></div>'
+    +'</div>';
+}
+/* ---------- K 票根（默认） ---------- */
+function renderDoneK(m){
+  return '<div class="rsw rsw-k" id="rswRoot">'
+    +'<div class="k-ticket">'
+      +'<div class="k-face">'
+        +'<div class="k-top"><span class="k-lab">TODAY · '+m.thing+'</span>'
+          +'<span class="k-no">NO.'+String(m.dayN).padStart(6,"0")+'</span></div>'
+        +'<div class="k-dt"><b>'+m.dateTxt+'</b><span>'+m.weekCn+' · 第 <i>'+m.dayN+'</i> 天</span></div>'
+        +'<div class="k-big"><b>'+m.learned+'</b><span>'+m.unit+m.thing+'</span></div>'
+        +doneG3Html(m)
+        +'<div class="k-stk">任务<br>完成</div>'
+      +'</div>'
+      +'<div class="k-tear"><i></i><s class="l"></s><s class="r"></s></div>'
+      +'<div class="k-stub">'
+        +doneTimelineHtml(m)
+        +'<div class="k-sr2"><span>连续 <b class="hot">'+m.streak+' 天</b> 一次没断</span>'
+          +'<span>累计 <b>'+m.learnedAll+' '+m.unit+'</b></span></div>'
+        +doneActsHtml(m)
+        +'<button class="rsb-more" id="moreBtn">查看最近记忆</button>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+/* ---------- N 折线 ---------- */
+function lineSvgHtml(vals){
+  const max=Math.max(1, ...vals);
+  const pts=vals.map((v,i)=>{
+    const x=6+i*(276/6);
+    const y=62-(v/max)*44;
+    return {x:x.toFixed(1), y:y.toFixed(1), v};
+  });
+  const poly=pts.map(p=>p.x+","+p.y).join(" ");
+  const areaPath="M"+poly.split(" ").join(" L")+" L282,66 L6,66 Z";
+  let dots="";
+  pts.forEach((p,i)=>{
+    dots+='<circle class="dot'+(i===6?' now':'')+'" cx="'+p.x+'" cy="'+p.y+'" r="'+(i===6?4:2.6)+'"/>';
+  });
+  return '<svg viewBox="0 0 288 74" preserveAspectRatio="none">'
+    +'<line class="gline" x1="0" y1="18" x2="288" y2="18"/>'
+    +'<line class="gline" x1="0" y1="40" x2="288" y2="40"/>'
+    +'<line class="gline" x1="0" y1="62" x2="288" y2="62"/>'
+    +'<path class="ar" d="'+areaPath+'"/>'
+    +'<polyline class="ln" points="'+poly+'"/>'
+    +dots
+    +'</svg>';
+}
+function renderDoneN(m){
+  const axis=weekAxis().map(a=>'<span'+(a.now?' class="now"':'')+'>'+a.t+'</span>').join("");
+  return '<div class="rsw rsw-n" id="rswRoot">'
+    +'<div class="n-hd"><b>今日完成</b><span>'+m.dateCn+' · 第 '+m.dayN+' 天</span></div>'
+    +'<div class="n-hero">'
+      +'<div class="n"><b>'+m.learned+'</b><span>'+m.unit+m.thing+'</span></div>'
+      +'<div class="d"><b>连续 '+m.streak+' 天</b><span>累计 '+m.learnedAll+' '+m.unit+'</span></div>'
+    +'</div>'
+    +'<div class="n-chart">'+lineSvgHtml(m.days)+'<div class="bub">'+m.learned+' '+m.unit+'</div></div>'
+    +'<div class="n-axis">'+axis+'</div>'
+    +'<div class="n-g3">'
+      +'<div><b>'+m.ok+'</b><span>认识</span></div>'
+      +'<div><b>'+m.ng+'</b><span>回炉</span></div>'
+      +'<div><b>'+m.durTxt+'</b><span>用时</span></div>'
+    +'</div>'
+    +'<div class="n-box">'+doneTimelineHtml(m)+'</div>'
+    +'<div class="n-acts">'+doneActsHtml(m)+'</div>'
+    +'<button class="rsb-more" id="moreBtn">查看最近记忆</button>'
+  +'</div>';
+}
+/* ---------- I 头图 ---------- */
+function renderDoneI(m){
+  const axis=weekAxis();
+  const max=Math.max(1, ...m.days);
+  let bars="", labels="";
+  m.days.forEach((v,i)=>{
+    const pct=Math.max(8, Math.round(v/max*100));
+    bars+='<i'+(axis[i].now?' class="now"':'')+' style="--h:'+pct+'%"></i>';
+    labels+='<span'+(axis[i].now?' class="now"':'')+'>'+axis[i].t+'</span>';
+  });
+  return '<div class="rsw rsw-i" id="rswRoot">'
+    +'<div class="i-banner">'
+      +'<div class="i-brow"><span>'+m.dateCn+'</span><span class="i-bchip">第 '+m.dayN+' 天</span></div>'
+      +'<div class="i-blabel">今日任务完成</div>'
+      +'<div class="i-bnum"><b>'+m.learned+'</b><span>'+m.unit+m.thing+'</span></div>'
+      +'<div class="i-bstats">'
+        +'<div><b>'+m.ok+'</b><span>认识</span></div>'
+        +'<div><b>'+m.ng+'</b><span>回炉</span></div>'
+        +'<div><b>'+m.durTxt+'</b><span>用时</span></div>'
+      +'</div>'
+      +'<div class="i-bcur"></div>'
+    +'</div>'
+    +'<div class="i-sheet">'
+      +'<div class="i-wkh"><b>最近 7 天</b><span>合计 '+m.weekTotal+' 次</span></div>'
+      +'<div class="i-wk">'+bars+'</div>'
+      +'<div class="i-wkl">'+labels+'</div>'
+      +'<div class="i-box">'+doneTimelineHtml(m)+'</div>'
+      +'<div class="i-cells">'
+        +'<div><b>'+m.streak+' 天</b><span>连续天数</span></div>'
+        +'<div><b>'+m.learnedAll+' '+m.unit+'</b><span>累计已学</span></div>'
+        +'<div><b>'+m.tomorrowN+' '+m.unit+'</b><span>明日预计</span></div>'
+      +'</div>'
+      +'<div class="i-acts">'+doneActsHtml(m)+'</div>'
+      +'<button class="rsb-more" id="moreBtn">查看最近记忆</button>'
+    +'</div>'
+  +'</div>';
+}
+/* ---------- 最近记忆弹层（三套共用） ---------- */
+function closeDoneSheet(){
+  const m=document.getElementById("rsbMask");
+  if(m) m.classList.remove("on");
+}
+function openDoneSheet(){
+  let mask=document.getElementById("rsbMask");
+  if(!mask){
+    mask=document.createElement("div");
+    mask.className="rsb-mask"; mask.id="rsbMask";
+    mask.innerHTML='<div class="rsb-sheet"><div class="grab"></div>'
+      +'<h4>最近记忆</h4><div class="sum" id="rsbSum"></div><ul id="rsbList"></ul>'
+      +'<button class="close" id="rsbClose">收起</button></div>';
+    document.body.appendChild(mask);
+    mask.addEventListener("click", e=>{ if(e.target===mask) closeDoneSheet(); });
+    mask.querySelector("#rsbClose").onclick=closeDoneSheet;
+  }
+  const rows=[];
+  for(let i=0;i<6;i++){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    rows.push({i, s:statGet(dayKey(d.getTime()))});
+  }
+  const tot=r=>r.s.ok+r.s.ng;
+  const sum=document.getElementById("rsbSum");
+  let t="今天 "+tot(rows[0])+" 次";
+  if(tot(rows[1])) t+=" · 昨天 "+tot(rows[1])+" 次";
+  if(tot(rows[2])) t+=" · 前天 "+tot(rows[2])+" 次";
+  sum.textContent=t;
+  const list=rows.filter(r=>tot(r)||r.s.nw).map(r=>{
+    const lab = r.i===0?"今天":(r.i===1?"昨天":(r.i===2?"前天":(6-r.i)+" 天前"));
+    return '<li><span class="d">'+lab+'</span>'
+      +(r.s.nw?('<span class="tag">新增 '+r.s.nw+'</span>'):'')
+      +'<span class="v">'+tot(r)+'<small> 次</small></span></li>';
+  }).join("");
+  document.getElementById("rsbList").innerHTML = list || '<li><span class="d">—</span><span class="v">还没有记录</span></li>';
+  mask.classList.add("on");
+}
+/* ---------- 接线：三套共用，一个都不能漏 ---------- */
+function wireDoneButtons(m){
+  const rem=document.getElementById("remindBtn");
+  if(rem){
+    mountRemindBtn(rem, m.remindDelay, m.remindText, m.remindLabel);
+    try{ if(syncReminderToReview()) applyRemindBtnState(rem); }catch(e){}
+  }
+  const rbtn=document.getElementById("reviewNowBtn");
+  if(rbtn){
+    rbtn.onclick=()=>{
+      const {reviewDue}=getTodayPool();
+      if(!reviewDue.length){ toast("暂无到期复习词"); return; }
+      startSession();
+    };
+  }
+  const pbtn=document.getElementById("toModeBtn");
+  if(pbtn) pbtn.onclick=switchStudyMode;
+  const mb=document.getElementById("moreBtn");
+  if(mb) mb.onclick=openDoneSheet;
+  /* 时间轴上「下一批」那一格每秒走字 */
+  const cd=document.getElementById("cdTxt");
+  if(cd && cd.dataset.at){
+    const end=+cd.dataset.at;
+    const upd=()=>{
+      const ms=end-Date.now();
+      if(ms<=0){ cd.textContent="现在"; if(cdTimer){ clearInterval(cdTimer); cdTimer=null; } return; }
+      cd.textContent=fmtShortLeft(ms);
+    };
+    upd();
+    if(cdTimer){ clearInterval(cdTimer); }
+    cdTimer=setInterval(upd,1000);
+  }
+  /* 盖章：只在本轮真的答过时播一次（回看历史不播） */
+  const root=document.getElementById("rswRoot");
+  if(root && root.classList.contains("rsw-k") && m.justFinished){
+    requestAnimationFrame(()=>root.classList.add("is-stamping"));
+  }
+}
+function renderDeckDone(area, mLearned){
+  mSessionActive=false;   /* 本会话结束：下次进首页显示开始面板 */
+  sfxDone();
+  if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
+  /* 本次会话启动时的超时降级提示（首页/开始时刻已 toast 过一次，结算页再给一行留痕）。
+     做成一行弱化的明细，不再用红框 —— 它只是"发生了什么"的备注，不该抢主按钮的视线。 */
+  let decayNote="";
+  if(lastDecayNotice && (lastDecayNotice.decayed||lastDecayNotice.resetL0||lastDecayNotice.carryL1)){
+    const nd=lastDecayNotice;
+    decayNote='<div class="rs-note">回归处理：<b>'+nd.decayed+'</b> '+phTu()+'超时降级'
+      +(nd.resetL0?'、<b>'+nd.resetL0+'</b> '+phTu()+'重学':'')
+      +(nd.carryL1?'、<b>'+nd.carryL1+'</b> '+phTu()+'顺延待复习':'')+'</div>';
+  }
+  area.classList.add("home-flex");
+  area.classList.add("done-mode");
+  area.classList.remove("empty-mode");
+  const m=buildDoneMeta(mLearned);
+  const style=["k","n","i"].indexOf(settings.doneStyle)>=0 ? settings.doneStyle : "k";
+  let body;
+  if(style==="n") body=renderDoneN(m);
+  else if(style==="i") body=renderDoneI(m);
+  else body=renderDoneK(m);
+  area.innerHTML='<div class="done-page">'+body+decayNote+'</div>'+homeFootHtml({noDeco:true});
+  wireHomeFootQuote();
+  wireDoneButtons(m);
+}

@@ -1,0 +1,431 @@
+due|adj/n|到期的
+deal|n/v|交易
+design|n/v|设计
+drop|v/n|落下
+direct|adj/v/adv|直接的
+dream|n/v|梦
+damage|n/v|损害
+doubt|n/v|怀疑
+drug|n/v|药
+demand|n/v|要求
+digital|adj/n|数字的
+debate|n/v|辩论
+desire|n/v|欲望
+draft|n/v|草稿
+drunk|adj|喝醉的
+deserve|v|值得
+diet|n/v|日常饮食
+defeat|v/n|击败
+document|n/v|文件
+dust|n/v|灰尘
+decline|v/n|下降
+delay|v/n|耽搁
+desert|n/v/adj|沙漠
+discover|v|发现
+divorce|n/v|离婚
+discount|n/v|折扣
+dynamic|adj/n|有活力的
+drag|v/n|拖
+dawn|n|黎明
+deposit|n/v|存款
+duck|n/v|鸭子
+dam|n/v|水坝
+decrease|v/n|减少
+dive|v/n|跳水
+drum|n/v|鼓
+drill|n/v|钻头
+dip|v/n|浸
+dimension|n|尺寸
+dash|v/n|猛冲
+delight|n/v|快乐
+dull|adj|乏味的
+dial|v/n|拨（电话号码）
+dislike|v/n|不喜欢
+dismiss|v|解雇
+deed|n|行为
+digest|v/n|消化
+drown|v|溺死
+damp|adj/n/v|潮湿的
+dusk|n/adj|黄昏
+day|n|天, 日子, 白天, 工作日
+different|adj|不同的
+death|n|死亡
+data||资料, 数据
+development|n|发展
+Dr|n|博士, 医生
+department|n|部门, 系, 机关
+date|n/v|日期, 约会, 枣椰树
+dead|adj/n/adv|死的, 不活泼的, 麻木的,
+director|n|主管, 导演, 董事
+drive|n/v|驾车, 快车道, 推进力, 
+dog|n/v|狗, 坏蛋
+damn|n/v|一点, 诅咒, 丝毫
+decision|n|决定, 决心, 决断
+door|n|门
+daily|adj/adv/n|每日的, 日常的
+daughter|n/adj|女儿
+December|n|十二月
+die|v/n|死亡, 消逝, 平息, 熄灭
+difficult|adj|困难的
+deep|adj/adv/n|深的
+dark|n/adj|黑暗, 夜, 黄昏, 模糊
+district|n|区域, 地方
+difference|n|不同, 差异
+double|n/adj/v|两倍
+despite|n/prep|轻视, 憎恨
+definitely|adv|明确无疑地, 清楚地
+degree|n|程度, 度数, 学位, 度
+dance|n/v|跳舞, 舞蹈, 舞会
+direction|n|方向, 指导, 趋势
+directly|adv/conj|径直地, 直接地, 直率地,
+disease|n|疾病, 弊病
+doctor|n/v|医生, 博士
+drink|n/v|饮料, 酒
+division|n|分, 分开, 除法, 部门(
+distance|n|距离, 远方, 遥远
+draw|v/n|拉, 拖, 拔剑
+dangerous|adj|危险的
+decide|v|决定, 判决
+dinner|n|晚餐, 正餐, 宴会
+dear|n/adj/adv|亲爱的人
+dress|n/v|服装, 覆盖物
+develop|v|发展, 使发达, 进步, 洗
+driver|n|驾驶员, 驱动器, 驱动程序
+dry|adj/v/n|干的, 无酒的, 枯燥无味的
+democratic|adj|民主的
+description|n|描述, 说明, 种类
+discussion|n|讨论
+duty|n|责任, 关税, 职务, 尊敬
+debt|n|债务, 罪过
+domestic|adj|家庭的, 国内的, 驯养的
+download|v/n|下载
+device|n|装置, 设计, 策略, 发明
+drama|n|戏剧, 戏剧艺术
+discuss|v|讨论, 论述
+distribution|n|分配
+determine|v|决定, 决心
+display|n/v|显示, 陈列, 炫耀, 显示
+dying|adj|垂死的
+danger|n|危险, 威胁
+delivery|n|递送, 交付, 分娩, 交货
+dollar|n|美元, 元(加、澳等国货币单
+definition|n|定义, 精确度, 清晰度
+drawing|n|图画, 制图, 拉
+detail|n/v|细节, 详情
+depression|n|不景气, 消沉, 沮丧, 洼
+describe|v|描述, 描绘, 画
+deliver|v|递送, 陈述, 释放, 发表
+depth|n|深度, 深处, 深奥
+deputy|n|副手，代理人
+dirty|adj/v|肮脏的, 卑鄙的
+dumb|adj|哑的, 不说话的, 无声音的
+decade|n|十年, 十
+destroy|v|破坏, 毁坏, 消灭
+defence|n|防卫, 防卫设备
+democracy|n|民主政治, 民主主义
+defend|v|防护, 辩护, 防卫
+discovery|n|发现, 被发现的事物
+duke|n|公爵
+deeply|adv|深刻地, 在深处, 深沉地
+desk|n|书桌, 办公桌, 工作台
+diamond|n|钻石, 菱形
+deck|n/v|甲板, (汽车后部的)行李仓
+dragon|n|龙, 凶暴的人
+dramatic|adj|戏剧性的, 生动的
+dean|n|院长, 主持牧师
+decent|adj|有分寸的, 得体的, 大方的
+downtown|n/adj/adv|市中心区
+disaster|n|灾祸, 不幸, 彻底失败
+destruction|n|破坏, 毁灭
+dozen|n/adj|打, 十二个
+delicious|adj|美味的
+deny|v|否认, 拒绝
+density|n|密度
+difficulty|n|困难, 难点
+desperate|adj|不顾一切的, 危急的, 令人
+database|n|数据库
+define|v|定义, 规定, 使明确
+discrimination|n|差别, 岐视, 辨别力
+disorder|n/v|杂乱, 混乱
+documentary|n/adj|记录片
+domain|n|领域, 领土, 产业, 范围
+darkness|n|黑暗, 暗, 深色, 隐密,
+devil|n/v|魔鬼
+default|n/v|违约, 不履行责任, 缺席,
+dialogue|n/v|对话
+disabled|adj|残废的, 有缺陷的, 失效的
+distinct|adj|清楚的, 显著的, 不同的
+dependent|n/adj|依赖他人者
+dispute|n/v|争论
+dvd|abbr|数字化视频光盘（Digita
+destination|n|目的地, 目标, 目的
+dirt|n|污垢, 泥土
+diverse|adj|不同的, 变化多的
+divine|adj/n|神的, 神圣的, 非凡的
+discipline|n/v|训练, 纪律
+disgusting|adj|令人厌恶的
+dominant|adj|占优势的, 支配的
+delete|v|删除
+departure|n|离开, 出发, 违背, 偏离
+dig|v/n|挖, 翻土, 发掘
+detective|n/adj|侦探
+disability|n|无力, 无能, 残疾
+dish|n|盘子, 碟, 菜肴
+demonstrate|v|示范, 证明
+depend|v|靠, 视...而定, 信赖
+dose|n/v|剂量, 服用量
+dealer|n|经销商, 商人
+destiny|n|命运, 定数
+distant|adj|远的, 疏远的
+deadly|adj/adv|致命的, 致死的
+determination|n|决心, 果断
+duration|n|持续时间, 持续
+disc|n/v|圆盘, 唱片
+deadline|n|最后期限, 截止期限
+deer|n|鹿
+divide|v/n|分开, 分配, 分裂
+dental|adj|牙齿的
+diplomatic|adj|外交的, 老练的
+declaration|n|宣告, 说明, 宣布
+distinction|n|区别
+dairy|n|牛奶公司, 乳品店, 乳牛场
+darling|n/adj|亲爱的, 可爱的人, 可爱的
+delighted|adj|高兴的, 快乐的
+diary|n|日记
+disagree|v|不一致, 不适宜
+disappear|v|消失, 不见
+diameter|n|直径
+dump|n/v|垃圾场
+drain|n/v|排水沟, 消耗, 排水
+deficit|n|赤字, 不足额
+detection|n|发现, 察觉, 探测
+doll|n|洋娃娃, 无头脑的美丽女人
+declare|v|宣布, 声明, 申报, 断言
+detect|v|发现, 察觉, 探测
+diesel|n|内燃机, 柴油机, 柴油
+disturbing|adj|引起烦恼的, 令人不安的
+dot|n/v|点, 圆点, 小数点, 小东
+donate|v|捐赠
+differ|v|不一致, 不同
+deliberately|adv|故意地
+dictionary|n|字典, 词典
+dignity|n|尊严, 高贵
+delicate|adj|细致优雅的, 微妙的, 美味
+disappointment|n|失望
+disk|n|圆盘, 磁盘
+disposal|n|丢掉, 处理, 排列, 销毁
+distinctive|adj|有特色的, 出众的
+deaf|adj|聋的
+denial|n|否认
+dock|n/v|码头, 船坞, 被告席, 尾
+defendant|n|被告
+dense|adj|密集的, 浓厚的
+desperately|adv|拼命地
+doctrine|n|教条, 学说
+distress|n/v/adj|苦恼, 贫困, 痛苦
+descent|n|降落, 家系, 侵袭, 血统
+directory|n|目录, 工商名录, 指南
+discharge|v/n|卸下, 放出, 解雇, 拔染
+delegation|n|代表团, 派遣代表团, 代表
+ditch|n/v|沟渠
+dome|n/v|圆顶
+drought|n|干旱, 缺乏
+destructive|adj|毁灭性的, 破坏的, 有害的
+distinguish|v|区别, 辨别
+dominate|v|支配, 占优势
+dynasty|n|朝代, 王朝
+dentist|n|牙科医生
+desirable|adj|令人想望的, 可取的
+diagram|n|图表
+daylight|n/v|白昼, 日光
+disclose|v|揭露, 透露
+decay|n/v|衰退, 腐败
+dessert|n|餐后甜点
+diagnostic|adj/n|诊断的, 有助于诊断的, 特
+discourse|n/v|谈话, 演讲
+decoration|n|装饰, 装饰品
+decree|n/v|法令, 判决, 天意
+deliberate|adj/v|深思熟虑的, 故意的, 从容
+despair|n/v|绝望, 失望
+dividend|n|被除数, 股利
+drift|n/v|漂流物, 漂流, 动向
+dye|n/v|颜料, 染料
+dioxide|n|二氧化物
+doom|n/v|厄运, 不幸, 法律, 宣告
+decisive|adj|决定性的, 坚定的, 果断的
+decorative|adj|装饰性的
+distribute|v|分配, 散布, 分发
+definite|adj|明确的, 一定的
+drawer|n|抽屉, 开票人
+dinosaur|n|恐龙
+drainage|n|排水
+diploma|n|文凭, 毕业证书
+dispatch|v/n|派遣
+dwarf|n/v|矮子, 侏儒
+disappearance|n|看不见, 失踪, 消失
+dwelling|n|住处
+devotion|n|热爱, 投入
+dilemma|n|困境, (进退两难的)窘境
+disgrace|n/v|耻辱, 不名誉
+disguise|n/v|假面目, 假装
+downstairs|n/adj/adv|楼下
+detector|n|发现者, 检验器, 检波器
+disadvantage|n|缺点, 不利, 坏处
+distract|v|转移, 分心, 使发狂
+downward|adj|向下的
+daring|adj|大胆的
+delegate|n/v|代表
+deploy|v|展开, 配置
+diplomat|n|外交官, 有外交手腕的人
+defect|n|缺点
+disastrous|adj|损失惨重的, 悲伤的
+durable|adj|持久的, 耐用的
+depart|v|离开, 出发, 背离, 违反
+disappoint|v|使失望
+dove|n|鸽子
+dusty|adj|灰尘多的, 无聊的, 含糊的
+daytime|n|白天, 日间
+dictator|n|命令者, 独裁者
+disagreement|n|不合, 争论, 不一致
+disregard|n/v|忽视, 漠视
+dreadful|adj|可怕的
+deficiency|n|缺乏, 不足
+dread|n/adj/v|恐惧, 可怕的人(或事)
+displacement|n|换置, 移位, 移动, 取代
+drastic|adj|激烈的
+differentiate|v|区别, 区分
+dim|adj/v|暗淡的, 模糊的
+donkey|n|驴子, 笨蛋, 顽固者, 辅
+disgust|n/v|厌恶, 嫌恶
+disturbance|n|扰乱, 不安, 忧虑
+degradation|n|降格, 堕落, 退化
+disrupt|adj/v|分裂的, 中断的
+duplicate|n/adj/v|副本, 复本, 复制品
+dictate|v/n|听写, 口述, 口授
+dorm|n|宿舍
+drip|n/v|水滴
+deportation|n|驱逐出境, 放逐
+discourage|v|使气馁, 阻碍
+dwell|v|居住, 居住(于), 存在(
+discrete|adj|不连续的, 离散的
+disturb|v|扰乱, 妨碍, 使不安
+distortion|n|扭曲, 变形, 曲解
+dialect|n|方言, 同源语
+devote|v|投入于, 献身
+dispose|v|处理, 排列, 布置
+distinctly|adv|显然地, 明显地, 清楚地
+dew|n/v|露珠, 露水
+disable|v|使失去能力, 使残废, (律
+doubtful|adj|可疑的, 疑心的, 不明确的
+dedicate|v|献出, 贡献
+deposition|n|免职, 作证, 沉淀
+derive|v|得自
+descend|v|下降, 世代相传, 屈尊, 
+diligence|n|勤奋
+discriminate|v|区别, 差别待遇
+diversion|n|转移
+doorway|n|门口, 途径
+despise|v|轻视
+dine|v|用正餐, 进餐
+dissolve|v|溶解, 解散
+dubious|adj|可疑的, 不确定的
+disposition|n|性情, 处置, 处理, 布置
+dialog|n|会话, 对话
+diminish|v|(使)减少, (使)变小
+disruptive|adj|分裂的, 破坏(性)的
+discreet|adj|小心的, 慎重的
+dizzy|adj/v|晕眩的, 眼花缭乱的
+defy|v/n|藐视, 挑衅, 使落空
+divert|v|转移, 使欢娱
+depict|v|描述, 描写
+diagnose|v|诊断
+dormant|adj|睡眠状态的, 静止的
+deviation|n|背离
+deceive|v|欺骗, 行骗
+doctorate|n|博士头衔
+decidedly|adv|决定了, 坚决, 明显, 显
+delusion|n|迷惑, 欺瞒, 错觉
+designate|v/adj|指定, 指明, 称呼
+discard|v/n|丢弃, 抛弃
+decorate|v|装饰
+deceptive|adj|迷惑的, 虚伪的, 欺诈的
+deem|v|认为, 相信
+disproportionate|adj|不成比例的
+deficient|adj|不足的, 不充分的, 有缺陷
+degenerate|adj/v|堕落的
+disdain|n/v|蔑视
+dissatisfaction|n|不满, 不平
+descendant|n/adj|后裔, 子孙
+disperse|v/adj|分散, 传播, 散开
+denote|v|指示, 表示
+discrepancy|n|不符合, 差异, 不相符之处
+decimal|adj/n|十进位的, 小数的
+degrade|v|(使)降级, (使)退化
+diffuse|v/adj|散播, 传播
+disapproval|n|不赞成
+disobedience|n|不服从, 不孝, 违反
+dismay|n/v|沮丧
+deceit|n|欺骗, 谎言
+denounce|v|告发, 抨击, 谴责
+diligent|adj|勤勉的, 用功的
+discern|v|辨别, 看清楚, 了解
+deflection|n|歪斜, 偏, 偏向
+detain|v|扣留, 扣押, 耽搁
+drawback|n|缺点, 退税
+deepen|v|深化
+deprive|v|剥夺, 使丧失
+devise|v/n|设计, 发明, 图谋, 遗赠
+downturn|n|(尤指经济方面的)衰退, 下
+drier|n|干燥机, 干燥剂
+delicacy|n|细软, 精致, 精美的食品,
+dilute|v/adj|冲淡, 稀释
+disillusioned|adj|幻想破灭了的, 大失所望的,
+deflect|v|转移, 使偏斜
+desolate|adj|荒凉的
+devour|v|吞食, 挥霍, 吞没
+deformation|n|损形, 变丑, 畸形
+diversify|v|使多样化, 使变化
+dynamo|n|发电机
+deteriorate|v|(使)恶化
+disapprove|v|不赞成
+dormitory|n|宿舍
+dispense|v|分发, 分配
+deduct|v|扣除, 减去
+doubtless|adj/adv|无疑的, 确定的
+distort|v|扭曲, 歪曲
+deviate|v/adj/n|脱离, 偏离
+derivation|n|推论, 推导, 来历
+dazzle|v/n|(使)眼花, 炫耀
+detach|v|使分离, 分遣
+deduce|v|推论, 演绎出
+displace|v|移置, 替换, 转移
+dissipate|v|散失, 驱散, 浪费
+dependant|n|家眷, 侍从, 食客
+disservice|n|伤害, 帮倒忙的行为
+dynamical|adj/n|动力的, 动态的, 动力学的
+depress|v|使沮丧, 压低, 降低, 使
+demography|n|人口统计学
+disobey|v|违反, 不服从
+diverge|v|分歧, 岔开
+decompose|v|分解, (使)腐烂
+dictation|n|听写, 口述, 命令
+dishonour|n/v|不名誉, 使人丢脸的人/事,
+despatch|v/n|派遣
+dumpling|n|面团布丁, 团子
+doze|v/n|打瞌睡, 假寐
+dustbin|n|垃圾箱
+datum|n|论据, 材料, 资料, 已知
+deform|v|使残缺, 使变形
+discontented|adj|不满意的
+distill|v|蒸馏
+disillusion|n/v|觉醒, 幻灭
+deride|v|嘲弄, 嘲笑
+deferential|adj|恭敬的
+dramatize|v|改编成戏剧, 编写剧本
+displease|v|使不愉快, 使(人)生气
+distil|v|vi. 蒸馏, 提取...的
+disorient|v|使失去方向, 使迷惑
+dully|adv|钝地, 迟钝地, 不清楚地
+deafen|v|使聋
+destine|v|注定, 预定
+dissatisfy|v|使感觉不满, 不满足

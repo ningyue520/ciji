@@ -1,0 +1,30 @@
+# 放宽轮（_cf_last.py）人工审后判定「不像、不该配」的词，不建组。
+# 判定标准：候选邻居与本词只是碰巧共享字母，读/写时并不会真看成另一个词。
+# 例：hurricane/lubricate（只共享 rica）、appendix/splendid（只共享 pendi）、yacht/ache。
+appendix
+hurricane
+yacht
+thousand
+stopwatch
+secondly
+egyptian
+attorney
+ventilate
+bungalow
+onto
+energize
+meteorite
+masculine
+calendar
+drainage
+candidate
+cathedral
+acceptance
+adjustment
+marathon
+municipal
+spiritual
+redirect
+refinery
+grandparents
+livestock
