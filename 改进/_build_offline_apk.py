@@ -43,7 +43,8 @@ LATEST_DIR = os.path.join(ROOT, '最新版')
 DEFAULT_BASELINE_APK = os.path.join(LATEST_DIR, 'ciji-v9.10-20261130-0018.apk')
 BASELINE_MD5_EXPECTED = 'e9ecccbab85e259bf55498641c17ea87'
 DEFAULT_KEYSTORE = os.path.join(LATEST_DIR, 'ciji_release.keystore')
-DEFAULT_OUT_APK = os.path.join(LATEST_DIR, '词记_v10.0_完整离线版.apk')
+DEFAULT_OUT_APK = os.path.join(LATEST_DIR, '词记_v10.1_完整离线版.apk')
+DEFAULT_OUT_UNSIGNED_APK = os.path.join(LATEST_DIR, '词记_v10.1_完整离线版_unsigned.apk')
 
 KS_ALIAS = os.environ.get('WN_KS_ALIAS', 'wordnote_release')
 KS_PASS = os.environ.get('WN_KS_PASS', '')
@@ -248,7 +249,7 @@ def merge_apks_streaming(base_apk: str, baseline_apk: str, merged_tmp: str, main
     return audio_count
 
 
-def verify_output_apk(out_apk: str, baseline_apk: str, build_tools: str, java_home: str):
+def verify_output_apk(out_apk: str, baseline_apk: str, build_tools: str, java_home: str, unsigned: bool = False):
     env = os.environ.copy()
     env['JAVA_HOME'] = java_home
     env['PATH'] = os.path.join(java_home, 'bin') + os.pathsep + env.get('PATH', '')
@@ -256,9 +257,12 @@ def verify_output_apk(out_apk: str, baseline_apk: str, build_tools: str, java_ho
     apksigner = os.path.join(build_tools, 'apksigner.bat')
     zipalign = os.path.join(build_tools, 'zipalign.exe')
 
-    print('\n[5/5] 校验对齐、签名与包内资产...')
+    print('\n[5/5] 校验对齐、%s与包内资产...' % ('未签名洁净度' if unsigned else '签名'))
     run_cmd([zipalign, '-c', '-p', '4', out_apk], env=env, label='zipalign 校验')
-    run_cmd([apksigner, 'verify', '--verbose', out_apk], env=env, label='apksigner verify')
+    if not unsigned:
+        run_cmd([apksigner, 'verify', '--verbose', out_apk], env=env, label='apksigner verify')
+    else:
+        print('  ✓ --unsigned 模式：跳过 apksigner verify（交付未签名完整包）')
 
     with zipfile.ZipFile(baseline_apk, 'r') as zb:
         base_audio = sorted(
@@ -268,6 +272,10 @@ def verify_output_apk(out_apk: str, baseline_apk: str, build_tools: str, java_ho
 
     with zipfile.ZipFile(out_apk, 'r') as zo:
         infos = {it.filename: it for it in zo.infolist()}
+        if unsigned:
+            sig_left = [k for k in infos if is_signature_entry(k)]
+            if sig_left:
+                raise RuntimeError('未签名包内发现残留签名条目: %s' % sig_left[:5])
         if 'assets/wordnote.html' not in infos:
             raise RuntimeError('APK 缺失 assets/wordnote.html')
         html = zo.read('assets/wordnote.html').decode('utf-8')
@@ -312,22 +320,26 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='词记 v10.0 全离线完整版一键打包脚本')
     parser.add_argument('--baseline', default=DEFAULT_BASELINE_APK, help='基线离线音频源 APK 路径')
     parser.add_argument('--keystore', default=DEFAULT_KEYSTORE, help='正式发布签名库路径')
-    parser.add_argument('--out', default=DEFAULT_OUT_APK, help='最终输出 APK 路径')
+    parser.add_argument('--out', default=None, help='最终输出 APK 路径')
+    parser.add_argument('--unsigned', action='store_true', help='仅输出 4 字节对齐的未签名 APK（不调用 apksigner sign）')
     parser.add_argument('--skip-gradle', action='store_true', help='跳过 Gradle 构建，直接复用现有 unsigned APK')
     parser.add_argument('--skip-baseline-md5', action='store_true', help='跳过基线 APK 的 MD5 核验')
     args = parser.parse_args(argv)
+    if args.out is None:
+        args.out = DEFAULT_OUT_UNSIGNED_APK if args.unsigned else DEFAULT_OUT_APK
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
     if not os.path.isfile(args.baseline):
         print('✗ 找不到基线完整 APK: %s' % args.baseline)
         return 1
-    if not os.path.isfile(args.keystore):
-        print('✗ 找不到签名库: %s' % args.keystore)
-        return 1
-    if not KS_PASS:
-        print('✗ 请先通过环境变量 WN_KS_PASS 提供签名库密码')
-        return 1
+    if not args.unsigned:
+        if not os.path.isfile(args.keystore):
+            print('✗ 找不到签名库: %s' % args.keystore)
+            return 1
+        if not KS_PASS:
+            print('✗ 请先通过环境变量 WN_KS_PASS 提供签名库密码')
+            return 1
 
     if not args.skip_baseline_md5 and os.path.abspath(args.baseline) == os.path.abspath(DEFAULT_BASELINE_APK):
         print('[0/5] 校验基线 APK 完整性...')
@@ -370,7 +382,7 @@ def main(argv=None):
         print('\n[3/5] 流式 zip-to-zip 注入离线音频包...')
         merge_apks_streaming(base_apk, args.baseline, merged_tmp, main_assets_dir)
 
-        print('\n[4/5] zipalign 4 字节对齐与 apksigner 正式签名...')
+        print('\n[4/5] zipalign 4 字节对齐' + ('（--unsigned 跳过签名）...' if args.unsigned else '与 apksigner 正式签名...'))
         env = os.environ.copy()
         env['JAVA_HOME'] = java_home
         env['PATH'] = os.path.join(java_home, 'bin') + os.pathsep + env.get('PATH', '')
@@ -378,21 +390,26 @@ def main(argv=None):
         zipalign = os.path.join(build_tools, 'zipalign.exe')
         apksigner = os.path.join(build_tools, 'apksigner.bat')
 
-        run_cmd([zipalign, '-f', '-p', '4', merged_tmp, aligned_tmp], env=env, label='zipalign')
-        if os.path.exists(args.out):
-            os.remove(args.out)
-        run_cmd([
-            apksigner, 'sign',
-            '--ks', args.keystore,
-            '--ks-pass', 'pass:' + KS_PASS,
-            '--key-pass', 'pass:' + KEY_PASS,
-            '--ks-key-alias', KS_ALIAS,
-            '--v4-signing-enabled', 'false',
-            '--out', args.out,
-            aligned_tmp,
-        ], env=env, label='apksigner sign')
+        if args.unsigned:
+            if os.path.exists(args.out):
+                os.remove(args.out)
+            run_cmd([zipalign, '-f', '-p', '4', merged_tmp, args.out], env=env, label='zipalign')
+        else:
+            run_cmd([zipalign, '-f', '-p', '4', merged_tmp, aligned_tmp], env=env, label='zipalign')
+            if os.path.exists(args.out):
+                os.remove(args.out)
+            run_cmd([
+                apksigner, 'sign',
+                '--ks', args.keystore,
+                '--ks-pass', 'pass:' + KS_PASS,
+                '--key-pass', 'pass:' + KEY_PASS,
+                '--ks-key-alias', KS_ALIAS,
+                '--v4-signing-enabled', 'false',
+                '--out', args.out,
+                aligned_tmp,
+            ], env=env, label='apksigner sign')
 
-        verify_output_apk(args.out, args.baseline, build_tools, java_home)
+        verify_output_apk(args.out, args.baseline, build_tools, java_home, unsigned=args.unsigned)
         print('总耗时: %.1f 秒' % (time.time() - t0))
         return 0
     finally:

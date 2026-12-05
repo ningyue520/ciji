@@ -18,9 +18,7 @@ if (!BROWSER) { console.error('找不到可用 Chrome/Edge'); process.exit(1); }
 const ROOT = path.resolve(__dirname, '..');
 const HTML = path.resolve(process.argv[2] || path.join(ROOT, '下方中文释义版/源码/词记主程序.html'));
 const URL = 'file:///' + HTML.replace(/\\/g, '/');
-const SHOT_DIR = path.join(
-  'C:/Users/momo/.gemini/antigravity/brain/ca0c3830-4032-4868-bfc2-417d8cad452c/scratch/tablet_after'
-);
+const SHOT_DIR = path.join(os.tmpdir(), 'wn_tablet_after');
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

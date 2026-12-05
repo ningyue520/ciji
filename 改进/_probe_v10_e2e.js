@@ -183,8 +183,8 @@ async function createCdpSession(width = 400, height = 840) {
     record('体积与清理', '已清理废弃 BUILTIN_CET6 与开关门 base64 SFX_DEMO',
       !/(?:const|let|var|window\.)\s*BUILTIN_CET6\s*=/.test(htmlSrc) && !/(?:const|let|var|window\.)\s*SFX_DEMO\s*=/.test(htmlSrc),
       '源码中无 BUILTIN_CET6 / SFX_DEMO 定义');
-    record('体积与清理', '版本号已更新为 BUILD 10.0', /BUILD\s*10\.0/i.test(htmlSrc),
-      '源码中检测到 BUILD 10.0');
+    record('体积与清理', '版本号已更新为 BUILD 10.x', /BUILD\s*10\.[0-9]+/i.test(htmlSrc),
+      '源码中检测到 BUILD 10.x');
 
     /* ========== 2. 启动浏览器、测量冷启动耗时与首屏状态 ========== */
     cdp = await createCdpSession(400, 840);

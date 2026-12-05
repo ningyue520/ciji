@@ -4027,16 +4027,123 @@ body.theme-dark .qn-qf-row.on .qn-chk{background:#F5C445;border-color:#F5C445;co
   #hwPanePreview .panel > #a4Preview{grid-column:2;grid-row:1 / span 6;min-width:0;}
 }
 
+/* ===== 开发者调试台（v10.1） ===== */
+#dbgHud{display:none;}
+body.dbg-mode #view-home.active #dbgHud{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;
+  position:relative;z-index:45;padding:7px 12px;
+  background:var(--paper-deep);border-bottom:1.5px solid var(--paper-line);
+  font-size:11.5px;color:var(--ink);box-sizing:border-box;
+}
+body.dbg-mode #view-home{display:flex;flex-direction:column;}
+body.dbg-mode #deckArea{
+  position:relative;flex:1 1 auto;min-height:0;
+  left:auto;right:auto;top:auto;bottom:auto;
+  padding-bottom:calc(48px + var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+body.dbg-mode #deckArea.pdeck{
+  padding-bottom:0;margin-bottom:46px;
+}
+body.dbg-mode.tablet-land #deckArea.pdeck{
+  margin-bottom:calc(46px + var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+.dbg-nums{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:8px;border:1px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-size:11.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;user-select:none;
+}
+.dbg-nums:active{transform:scale(.98);}
+.dbg-nums b{color:var(--gold);font-weight:800;}
+.dbg-prompt{
+  flex:1 1 220px;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  text-align:right;
+}
+.dbg-pt1{font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.dbg-pt2{font-size:12px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.dbg-pt2.ok{color:var(--green);}
+.dbg-pt2.fail{color:var(--red);}
+.dbg-mini-btn{
+  padding:2px 7px;border-radius:6px;border:1px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;
+}
+#dbgCellsPop{
+  display:none;position:absolute;left:10px;right:10px;top:calc(100% + 4px);z-index:80;
+  max-width:460px;padding:10px 12px;border-radius:12px;
+  background:var(--paper);border:1.5px solid var(--paper-line);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+#dbgCellsPop.on{display:block;}
+.dbg-pop-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px;}
+.dbg-pop-k{min-width:68px;display:inline-flex;align-items:center;gap:6px;font-weight:600;}
+.dbg-pop-k i{width:7px;height:7px;border-radius:50%;display:inline-block;}
+.dbg-pop-k i.d1{background:var(--red);}
+.dbg-pop-k i.d2{background:var(--gold);}
+.dbg-pop-k i.d3{background:var(--green);}
+.dbg-pop-v{min-width:26px;font-weight:800;text-align:right;}
+#dbgCellsPop .sp2-cells{flex:1;}
+
+#dbgBar{display:none;}
+body.dbg-mode #dbgBar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  position:fixed;left:0;right:0;bottom:calc(56px + var(--sab, env(safe-area-inset-bottom, 0px)));
+  height:46px;padding:0 10px;z-index:950;
+  background:var(--paper-deep);border-top:1.5px solid var(--paper-line);
+  box-sizing:border-box;
+}
+body.dbg-mode.tablet-port #dbgBar{
+  bottom:calc(62px + var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+body.dbg-mode.tablet-land #dbgBar{
+  left:calc(82px + var(--sal, env(safe-area-inset-left, 0px)));
+  bottom:0;height:calc(46px + var(--sab, env(safe-area-inset-bottom, 0px)));
+  padding-bottom:var(--sab, env(safe-area-inset-bottom, 0px));
+}
+#dbgBar button{
+  height:32px;padding:0 9px;border-radius:8px;border:1px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-size:11.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+}
+#dbgBar button.dbg-mid{flex:1;max-width:160px;background:var(--paper);border-color:var(--gold);color:var(--gold);}
+#dbgBar button.dbg-exit{border-color:rgba(198,64,50,.4);color:var(--red);}
+@media (max-width:639px){
+  body.dbg-mode #view-home.active #dbgHud{padding:5px 10px;gap:3px;}
+  .dbg-nums{width:100%;justify-content:space-between;}
+  .dbg-prompt{flex:1 1 100%;align-items:flex-start;text-align:left;}
+  .dbg-pt2{justify-content:flex-start;}
+  #dbgBar{gap:4px;padding:0 6px;}
+  #dbgBar button{padding:0 6px;font-size:11px;}
+}
+.dbg-sc-grp{font-size:11.5px;font-weight:800;color:var(--ink-soft);margin:10px 0 6px;}
+.dbg-sc-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;margin-bottom:5px;border-radius:9px;
+  border:1px solid var(--paper-line);background:var(--paper-deep);
+  cursor:pointer;font-size:12.5px;color:var(--ink);
+}
+.dbg-sc-item.cur{border-color:var(--gold);background:var(--paper);}
+.dbg-sc-st{font-weight:800;font-size:12px;white-space:nowrap;}
+.dbg-sc-st.ok{color:var(--green);}
+.dbg-sc-st.fail{color:var(--red);}
+body.theme-dark #dbgHud,body.theme-dark #dbgBar{background:#12151C;border-color:#262C36;}
+body.theme-dark .dbg-nums,body.theme-dark #dbgBar button,body.theme-dark #dbgCellsPop,body.theme-dark .dbg-mini-btn{background:#1A1E28;border-color:#2D3442;color:#E8EAF0;}
+
 /* v10.0: 已清理 618 行 ICE-THEME 自动生成补丁，主题统一为 auto / dark / light / paper */
 </style>
 </head>
 <body>
-<!-- 词记 v10.0 (BUILD 10.0) · 轻量主题防闪与 <250ms 平滑淡入 -->
+<!-- 词记 v10.1 (BUILD 10.1) · 轻量主题防闪与 <250ms 平滑淡入 -->
 <script>
 (function(){
   window.__wnSplashDone = function(){};
   try{
-    var raw = localStorage.getItem("wordnote_state_v1") || "";
+    var dbgOn = false;
+    try{
+      dbgOn = /[?&]dbg=1(?:&|$)/.test(location.search)
+        || localStorage.getItem("wordnote_dbg_mode") === "1"
+        || sessionStorage.getItem("dbg_mode") === "1";
+    }catch(e){}
+    var raw = localStorage.getItem(dbgOn ? "wordnote_state_dbg" : "wordnote_state_v1") || "";
     var m = raw.match(/"theme"\s*:\s*"([a-z]+)"/);
     var t = m ? m[1] : "auto";
     if(t === "ice") t = "light";
@@ -4122,6 +4229,17 @@ body.theme-dark .qn-qf-row.on .qn-chk{background:#F5C445;border-color:#F5C445;co
 
   <!-- ===== 视图：今日学习 ===== -->
     <section class="view" id="view-home">
+    <div id="dbgHud">
+      <button type="button" class="dbg-nums" id="dbgNumsBtn" onclick="dbgToggleCellsPop()" title="点击展开首页 20 格进度条">
+        <span>遗留 <b id="dbgNumCarry">0</b> · 新词 <b id="dbgNumFresh">0</b> · 到期 <b id="dbgNumDue">0</b> · 大字 <b id="dbgNumTotal">0</b></span>
+        <span>▾</span>
+      </button>
+      <div class="dbg-prompt">
+        <div class="dbg-pt1" id="dbgPt1">测试 01 / 48</div>
+        <div class="dbg-pt2" id="dbgPt2">请点「认识」</div>
+      </div>
+      <div id="dbgCellsPop"></div>
+    </div>
     <div id="deckArea"></div>
   </section>
 
@@ -4730,9 +4848,21 @@ body.theme-dark .qn-qf-row.on .qn-chk{background:#F5C445;border-color:#F5C445;co
       <div class="set-row">
         <div>
           <div class="s-label">关于与本地诊断</div>
-          <div class="s-desc">词记 v10.0（BUILD 10.0）· 全离线完整版 · 本地错误日志（绝不联网）</div>
+          <div class="s-desc" id="aboutVerDesc">词记 v10.1（BUILD 10.1 · vc37）· 全离线完整版 · 本地错误日志（绝不联网）</div>
         </div>
         <button class="btn" id="aboutDiagBtn" type="button" onclick="openAboutDiagModal()">查看</button>
+      </div>
+    </div>
+
+    <!-- 开发者调试台入口（v10.1） -->
+    <div class="panel" id="devPanel">
+      <div class="set-sub" style="margin-top:0;">开发者</div>
+      <div class="set-row">
+        <div>
+          <div class="s-label">开发者调试台</div>
+          <div class="s-desc">把 48 种记忆规则场景摆成真实单词卡片，按提示点认识/回炉实测，完全隔离正式进度，一键复制纯文本验收报告</div>
+        </div>
+        <button class="btn primary" id="openDbgConsoleBtn" type="button" onclick="enterDbgConsole()">进入调试台</button>
       </div>
     </div>
   </section>
@@ -4803,8 +4933,9 @@ body.theme-dark .qn-qf-row.on .qn-chk{background:#F5C445;border-color:#F5C445;co
 <script src="_ph_order.js"></script>
 <script src="_ph_index.js"></script>
 <script>
-const WN_APP_VERSION = "10.0";
-const WN_BUILD = "BUILD 10.0";
+const WN_APP_VERSION = "10.1";
+const WN_BUILD = "BUILD 10.1";
+const WN_VERSION_CODE = 37;
 window.__WORD_BOOKS_READY = window.WORD_BOOKS ? true : false;
 /* 调试开关：打包时由构建脚本替换 —— 调试版 true（显示测试通知与调试台），正式版 false */
 window.__WN_DEBUG = /*__WN_DEBUG__*/false;
@@ -4870,10 +5001,18 @@ function levelOf(w){
    已经是队列里优先级最高的一档，再降档等于同一件事罚两次。 */
 const MARK_ICONS = {0:"·", 1:"✔", 2:"△", 3:"★"};
 const MARK_NAMES = {0:"无标记", 1:"✔ 第一次不熟", 2:"△ 第二次不熟", 3:"★ 顽固词"};
-const LS_KEY = "wordnote_data_v1";
-const LS_STATE = "wordnote_state_v1";
+const DBG_MODE_KEY = "wordnote_dbg_mode";
+const DBG_META_KEY = "wordnote_dbg_meta";
+const DbgMode = (function(){
+  try{
+    if(/[?&]dbg=1(?:&|$)/.test(location.search)) return true;
+    return localStorage.getItem(DBG_MODE_KEY) === "1" || sessionStorage.getItem("dbg_mode") === "1";
+  }catch(e){ return false; }
+})();
+const LS_KEY = DbgMode ? "wordnote_data_dbg" : "wordnote_data_v1";
+const LS_STATE = DbgMode ? "wordnote_state_dbg" : "wordnote_state_v1";
 const LS_SNAPS = LS_STATE + "_snaps";
-const LS_DIAG = "wordnote_diag_v1";
+const LS_DIAG = DbgMode ? "wordnote_diag_dbg" : "wordnote_diag_v1";
 
 /* ================= 纯本地诊断日志（环形最多 30 条，绝不联网） ================= */
 const _diagLogs = (function(){
@@ -4992,10 +5131,16 @@ function loadData(){
       if(old){ try{ d=JSON.parse(old); d._old=true; }catch(e){} }
     }
     if(!d) return false;
-    /* 内置 5 本词书固定在前；自定义词书全保留（旧版会丢字符串 id 词书），仅剔除旧内置壳(数字id 1/2)与重名 */
-    const builtinBooks = BUILTIN_BOOKS.map(b=>({id:b.id, name:b.name, createdAt:Date.now()}));
+    /* 内置 5 本词书固定在前；保留已有 createdAt（避免每次开 App 无谓改写存档字节） */
+    const builtinBooks = BUILTIN_BOOKS.map(b=>{
+      const ex=(d.books||[]).find(x=>x&&String(x.id)===String(b.id));
+      return {id:b.id, name:b.name, createdAt:(ex&&ex.createdAt)||Date.now()};
+    });
     books = builtinBooks.concat((d.books||[]).filter(b=> b && b.name && (b.id!==1 && b.id!==2) && !builtinBooks.some(x=>String(x.id)===String(b.id))));
-    settings = Object.assign({dailyNew:20,dailyPhrase:10,phraseOrder:"A",studyMode:"word",accent:"us",meaningMode:"full",voiceGender:"alt",voiceSource:"real", sentVoice:"offline",hwDir:"",coverChinese:true,book:"top2w",exclude:[],bookVersion:1,order:"freq",theme:"auto",exitAnim:"slide",forgetAnim:"shrink",favAnim:"pulse",reviewTip:false,since:0,sfxVol:100,onboarded:false}, d.settings||{});
+    const defSet = {dailyNew:20,dailyPhrase:10,phraseOrder:"A",studyMode:"word",accent:"us",meaningMode:"full",voiceGender:"alt",voiceSource:"real", sentVoice:"offline",hwDir:"",coverChinese:true,book:"top2w",exclude:[],bookVersion:1,order:"freq",theme:"auto",exitAnim:"slide",forgetAnim:"shrink",favAnim:"pulse",reviewTip:false,since:0,sfxVol:100,onboarded:false};
+    const sObj = (d.settings && typeof d.settings==="object") ? Object.assign({}, d.settings) : {};
+    for(const k in defSet){ if(sObj[k]===undefined) sObj[k]=defSet[k]; }
+    settings = sObj;
     settings.theme = normalizeTheme(settings.theme);
     /* 短语进度：独立字段，老存档没有就是空对象（不影响任何单词逻辑） */
     phraseProgress = (d.phraseProgress && typeof d.phraseProgress==="object") ? d.phraseProgress : {};
@@ -5055,7 +5200,7 @@ function loadData(){
       });
       if(stuck) saveData();
     }catch(e){}
-    saveData();
+    if(d._old) saveData();
     return true;
   }catch(e){ return false; }
 }
@@ -5128,6 +5273,7 @@ function flushSave(){
   if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; }
   if(!_saveDirty) return;
   _saveDirty=false;
+  if(DbgMode && LS_STATE==="wordnote_state_v1") throw new Error("DBG_ISOLATION_VIOLATION");
   const {progress, imported}=collectProgressAndImported();
   const slimProgress=()=>progress.map(w=>{
     const c={id:w.id, word:w.word};
@@ -5177,6 +5323,7 @@ function flushSave(){
     try{ localStorage.setItem(LS_STATE, attempts[i]()); saved=true; break; }catch(e){}
   }
   if(saved){
+    if(DbgMode) return;
     try{
       const dk=dayKey();
       const hasRealData = progress.some(p=>p.lastResultAt||p.archived||p.mark>0) || Object.keys(phraseProgress||{}).length>0 || Object.keys(quickForget||{}).length>0 || imported.length>0;
@@ -5220,10 +5367,37 @@ function baseWord(x){
     inspBase:0, inspFail:0, inspStep:0, l1Miss:0, lapseTotal:0,
     archived:false, createdAt:Date.now(), learnedAt:null, lastResultAt:null};
 }
+/* 调试模式测试词池：从 wordnote_books.js 的 top2w 尾部选取 90 个真实常用结构词（不造假词、不混日常前部词） */
+let _dbgTestPoolCache = null;
+function dbgPickTestPool(){
+  if(_dbgTestPoolCache) return _dbgTestPoolCache;
+  let picked = [];
+  if(window.WORD_BOOKS && Array.isArray(window.WORD_BOOKS["top2w"])){
+    const rawList = window.WORD_BOOKS["top2w"];
+    const tail = rawList.filter(x => x && x.id!=null && x.word && x.phonetic && Array.isArray(x.meanings) && x.meanings.length && /^[a-z]{6,12}$/.test(x.word) && x.word >= "t");
+    picked = tail.slice(-90);
+    if(picked.length < 90){
+      const extra = rawList.filter(x => x && x.id!=null && x.word && Array.isArray(x.meanings) && x.meanings.length && !picked.some(p=>p.id===x.id));
+      picked = picked.concat(extra.slice(-(90 - picked.length)));
+    }
+  }
+  _dbgTestPoolCache = picked;
+  return picked;
+}
 /* 从内置词书重建全部词，并按进度还原状态 */
 function rebuildWords(progress){
   words=[];
-  if(window.WORD_BOOKS){
+  if(DbgMode){
+    const pool = dbgPickTestPool();
+    if(pool.length){
+      pool.forEach(x=>words.push(baseWord(x)));
+    }else{
+      SAMPLE_WORDS.forEach((s,n)=>{
+        words.push(Object.assign(baseWord({id:"sample_"+(n+1), tags:["top2w"], word:s[0], phonetic:s[1],
+          meanings:parseMeanings(s[2]), freq:n}), {createdAt:Date.now()+n}));
+      });
+    }
+  }else if(window.WORD_BOOKS){
     (window.WORD_BOOKS["top2w"]||[]).forEach(x=>words.push(baseWord(x)));
   }else{
     /* 友好兜底：缺 wordnote_books.js 时回退至内置示例词表而不崩溃 */
@@ -7863,6 +8037,7 @@ function updateMobileHeader(){
   document.getElementById("mhDaily").textContent = target;
   document.getElementById("mhPct").textContent = pct+"%";
   document.getElementById("mhBar").style.width = pct+"%";
+  if(DbgMode) try{ dbgRefreshHud(); }catch(e){}
 }
 
 /* 卡片 HTML（接真实单词数据） */
@@ -8250,6 +8425,7 @@ function bindCards(){
          误触改成靠顶栏「撤回上一步」兜底。
          也不再给按钮刷 f1~f4 递增色——卡立刻飞走，刷了也看不见。 */
       delete mForget[id];
+      if(DbgMode) dbgBeforeCardAction(w, "回炉");
       /* 规则 9.1：这一张是「补过的那一遍」——只把回炉次数 +1，其余什么都不动，
          也不再排进队尾（防死循环）。 */
       if(mSessionActive && mRepass.has(String(id))){
@@ -8268,6 +8444,7 @@ function bindCards(){
     else if(act==="next"){
       if(card.dataset.pending) return;
       cancelAllPending();               /* 前进时取消其他卡片的遗忘等待，避免双飞出 */
+      if(DbgMode) dbgBeforeCardAction(w, "认识");
       /* 规则 9.1：补过那一遍点「认识」= 什么都不变，只把卡推走。 */
       if(mSessionActive && mRepass.has(String(id))){
         removeCard(card, w, currentExitAnim(), null, true);
@@ -8551,6 +8728,7 @@ function removeCard(card, w, forceAnim, sfxFn, noCount){
      把这一批的到期时刻统一写到此刻（见 settleBatch 注释）。
      必须放在 splice 之后 —— 放前面会把自己也算成「还没走完」。 */
   try{ settleBatch(card.dataset.id); }catch(e){}
+  if(DbgMode) dbgAfterCardAction(w);
   card.classList.add("fly-out");
   card.style.zIndex=String(Z_FLY);        /* 必须写内联：layoutCards 的内联值会压过 CSS */
   card.style.pointerEvents="none";
@@ -9391,7 +9569,7 @@ function syncReminderToReview(){
     const seg=ret.split(":");
     if(seg[0]!=="ok") return false;
     settings.remindState={code:+seg[1]||0, triggerAt:+seg[3]||want};
-    saveData();
+    if(d._old) saveData();
     return true;
   }catch(e){ return false; }
 }
@@ -9732,6 +9910,7 @@ function renderDeckDone(area, mLearned){
   settleSessDuration(mLearned);   /* 本轮用时并进今天，必须在 buildDoneMeta 之前（它要读今天的累计） */
   /* 规则 4.3：没新词那天，第 1 场做完要等 1 小时才出第 2 场。 */
   try{ armStage2Lock(); }catch(e){}
+  if(DbgMode) dbgOnSessionDone();
   sfxDone();
   if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
   /* 原来这里有一行「回归处理：N 词超时降级」的备注。
@@ -10208,7 +10387,7 @@ const HOME_QUOTES=[
 ];
 function quoteIdxGet(){
   let i=0;
-  try{ i=parseInt(localStorage.getItem("wn_quote_idx")||"0",10)||0; }catch(e){ i=0; }
+  try{ i=parseInt(localStorage.getItem(DbgMode?"wn_quote_idx_dbg":"wn_quote_idx")||"0",10)||0; }catch(e){ i=0; }
   return ((i%HOME_QUOTES.length)+HOME_QUOTES.length)%HOME_QUOTES.length;
 }
 function homeFootHtml(opt){
@@ -10234,7 +10413,7 @@ function wireHomeFootQuote(){
   if(!qf) return;
   qf.onclick=()=>{
     const i=(quoteIdxGet()+1)%HOME_QUOTES.length;
-    try{ localStorage.setItem("wn_quote_idx", String(i)); }catch(e){}
+    try{ localStorage.setItem(DbgMode?"wn_quote_idx_dbg":"wn_quote_idx", String(i)); }catch(e){}
     qf.innerHTML='<span class="mark">\u201c</span>'+HOME_QUOTES[i];
     /* 换句反馈：120ms 淡入 + 一声水滴。手机上 audio 必须在用户手势里创建，
        这里正好是 onclick 回调，是唯一能可靠出声的地方。 */
@@ -13704,7 +13883,7 @@ function cancelTipPending(){
   _tipPending=null; _tipRetry=null;
   hideHelpTip();
 }
-function tipSeen(k){ try{ return localStorage.getItem("wn_tip_"+k)==="1"; }catch(e){ return false; } }
+function tipSeen(k){ if(DbgMode) return true; try{ return localStorage.getItem("wn_tip_"+k)==="1"; }catch(e){ return false; } }
 function hideHelpTip(){
   const el=document.getElementById("wnTip");
   if(el){ el.classList.remove("on"); el.style.visibility=""; el.innerHTML=""; }
@@ -13740,7 +13919,7 @@ function showHelpTip(anchor, text, key){
     arr.style.left=Math.max(8,Math.min(w-20,r.left+8-parseFloat(el.style.left)))+"px";
   }
   el.style.visibility="visible";
-  try{ localStorage.setItem("wn_tip_"+key,"1"); }catch(e){}
+  if(!DbgMode){ try{ localStorage.setItem("wn_tip_"+key,"1"); }catch(e){} }
   _tipShownThisSession=true;
   _tipTimer=setTimeout(hideHelpTip,4000);
   /* 点／摸任意处立刻收；捕获阶段绑，不会挡住底下的长按（气泡 pointer-events:none） */
@@ -15263,7 +15442,7 @@ function buildDiagReportText(){
   const snapCount=loadLocalSnapshots().length;
   const lines=[
     "=== 词记 本地诊断信息 ===",
-    "版本: v"+WN_APP_VERSION+" ("+WN_BUILD+")",
+    "版本: v"+WN_APP_VERSION+" ("+WN_BUILD+" · vc"+WN_VERSION_CODE+")",
     "视口: "+(window.innerWidth||0)+"x"+(window.innerHeight||0)+" (dpr="+(window.devicePixelRatio||1)+")",
     "主题: "+settings.theme+" | 模式: "+settings.studyMode,
     "词库总量: "+words.length+" | 存储占用: "+Math.round(stateBytes/1024)+" KB | 本地快照: "+snapCount+"/3",
@@ -15320,7 +15499,7 @@ function openAboutDiagModal(){
     : '<div class="s-desc" style="padding:10px 0;color:var(--green);">✓ 运行正常，暂无错误记录。</div>';
   const html=''
     +'<div style="padding:8px 10px;border-radius:10px;background:var(--paper-deep);border:1px solid var(--paper-line);font-size:12px;line-height:1.75;margin-bottom:10px;">'
-      +'<div><b>词记 · 单词笔记本</b> <span style="color:var(--hx-hdr);font-weight:700;">v'+WN_APP_VERSION+' ('+WN_BUILD+')</span></div>'
+      +'<div><b>词记 · 单词笔记本</b> <span style="color:var(--hx-hdr);font-weight:700;">v'+WN_APP_VERSION+' ('+WN_BUILD+' · vc'+WN_VERSION_CODE+')</span></div>'
       +'<div style="color:var(--ink-soft);">词库 '+words.length.toLocaleString()+' 词 · 存档约 '+stateKb+' KB · 快照 '+loadLocalSnapshots().length+'/3 · 纯本地运行绝不上报</div>'
     +'</div>'
     +'<div style="display:flex;gap:8px;margin-bottom:10px;">'
@@ -15690,9 +15869,1059 @@ function onViewportRelayout(){
 }
 window.__onViewportChanged = onViewportRelayout;
 
-/* ================= 初始化（v10.0 / BUILD 10.0） ================= */
+/* ================= 开发者调试台（v10.1 · 48 场景实测 + 严格存档隔离） ================= */
+const DBG_GROUP_TITLES = {
+  1: "【一 · 档位 × 动作 31 条】",
+  2: "【二 · 检验搭轮 4 条】",
+  3: "【三 · 跨 4 点 5 条】",
+  4: "【四 · 场次门控 8 条】"
+};
+const DBG_SCENES = [
+  {n:1,  g:1, name:"L0今日新发/认识",     act:"认识", steps:[{act:"认识", tip:"L0（今日新发）· 请点「认识」"}]},
+  {n:2,  g:1, name:"L0今日新发/回炉",     act:"回炉", steps:[{act:"回炉", tip:"L0（今日新发）· 请点「回炉」"}]},
+  {n:3,  g:1, name:"L0昨天剩新词/认识",   act:"认识", steps:[{act:"认识", tip:"L0（昨天剩的新词）· 请点「认识」"}]},
+  {n:4,  g:1, name:"L0昨天剩新词/回炉",   act:"回炉", steps:[{act:"回炉", tip:"L0（昨天剩的新词）· 请点「回炉」"}]},
+  {n:5,  g:1, name:"L0归零退回新词/认识", act:"认识", steps:[{act:"认识", tip:"L0（归零退回新词）· 请点「认识」"}]},
+  {n:6,  g:1, name:"L0归零退回新词/回炉", act:"回炉", steps:[{act:"回炉", tip:"L0（归零退回新词）· 请点「回炉」"}]},
+  {n:7,  g:1, name:"L1 1小时档/认识",     act:"认识", steps:[{act:"认识", tip:"L1（1小时档已到点）· 请点「认识」"}]},
+  {n:8,  g:1, name:"L1 1小时档/回炉",     act:"回炉", steps:[{act:"回炉", tip:"L1（1小时档已到点）· 请点「回炉」"}]},
+  {n:9,  g:1, name:"L2 5小时档/认识",     act:"认识", steps:[{act:"认识", tip:"L2（5小时档已到点）· 请点「认识」"}]},
+  {n:10, g:1, name:"L2 5小时档/回炉",     act:"回炉", steps:[{act:"回炉", tip:"L2（5小时档已到点）· 请点「回炉」"}]},
+  {n:11, g:1, name:"L3 1天档/认识",       act:"认识", steps:[{act:"认识", tip:"L3（1天档已到点）· 请点「认识」"}]},
+  {n:12, g:1, name:"L3 1天档/回炉",       act:"回炉", steps:[{act:"回炉", tip:"L3（1天档已到点）· 请点「回炉」"}]},
+  {n:13, g:1, name:"L4 2天档/认识",       act:"认识", steps:[{act:"认识", tip:"L4（2天档已到点）· 请点「认识」"}]},
+  {n:14, g:1, name:"L4 2天档/回炉",       act:"回炉", steps:[{act:"回炉", tip:"L4（2天档已到点）· 请点「回炉」"}]},
+  {n:15, g:1, name:"L5 6天档/认识",       act:"认识", steps:[{act:"认识", tip:"L5（6天档已到点）· 请点「认识」"}]},
+  {n:16, g:1, name:"L5 6天档/回炉",       act:"回炉", steps:[{act:"回炉", tip:"L5（6天档已到点）· 请点「回炉」"}]},
+  {n:17, g:1, name:"L6 14天档/认识",      act:"认识", steps:[{act:"认识", tip:"L6（14天档已到点）· 请点「认识」"}]},
+  {n:18, g:1, name:"L6 14天档/回炉",      act:"回炉", steps:[{act:"回炉", tip:"L6（14天档已到点）· 请点「回炉」"}]},
+  {n:19, g:1, name:"L7 30天档/认识",      act:"认识", steps:[{act:"认识", tip:"L7（30天档已到点）· 请点「认识」"}]},
+  {n:20, g:1, name:"L7 30天档/回炉",      act:"回炉", steps:[{act:"回炉", tip:"L7（30天档已到点）· 请点「回炉」"}]},
+  {n:21, g:1, name:"L8 60天档/认识",      act:"认识", steps:[{act:"认识", tip:"L8（60天档已到点）· 请点「认识」"}]},
+  {n:22, g:1, name:"L8 60天档/回炉",      act:"回炉", steps:[{act:"回炉", tip:"L8（60天档已到点）· 请点「回炉」"}]},
+  {n:23, g:1, name:"检验第1步/认识",      act:"认识", steps:[{act:"认识", tip:"检验第1步（L3回炉）· 请点「认识」"}]},
+  {n:24, g:1, name:"检验第1步/回炉",      act:"回炉", steps:[{act:"回炉", tip:"检验第1步（L3回炉）· 请点「回炉」"}]},
+  {n:25, g:1, name:"检验第2步/认识",      act:"认识", steps:[{act:"认识", tip:"检验第2步 · 请点「认识」"}]},
+  {n:26, g:1, name:"检验第2步/回炉",      act:"回炉", steps:[{act:"回炉", tip:"检验第2步 · 请点「回炉」"}]},
+  {n:27, g:1, name:"检验第3步/认识",      act:"认识", steps:[{act:"认识", tip:"检验第3步（fail=0）· 请点「认识」"}]},
+  {n:28, g:1, name:"检验第3步/回炉(首次)", act:"回炉", steps:[{act:"回炉", tip:"检验第3步（首次 fail=0）· 请点「回炉」"}]},
+  {n:29, g:1, name:"检验第3步/回炉(连续2次)", act:"回炉", steps:[{act:"回炉", tip:"检验第3步（连续第2次 fail=1）· 请点「回炉」"}]},
+  {n:30, g:1, name:"当场补过中/认识",    act:"认识", steps:[{act:"认识", tip:"当场补过队列中 · 请点「认识」"}]},
+  {n:31, g:1, name:"当场补过中/回炉",    act:"回炉", steps:[{act:"回炉", tip:"当场补过队列中 · 请点「回炉」"}]},
+  {n:32, g:2, name:"检验1→2有1h轮可搭",  act:"认识", steps:[{act:"认识", tip:"检验第1步（今日有1h轮）· 请点「认识」"}]},
+  {n:33, g:2, name:"检验1→2今天没轮",     act:"认识", steps:[{act:"认识", tip:"检验第1步（今日无新词批）· 请点「认识」"}]},
+  {n:34, g:2, name:"检验2→3有5h轮可搭",  act:"认识", steps:[{act:"认识", tip:"检验第2步（今日有5h轮）· 请点「认识」"}]},
+  {n:35, g:2, name:"检验2→3今天没轮",     act:"认识", steps:[{act:"认识", tip:"检验第2步（今日无新词批）· 请点「认识」"}]},
+  {n:36, g:3, name:"1小时轮跨4点/碰过",  act:"认识", steps:[{act:"认识", tip:"1h轮跨4点(碰过已重整批) · 请点「认识」"}]},
+  {n:37, g:3, name:"1小时轮跨4点/未碰",  act:"认识", steps:[{act:"认识", tip:"1h轮跨4点(未碰全归零L0) · 请点「认识」"}]},
+  {n:38, g:3, name:"5小时轮跨4点",       act:"认识", steps:[{act:"认识", tip:"5h轮跨4点(整批退回L2) · 请点「认识」"}]},
+  {n:39, g:3, name:"检验词跨4点",         act:"认识", steps:[{act:"认识", tip:"检验第2步跨4点(退回第1步) · 请点「认识」"}]},
+  {n:40, g:3, name:"长档L5跨4点",        act:"认识", steps:[{act:"认识", tip:"L5跨4点(档位不动进遗留) · 请点「认识」"}]},
+  {n:41, g:4, name:"门控:新词未完段一不开", act:"认识", steps:[{act:"认识", tip:"2新词+1L3 · 请先点第1张新词「认识」"}]},
+  {n:42, g:4, name:"门控:新词答完段一开门", act:"认识", steps:[
+    {act:"认识", tip:"第1/2张新词 · 请点「认识」"},
+    {act:"认识", tip:"第2/2张新词 · 请点「认识」验证段一开门"}
+  ]},
+  {n:43, g:4, name:"门控:1h轮未完段二不开", act:"认识", steps:[
+    {act:"认识", tip:"第1/2张L1 · 请点「认识」(段二应仍不开)"},
+    {act:"认识", tip:"第2/2张L1 · 请点「认识」(答完段二开门)"}
+  ]},
+  {n:44, g:4, name:"没新词第3场前移等1h", act:"认识", steps:[{act:"认识", tip:"第1场L3(后有段三L7) · 请点「认识」结算"}]},
+  {n:45, g:4, name:"整批计时最后一张起算", act:"认识", steps:[
+    {act:"认识", tip:"整批计时 1/5 · 请点「认识」"},
+    {act:"认识", tip:"整批计时 2/5 · 请点「认识」"},
+    {act:"认识", tip:"整批计时 3/5 · 请点「认识」"},
+    {act:"认识", tip:"整批计时 4/5 · 请点「认识」"},
+    {act:"认识", tip:"整批计时 5/5(末张) · 请点「认识」"}
+  ]},
+  {n:46, g:4, name:"提前复习窗口(仅L2)",   act:"认识", steps:[{act:"认识", tip:"提前复习窗口(仅2个L2) · 请点「认识」"}]},
+  {n:47, g:4, name:"首页三行20格+大字对账", act:"认识", steps:[{act:"认识", tip:"遗留2+新词3+到期4(大字9) · 请点1张「认识」"}]},
+  {n:48, g:4, name:"当天完成只认okAt",     act:"认识/回炉", steps:[
+    {act:"认识", tip:"第1/2张新词 · 请点「认识」(计入okAt)"},
+    {act:"回炉", tip:"第2/2张新词 · 请点「回炉」(不计入okAt)"}
+  ]}
+];
+const _dbgRuntime = {
+  activeStep: null,
+  pendingBefore: null,
+  pendingAction: "",
+  stepSnapshots: [],
+  initialMeta: null
+};
+function dbgReadMeta(){
+  try{
+    const raw = localStorage.getItem(DBG_META_KEY);
+    if(raw){
+      const o = JSON.parse(raw);
+      if(o && typeof o==="object"){
+        if(!o.records) o.records={};
+        if(!o.scene) o.scene=1;
+        return o;
+      }
+    }
+  }catch(e){}
+  return {scene:1, records:{}};
+}
+function dbgWriteMeta(m){
+  try{ localStorage.setItem(DBG_META_KEY, JSON.stringify(m)); }catch(e){}
+}
+function dbgSnapWord(w){
+  if(!w) return null;
+  return {
+    id: w.id, word: w.word,
+    stage: w.stage|0,
+    level: "L"+levelOf(w),
+    nextReviewAt: w.nextReviewAt||null,
+    inspBase: w.inspBase|0,
+    inspStep: w.inspStep|0,
+    inspFail: w.inspFail|0,
+    lapseTotal: w.lapseTotal|0,
+    l1Miss: w.l1Miss|0,
+    learnedAt: w.learnedAt||null,
+    lastResultAt: w.lastResultAt||null,
+    okAt: w.okAt||null,
+    archived: !!w.archived
+  };
+}
+function dbgQueueOf(w){
+  if(!w) return "无";
+  const id = String(w.id);
+  if(mRepass && mRepass.has(id)) return "当场补过";
+  try{
+    if(mSessionActive && earlyReviewPool().some(x=>String(x.id)===id)) return "提前复习";
+  }catch(e){}
+  try{
+    const {g} = sessionGroups(Date.now(), todayStart(), null, words);
+    const has = arr => Array.isArray(arr) && arr.some(x=>String(x.id)===id);
+    if(has(g.carry)) return "遗留";
+    if(has(g.fresh)) return "今日新词";
+    if(has(g.insp1)) return "检验第1步";
+    if(has(g.r1)) return "1小时轮";
+    if(has(g.seg1)) return "段一";
+    if(has(g.r5)) return "5小时轮";
+    if(has(g.seg2)) return "段二";
+    if(has(g.seg3)) return "段三";
+  }catch(e){}
+  return "等间隔";
+}
+function dbgFmtInspTxt(s){
+  if(!s) return "—";
+  if((s.inspBase|0) > 0){
+    return "检验第"+((s.inspStep|0)+1)+"步"+((s.inspFail|0)>0?("(失败"+s.inspFail+")"):"");
+  }
+  return "—";
+}
+function dbgFmtDueTxt(ts, baseAt, t0){
+  if(!ts) return "无";
+  const cut = dayCutAt(t0);
+  if(ts === cut - 1) return "今天04:00-1ms";
+  if(isDayCut(ts)){
+    const dd = Math.round((dayStartOf(ts) - t0)/86400000);
+    if(dd===0) return "今天04:00";
+    if(dd===1) return "明天04:00";
+    return (dd>0?("+"+dd):(String(dd)))+"天04:00";
+  }
+  const diffMin = Math.round((ts - baseAt)/60000);
+  if(Math.abs(diffMin - 60) <= 3) return "+1小时";
+  if(Math.abs(diffMin - 300) <= 3) return "+5小时";
+  return fmtClock(ts) || String(ts);
+}
+function dbgApprox(a, b, tol){
+  if(a==null || b==null) return false;
+  return Math.abs(a - b) <= (tol==null?120000:tol);
+}
+function dbgResetWordClean(w){
+  w.archived = true;
+  w.stage = 0; w.nextReviewAt = null; w.reviewCount = 0;
+  w.learnedAt = null; w.lastResultAt = null; w.okAt = null;
+  w.mark = 0; w.markAt = 0;
+  w.lapseStreak = 0; w.lapseStage = 0; w.relearnOk = 0; w.lapseN = 0; w.lapseDay = 0;
+  w.inspBase = 0; w.inspFail = 0; w.inspStep = 0;
+  w.l1Miss = 0; w.lapseTotal = 0;
+}
+function dbgSceneIdsFor(n){
+  /* 返回该场景需要涉及的 words 下标列表（确保每组场景互相不污染） */
+  if(n >= 1 && n <= 22) return [n - 1];
+  if(n >= 23 && n <= 29) return [22];
+  if(n === 30) return [23];
+  if(n === 31) return [24];
+  if(n === 32) return [25, 26, 27];
+  if(n === 33) return [28];
+  if(n === 34) return [29, 30, 31];
+  if(n === 35) return [32];
+  if(n === 36) return [33, 34, 35, 36];
+  if(n === 37) return [37, 38, 39, 40];
+  if(n === 38) return [41, 42, 43, 44];
+  if(n === 39) return [45];
+  if(n === 40) return [46];
+  if(n === 41) return [47, 48, 49];
+  if(n === 42) return [50, 51, 52];
+  if(n === 43) return [53, 54, 55];
+  if(n === 44) return [56, 57];
+  if(n === 45) return [58, 59, 60, 61, 62];
+  if(n === 46) return [63, 64, 65];
+  if(n === 47) return [66, 67, 68, 69, 70, 71, 72, 73, 74];
+  if(n === 48) return [75, 76];
+  return [0];
+}
+function dbgSetupScene(n, silentNoReload){
+  const meta = dbgReadMeta();
+  const sc = DBG_SCENES.find(x=>x.n===n) || DBG_SCENES[0];
+  n = sc.n;
+  meta.scene = n;
+  meta.pendingRollover = null;
+  meta.stepIdx = 0;
+
+  if(!words || !words.length) rebuildWords();
+  words.forEach(dbgResetWordClean);
+  books = BUILTIN_BOOKS.map(b=>({id:b.id, name:b.name, createdAt:Date.now()}));
+  handwrite = []; phraseProgress = {}; quickForget = {};
+  studyStats = {days:{}};
+  undoStack = []; redoStack = [];
+  settings.book = "top2w";
+  settings.exclude = [];
+  settings.studyMode = "word";
+  settings.dailyNew = 20;
+  settings.order = "freq";
+  settings.reviewTip = false;
+  settings.onboarded = true;
+  settings.stage2OpenAt = 0;
+  settings.segDenom = {};
+  settings.dailyQuota = {d:"", used:0};
+
+  const now = Date.now(), t0 = todayStart(), cut = dayCutAt(t0);
+  const dueNow = Math.max(cut, now - 5*60e3);
+  const learnedToday = Math.max(t0, now - 30*60e3);
+  const yest = t0 - 86400e3 + 12*3600e3;
+  const pastCut = cut - 3600e3;
+  settings.resetDay = (n >= 36 && n <= 40) ? "" : String(t0);
+
+  const idxs = dbgSceneIdsFor(n);
+  const wAt = i => words[idxs[i]];
+  const setFree = w => { if(w) w.archived = false; };
+  idxs.forEach(idx => setFree(words[idx]));
+
+  if(n <= 22){
+    const w = wAt(0);
+    if(n===1 || n===2){
+      w.stage=0; w.learnedAt=learnedToday; w.lastResultAt=null; w.nextReviewAt=null;
+    }else if(n===3 || n===4){
+      w.stage=0; w.learnedAt=yest; w.lastResultAt=null; w.nextReviewAt=null;
+    }else if(n===5 || n===6){
+      w.stage=0; w.learnedAt=t0; w.lastResultAt=null; w.nextReviewAt=null; w.l1Miss=1;
+    }else if(n===7 || n===8){
+      w.stage=0; w.learnedAt=learnedToday; w.lastResultAt=learnedToday; w.nextReviewAt=dueNow;
+    }else if(n===9 || n===10){
+      w.stage=1; w.learnedAt=learnedToday; w.lastResultAt=learnedToday; w.nextReviewAt=dueNow;
+    }else{
+      const pair = Math.floor((n - 11)/2); // 0=L3..5=L8
+      const sg = 2 + pair;
+      const dOff = [1, 2, 6, 14, 30, 60][pair];
+      w.stage = sg;
+      w.learnedAt = yest - dOff*86400e3;
+      w.lastResultAt = w.learnedAt + 1000;
+      w.nextReviewAt = dueNow;
+    }
+  }else if(n >= 23 && n <= 29){
+    const w = wAt(0);
+    w.stage = 2; w.inspBase = 2;
+    w.learnedAt = yest; w.lastResultAt = yest + 1000; w.nextReviewAt = dueNow;
+    if(n===23 || n===24){ w.inspStep=0; w.inspFail=0; }
+    else if(n===25 || n===26){ w.inspStep=1; w.inspFail=0; w.lastResultAt=learnedToday; }
+    else if(n===27 || n===28){ w.inspStep=2; w.inspFail=0; w.lastResultAt=learnedToday; }
+    else if(n===29){ w.inspStep=2; w.inspFail=1; w.lastResultAt=learnedToday; }
+  }else if(n===30 || n===31){
+    const w = wAt(0);
+    w.stage=2; w.inspBase=2; w.inspStep=0; w.inspFail=0;
+    w.learnedAt=yest; w.lastResultAt=now-2000; w.nextReviewAt=dueDayAt(now,1); w.lapseTotal=1;
+  }else if(n===32){
+    const w = wAt(0);
+    w.stage=2; w.inspBase=2; w.inspStep=0; w.learnedAt=yest; w.lastResultAt=yest; w.nextReviewAt=dueNow;
+    [wAt(1), wAt(2)].forEach(p=>{
+      p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=learnedToday; p.nextReviewAt=now+40*60e3;
+    });
+  }else if(n===33){
+    const w = wAt(0);
+    w.stage=2; w.inspBase=2; w.inspStep=0; w.learnedAt=yest; w.lastResultAt=yest; w.nextReviewAt=dueNow;
+  }else if(n===34){
+    const w = wAt(0);
+    w.stage=2; w.inspBase=2; w.inspStep=1; w.learnedAt=yest; w.lastResultAt=learnedToday; w.nextReviewAt=dueNow;
+    [wAt(1), wAt(2)].forEach(p=>{
+      p.stage=1; p.learnedAt=learnedToday; p.lastResultAt=learnedToday; p.nextReviewAt=now+3*3600e3;
+    });
+  }else if(n===35){
+    const w = wAt(0);
+    w.stage=2; w.inspBase=2; w.inspStep=1; w.learnedAt=yest; w.lastResultAt=learnedToday; w.nextReviewAt=dueNow;
+  }else if(n===36){
+    [wAt(0), wAt(1)].forEach(p=>{ p.stage=1; p.learnedAt=yest; p.lastResultAt=yest+1000; p.nextReviewAt=cut+3600e3; });
+    [wAt(2), wAt(3)].forEach(p=>{ p.stage=0; p.learnedAt=yest; p.lastResultAt=yest+1000; p.nextReviewAt=pastCut; });
+  }else if(n===37){
+    [0,1,2,3].forEach(i=>{ const p=wAt(i); p.stage=0; p.learnedAt=yest; p.lastResultAt=yest+1000; p.nextReviewAt=pastCut; });
+  }else if(n===38){
+    [wAt(0), wAt(1)].forEach(p=>{ p.stage=1; p.learnedAt=yest; p.lastResultAt=yest+1000; p.nextReviewAt=pastCut; });
+    [wAt(2), wAt(3)].forEach(p=>{ p.stage=2; p.learnedAt=yest; p.lastResultAt=yest+1000; p.nextReviewAt=cut; });
+  }else if(n===39){
+    const w = wAt(0);
+    w.stage=3; w.inspBase=3; w.inspStep=1; w.inspFail=1; w.learnedAt=yest-2*86400e3; w.lastResultAt=yest+1000; w.nextReviewAt=pastCut;
+  }else if(n===40){
+    const w = wAt(0);
+    w.stage=4; w.learnedAt=yest-6*86400e3; w.lastResultAt=yest-6*86400e3; w.nextReviewAt=pastCut;
+  }else if(n===41 || n===42){
+    [wAt(0), wAt(1)].forEach(p=>{ p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=null; p.nextReviewAt=null; });
+    const l3=wAt(2); l3.stage=2; l3.learnedAt=yest-86400e3; l3.lastResultAt=yest-86400e3; l3.nextReviewAt=dueNow;
+  }else if(n===43){
+    [wAt(0), wAt(1)].forEach(p=>{ p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=learnedToday; p.nextReviewAt=dueNow; });
+    const l5=wAt(2); l5.stage=4; l5.learnedAt=yest-6*86400e3; l5.lastResultAt=yest-6*86400e3; l5.nextReviewAt=dueNow;
+  }else if(n===44){
+    const l3=wAt(0); l3.stage=2; l3.learnedAt=yest-86400e3; l3.lastResultAt=yest-86400e3; l3.nextReviewAt=dueNow;
+    const l7=wAt(1); l7.stage=6; l7.learnedAt=yest-30*86400e3; l7.lastResultAt=yest-30*86400e3; l7.nextReviewAt=dueNow;
+  }else if(n===45){
+    [0,1,2,3,4].forEach(i=>{ const p=wAt(i); p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=null; p.nextReviewAt=null; });
+  }else if(n===46){
+    const a = now - 3*3600e3 - 600e3;
+    const r5Due = nextAtFor(1, a);
+    [wAt(0), wAt(1)].forEach(p=>{ p.stage=1; p.learnedAt=t0; p.lastResultAt=a; p.nextReviewAt=r5Due; });
+    const iw = wAt(2);
+    iw.stage=3; iw.inspBase=3; iw.inspStep=2; iw.learnedAt=yest; iw.lastResultAt=a; iw.nextReviewAt=r5Due;
+  }else if(n===47){
+    [0,1].forEach(i=>{ const p=wAt(i); p.stage=2; p.learnedAt=yest-86400e3; p.lastResultAt=yest-86400e3; p.nextReviewAt=pastCut; });
+    [2,3,4].forEach(i=>{ const p=wAt(i); p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=null; p.nextReviewAt=null; });
+    [5,6,7,8].forEach(i=>{ const p=wAt(i); p.stage=2; p.inspBase=2; p.inspStep=0; p.learnedAt=yest; p.lastResultAt=yest; p.nextReviewAt=dueNow; });
+  }else if(n===48){
+    [0,1].forEach(i=>{ const p=wAt(i); p.stage=0; p.learnedAt=learnedToday; p.lastResultAt=null; p.nextReviewAt=null; });
+  }
+
+  if(n >= 36 && n <= 40){
+    meta.pendingRollover = {
+      scene: n,
+      ids: idxs.map(i=>words[i].id),
+      before: idxs.map(i=>dbgSnapWord(words[i]))
+    };
+  }
+  dbgWriteMeta(meta);
+
+  if(DbgMode){
+    _saveDirty = true;
+    flushSave();
+  }else{
+    /* 从正式设置点击进入调试台：直接写到独立 dbg 键，绝不经正式存档路径 */
+    try{
+      const progress = words.filter(w=>w.learnedAt||w.mark>0||w.archived||w.markAt||w.lapseTotal)
+        .map(w=>({id:w.id, word:w.word, mark:w.mark, stage:w.stage, nextReviewAt:w.nextReviewAt,
+          reviewCount:w.reviewCount, archived:w.archived, learnedAt:w.learnedAt,
+          lastResultAt:w.lastResultAt, markAt:w.markAt, createdAt:w.createdAt,
+          lapseStreak:w.lapseStreak||0, okAt:w.okAt||undefined,
+          inspBase:w.inspBase||undefined, inspFail:w.inspFail||undefined, inspStep:w.inspStep||undefined,
+          l1Miss:w.l1Miss||undefined, lapseTotal:w.lapseTotal||undefined}));
+      localStorage.setItem("wordnote_state_dbg", JSON.stringify({
+        books, settings, stats:studyStats, handwrite:[], imported:[], progress, phraseProgress:{}, quickForget:{}
+      }));
+    }catch(e){}
+  }
+  if(!silentNoReload){
+    location.hash = "#/home";
+    location.reload();
+  }
+}
+function enterDbgConsole(){
+  try{ flushSave(); }catch(e){}
+  try{
+    localStorage.setItem(DBG_MODE_KEY, "1");
+    sessionStorage.setItem("dbg_mode", "1");
+  }catch(e){}
+  const meta = dbgReadMeta();
+  _dbgTestPoolCache = null;
+  words = dbgPickTestPool().map(baseWord);
+  dbgSetupScene(meta.scene || 1, false);
+}
+function exitDbgConsole(){
+  if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; }
+  _saveDirty = false;
+  try{
+    localStorage.removeItem(DBG_MODE_KEY);
+    sessionStorage.removeItem("dbg_mode");
+  }catch(e){}
+  location.hash = "#/settings";
+  location.reload();
+}
+function dbgPrevScene(){
+  const m = dbgReadMeta();
+  dbgSetupScene(m.scene <= 1 ? 48 : m.scene - 1, false);
+}
+function dbgNextScene(){
+  const m = dbgReadMeta();
+  dbgSetupScene(m.scene >= 48 ? 1 : m.scene + 1, false);
+}
+function dbgGetHudCounts(){
+  try{
+    const now = Date.now(), t0 = todayStart();
+    const {g} = sessionGroups(now, t0, null, words);
+    const nums = homeNumbers(g, t0);
+    return {g, nums, t0};
+  }catch(e){
+    return {g:null, nums:{carry:0, fresh:0, dueCur:0, dueDenom:0, total:0}, t0:todayStart()};
+  }
+}
+function dbgToggleCellsPop(){
+  const pop = document.getElementById("dbgCellsPop");
+  if(!pop) return;
+  const open = !pop.classList.contains("on");
+  if(open) dbgRenderCellsPop();
+  pop.classList.toggle("on", open);
+}
+function dbgRenderCellsPop(){
+  const pop = document.getElementById("dbgCellsPop");
+  if(!pop) return;
+  const {nums, t0} = dbgGetHudCounts();
+  const CELLS = 20;
+  const mkCells = (cls, rem, den)=>{
+    const rm = Math.max(0, rem||0), dn = Math.max(1, den||rm||1);
+    const on = rm<=0 ? 0 : Math.max(0, Math.min(CELLS, Math.round(rm/dn*CELLS)));
+    let h="";
+    for(let x=0;x<CELLS;x++) h += '<i'+(x<on?' class="on c'+cls.slice(1)+'"':'')+'></i>';
+    return '<span class="sp2-cells">'+h+'</span>';
+  };
+  const dC = segDenomOf("carry", nums.carry, t0);
+  const dF = segDenomOf("fresh", nums.fresh, t0);
+  const dD = nums.dueDenom || nums.dueCur;
+  pop.innerHTML =
+    '<div style="font-size:11.5px;font-weight:800;margin-bottom:4px;color:var(--ink-soft);">首页 20 格进度对照（分母 '+dC+' / '+dF+' / '+dD+'）</div>'+
+    '<div class="dbg-pop-row"><span class="dbg-pop-k"><i class="d1"></i>昨日遗留</span><span class="dbg-pop-v">'+nums.carry+'</span>'+mkCells("d1", nums.carry, dC)+'</div>'+
+    '<div class="dbg-pop-row"><span class="dbg-pop-k"><i class="d2"></i>今日新词</span><span class="dbg-pop-v">'+nums.fresh+'</span>'+mkCells("d2", nums.fresh, dF)+'</div>'+
+    '<div class="dbg-pop-row"><span class="dbg-pop-k"><i class="d3"></i>到期复习</span><span class="dbg-pop-v">'+nums.dueCur+'</span>'+mkCells("d3", nums.dueCur, dD)+'</div>';
+}
+function dbgRefreshHud(){
+  if(!DbgMode) return;
+  const {nums} = dbgGetHudCounts();
+  const elC = document.getElementById("dbgNumCarry");
+  const elF = document.getElementById("dbgNumFresh");
+  const elD = document.getElementById("dbgNumDue");
+  const elT = document.getElementById("dbgNumTotal");
+  if(elC) elC.textContent = nums.carry;
+  if(elF) elF.textContent = nums.fresh;
+  if(elD) elD.textContent = nums.dueCur;
+  if(elT) elT.textContent = nums.total;
+  const pop = document.getElementById("dbgCellsPop");
+  if(pop && pop.classList.contains("on")) dbgRenderCellsPop();
+
+  const meta = dbgReadMeta();
+  const n = meta.scene || 1;
+  const sc = DBG_SCENES.find(x=>x.n===n) || DBG_SCENES[0];
+  const rec = meta.records ? meta.records[String(n)] : null;
+  const stepIdx = _dbgRuntime.stepSnapshots.length;
+  const pt1 = document.getElementById("dbgPt1");
+  const pt2 = document.getElementById("dbgPt2");
+  if(pt1){
+    pt1.textContent = "测试 "+String(n).padStart(2,"0")+" / 48 · "+sc.name;
+  }
+  if(pt2){
+    pt2.classList.remove("ok","fail");
+    if(stepIdx < sc.steps.length && (!rec || stepIdx > 0)){
+      pt2.innerHTML = escHtml(sc.steps[stepIdx].tip);
+    }else if(rec){
+      pt2.classList.add(rec.pass ? "ok" : "fail");
+      pt2.innerHTML = '<span>'+escHtml((rec.pass?"✓ ":"✗ ")+rec.summary)+'</span>'
+        +'<button type="button" class="dbg-mini-btn" onclick="dbgSetupScene('+n+',false)">重测</button>'
+        +'<button type="button" class="dbg-mini-btn" onclick="dbgNextScene()">下一条 ›</button>';
+    }else{
+      const st0 = sc.steps[0];
+      pt2.innerHTML = escHtml(st0 ? st0.tip : ("请点「"+sc.act+"」"));
+    }
+  }
+  const mid = document.getElementById("dbgPickerBtn");
+  if(mid){
+    const doneCnt = Object.keys(meta.records||{}).length;
+    mid.textContent = "已测 "+doneCnt+" / 48 ▾";
+  }
+}
+function dbgBeforeCardAction(w, act){
+  const meta = dbgReadMeta();
+  const n = meta.scene || 1;
+  _dbgRuntime.pendingBefore = {
+    scene: n,
+    act: act,
+    wordId: w.id,
+    word: w.word,
+    queueBefore: dbgQueueOf(w),
+    snap: dbgSnapWord(w),
+    hudBefore: dbgGetHudCounts().nums,
+    at: Date.now()
+  };
+}
+function dbgEvalSingleScene(sc, pre, afterSnap, queueAfter, t0){
+  const n = sc.n;
+  const act = pre.act;
+  const before = pre.snap;
+  const actionAt = pre.at;
+  let pass = false;
+  let expectTxt = "";
+  let actualTxt = afterSnap.level+" / "+dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0)+" / "+dbgFmtInspTxt(afterSnap);
+
+  if(n >= 1 && n <= 6){
+    const expLv = "L1", expDue = actionAt + INTERVALS[0];
+    const okLv = afterSnap.level === expLv;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, expDue, 120000);
+    const okInsp = afterSnap.inspBase === 0;
+    const okRep = (act === "回炉") ? (afterSnap.lapseTotal === before.lapseTotal + 1 && mRepass.has(String(afterSnap.id))) : true;
+    pass = okLv && okDue && okInsp && okRep;
+    expectTxt = "L1 / +1小时 / 无检验" + (act==="回炉"?" / 回炉+1&补过":"");
+    if(!okRep && okLv && okDue) actualTxt += "(补过/回炉+1未生效)";
+  }else if(n === 7 || n === 8){
+    const expDue = actionAt + INTERVALS[1];
+    const okLv = afterSnap.level === "L2";
+    const okDue = dbgApprox(afterSnap.nextReviewAt, expDue, 120000);
+    const okInsp = afterSnap.inspBase === 0;
+    const okRep = (act === "回炉") ? (afterSnap.lapseTotal === before.lapseTotal + 1 && mRepass.has(String(afterSnap.id))) : true;
+    pass = okLv && okDue && okInsp && okRep;
+    expectTxt = "L2 / +5小时 / 无检验" + (act==="回炉"?" / 回炉+1&补过":"");
+  }else if(n >= 9 && n <= 22){
+    const pair = Math.floor((n - 9)/2); // 0=L2 .. 6=L8
+    const baseStage = 1 + pair;
+    if(act === "认识"){
+      const expStage = Math.min(MAX_STAGE, baseStage + 1);
+      const expLv = "L" + (expStage + 1);
+      const days = [1, 2, 6, 14, 30, 60, 60][pair];
+      const expDue = dueDayAt(actionAt, days);
+      const okLv = afterSnap.level === expLv;
+      const okDue = afterSnap.nextReviewAt === expDue;
+      const okInsp = afterSnap.inspBase === 0;
+      pass = okLv && okDue && okInsp;
+      expectTxt = expLv+" / +"+days+"天04:00 / 无检验";
+    }else{
+      const expLv = "L" + (baseStage + 1);
+      const expDue = dueDayAt(actionAt, 1);
+      const okLv = afterSnap.level === expLv;
+      const okDue = afterSnap.nextReviewAt === expDue;
+      const okInsp = afterSnap.inspBase === baseStage && afterSnap.inspStep === 0;
+      const okRep = afterSnap.lapseTotal === before.lapseTotal + 1 && mRepass.has(String(afterSnap.id));
+      pass = okLv && okDue && okInsp && okRep;
+      expectTxt = expLv+" / 明天04:00 / 检验第1步";
+    }
+  }else if(n === 23 || n === 24){
+    const expDue = actionAt + INTERVALS[0];
+    const okLv = afterSnap.level === before.level;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, expDue, 120000);
+    const okInsp = afterSnap.inspBase === before.inspBase && afterSnap.inspStep === 1 && afterSnap.inspFail === 0;
+    const okRep = (act === "回炉") ? (afterSnap.lapseTotal === before.lapseTotal + 1 && mRepass.has(String(afterSnap.id))) : true;
+    pass = okLv && okDue && okInsp && okRep;
+    expectTxt = before.level+" / +1小时 / 检验第2步(不记失败)";
+  }else if(n === 25 || n === 26){
+    const expDue = actionAt + INTERVALS[1];
+    const okLv = afterSnap.level === before.level;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, expDue, 120000);
+    const okInsp = afterSnap.inspBase === before.inspBase && afterSnap.inspStep === 2 && afterSnap.inspFail === 0;
+    const okRep = (act === "回炉") ? (afterSnap.lapseTotal === before.lapseTotal + 1 && mRepass.has(String(afterSnap.id))) : true;
+    pass = okLv && okDue && okInsp && okRep;
+    expectTxt = before.level+" / +5小时 / 检验第3步(不记失败)";
+  }else if(n === 27){
+    const expStage = Math.min(MAX_STAGE, before.inspBase + 1);
+    const expLv = "L" + (expStage + 1);
+    const expDue = dueDayAt(actionAt, 2);
+    const okLv = afterSnap.level === expLv;
+    const okDue = afterSnap.nextReviewAt === expDue;
+    const okInsp = afterSnap.inspBase === 0 && afterSnap.inspFail === 0 && afterSnap.inspStep === 0;
+    pass = okLv && okDue && okInsp;
+    expectTxt = expLv+" / +2天04:00 / 退出检验";
+    if(okInsp) actualTxt = afterSnap.level+" / "+dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0)+" / 退出检验";
+  }else if(n === 28){
+    const expDue = dueDayAt(actionAt, 1);
+    const okLv = afterSnap.level === before.level;
+    const okDue = afterSnap.nextReviewAt === expDue;
+    const okInsp = afterSnap.inspFail === 1 && afterSnap.inspStep === 0 && afterSnap.inspBase === before.inspBase;
+    pass = okLv && okDue && okInsp;
+    expectTxt = before.level+" / 明天04:00 / 检验第1步(失败1)";
+  }else if(n === 29){
+    const expStage = Math.max(0, before.inspBase - 1);
+    const expLv = "L" + (expStage + 1);
+    const expDue = nextAtFor(expStage, actionAt);
+    const okLv = afterSnap.level === expLv;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, expDue, 120000);
+    const okInsp = afterSnap.inspBase === 0 && afterSnap.inspFail === 0 && afterSnap.inspStep === 0;
+    pass = okLv && okDue && okInsp;
+    expectTxt = expLv+" / "+dbgFmtDueTxt(expDue, actionAt, t0)+" / 退出检验";
+    if(okInsp) actualTxt = afterSnap.level+" / "+dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0)+" / 退出检验";
+  }else if(n === 30 || n === 31){
+    const okSame = afterSnap.stage===before.stage && afterSnap.nextReviewAt===before.nextReviewAt
+      && afterSnap.inspBase===before.inspBase && afterSnap.inspStep===before.inspStep && afterSnap.inspFail===before.inspFail;
+    const okLapse = (act==="认识") ? (afterSnap.lapseTotal===before.lapseTotal) : (afterSnap.lapseTotal===before.lapseTotal+1);
+    const okNotQueued = !mQueue.some(x=>String(x.id)===String(afterSnap.id));
+    pass = okSame && okLapse && okNotQueued;
+    expectTxt = before.level+" / 不改状态" + (act==="回炉"?" / 回炉+1":"");
+    actualTxt = afterSnap.level+" / "+dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0)+" / "+dbgFmtInspTxt(afterSnap)+" (回炉"+before.lapseTotal+"→"+afterSnap.lapseTotal+")";
+  }else if(n === 32){
+    const idxs = dbgSceneIdsFor(32);
+    const peerDue = words[idxs[1]].nextReviewAt;
+    const okLv = afterSnap.level === before.level;
+    const okDue = afterSnap.nextReviewAt === peerDue;
+    const okInsp = afterSnap.inspStep === 1;
+    pass = okLv && okDue && okInsp;
+    expectTxt = before.level+" / 与1h轮同刻 / 检验第2步";
+    actualTxt = afterSnap.level+" / "+(okDue?"与1h轮同刻":dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0))+" / "+dbgFmtInspTxt(afterSnap);
+  }else if(n === 33){
+    const okLv = afterSnap.level === before.level;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, actionAt + INTERVALS[0], 120000);
+    const okInsp = afterSnap.inspStep === 1;
+    pass = okLv && okDue && okInsp;
+    expectTxt = before.level+" / +1小时 / 检验第2步";
+  }else if(n === 34){
+    const idxs = dbgSceneIdsFor(34);
+    const peerDue = words[idxs[1]].nextReviewAt;
+    const okLv = afterSnap.level === before.level;
+    const okDue = afterSnap.nextReviewAt === peerDue;
+    const okInsp = afterSnap.inspStep === 2;
+    pass = okLv && okDue && okInsp;
+    expectTxt = before.level+" / 与5h轮同刻 / 检验第3步";
+    actualTxt = afterSnap.level+" / "+(okDue?"与5h轮同刻":dbgFmtDueTxt(afterSnap.nextReviewAt, actionAt, t0))+" / "+dbgFmtInspTxt(afterSnap);
+  }else if(n === 35){
+    const okLv = afterSnap.level === before.level;
+    const okDue = dbgApprox(afterSnap.nextReviewAt, actionAt + INTERVALS[1], 120000);
+    const okInsp = afterSnap.inspStep === 2;
+    pass = okLv && okDue && okInsp;
+    expectTxt = before.level+" / +5小时 / 检验第3步";
+  }
+  return { pass, expectTxt, actualTxt };
+}
+function dbgEvalSpecialScene(sc, pre, afterSnap, queueAfter, meta, t0){
+  const n = sc.n;
+  const actionAt = pre.at;
+  if(n >= 36 && n <= 40){
+    const ro = meta.rolloverResult || {};
+    const rows = ro.words || [];
+    const backTs = dayCutAt(t0) - 1;
+    if(n === 36){
+      const allL1 = rows.length===4 && rows.every(r=>r.stage===0 && r.nextReviewAt===backTs && r.queue==="遗留");
+      return {
+        pass: allL1,
+        expectTxt: "整批4词退回L1 / 今天04:00-1ms / 遗留",
+        actualTxt: (rows.every(r=>r.stage===0)?"L1":"混档")+" / "+dbgFmtDueTxt(rows[0]&&rows[0].nextReviewAt, actionAt, t0)+" / "+(rows[0]&&rows[0].queue)+" (共"+rows.length+"词)"
+      };
+    }
+    if(n === 37){
+      const allL0 = rows.length===4 && rows.every(r=>r.level==="L0" && r.lastResultAt===null && r.nextReviewAt===null && r.learnedAt===t0 && r.l1Miss===1 && r.queue==="今日新词");
+      return {
+        pass: allL0,
+        expectTxt: "整批4词归零L0 / 无到期 / 今日新词",
+        actualTxt: (rows.every(r=>r.level==="L0")?"L0":"未归零")+" / 无 / "+(rows[0]&&rows[0].queue)+" (共"+rows.length+"词)"
+      };
+    }
+    if(n === 38){
+      const allL2 = rows.length===4 && rows.every(r=>r.stage===1 && r.nextReviewAt===backTs && r.queue==="遗留");
+      return {
+        pass: allL2,
+        expectTxt: "整批4词退回L2 / 今天04:00-1ms / 遗留",
+        actualTxt: (rows.every(r=>r.stage===1)?"L2":"混档")+" / "+dbgFmtDueTxt(rows[0]&&rows[0].nextReviewAt, actionAt, t0)+" / "+(rows[0]&&rows[0].queue)+" (共"+rows.length+"词)"
+      };
+    }
+    if(n === 39){
+      const r0 = rows[0] || {};
+      const ok = r0.inspBase===3 && r0.inspStep===0 && r0.inspFail===1 && r0.queue==="遗留";
+      return {
+        pass: ok,
+        expectTxt: r0.level+" / 逾期 / 检验第1步(fail保持1)&遗留",
+        actualTxt: (r0.level||"?")+" / "+dbgFmtDueTxt(r0.nextReviewAt, actionAt, t0)+" / "+dbgFmtInspTxt(r0)+"&"+(r0.queue||"?")
+      };
+    }
+    if(n === 40){
+      const r0 = rows[0] || {};
+      const ok = r0.stage===4 && r0.queue==="遗留";
+      return {
+        pass: ok,
+        expectTxt: "L5(档位不动) / 逾期 / 遗留",
+        actualTxt: (r0.level||"?")+" / "+dbgFmtDueTxt(r0.nextReviewAt, actionAt, t0)+" / "+dbgFmtInspTxt(r0)+"&"+(r0.queue||"?")
+      };
+    }
+  }
+  if(n === 41){
+    const idxs = dbgSceneIdsFor(41);
+    const l3 = words[idxs[2]];
+    const {g, nums} = dbgGetHudCounts();
+    const ok = g && g.seg1.length===0 && nums.dueCur===0 && !mQueue.some(x=>String(x.id)===String(l3.id));
+    return {
+      pass: ok,
+      expectTxt: "seg1=0(段一不开,L3不可见)",
+      actualTxt: "seg1="+(g?g.seg1.length:"?")+",due="+nums.dueCur+(mQueue.some(x=>String(x.id)===String(l3.id))?",L3进队":",L3未进队")
+    };
+  }
+  if(n === 42){
+    const idxs = dbgSceneIdsFor(42);
+    const l3 = words[idxs[2]];
+    const {g} = dbgGetHudCounts();
+    const more = pullNextSegment();
+    if(more.length){ mQueue = mQueue.concat(more); mSessionTotal = mQueue.length; }
+    const ok = !!(g && g.seg1.some(x=>String(x.id)===String(l3.id)) && mQueue.some(x=>String(x.id)===String(l3.id)));
+    return {
+      pass: ok,
+      expectTxt: "新词答完段一开门,L3立即进队",
+      actualTxt: "seg1="+(g?g.seg1.length:0)+",L3进队="+(mQueue.some(x=>String(x.id)===String(l3.id))?"是":"否")
+    };
+  }
+  if(n === 43){
+    const steps = _dbgRuntime.stepSnapshots;
+    const s1 = steps[0] || {};
+    const idxs = dbgSceneIdsFor(43);
+    const l5 = words[idxs[2]];
+    const {g} = dbgGetHudCounts();
+    const more = pullNextSegment();
+    if(more.length){ mQueue = mQueue.concat(more); mSessionTotal = mQueue.length; }
+    const step1Closed = s1.seg2Len === 0;
+    const step2Opened = !!(g && g.seg2.some(x=>String(x.id)===String(l5.id)));
+    return {
+      pass: step1Closed && step2Opened,
+      expectTxt: "答1个时seg2=0;答完2个时seg2开门含L5",
+      actualTxt: "第1张后seg2="+(s1.seg2Len)+"; 第2张后seg2="+(g?g.seg2.length:0)
+    };
+  }
+  if(n === 44){
+    const {nums} = dbgGetHudCounts();
+    const locked = stage2Locked();
+    const lockAt = Number(settings.stage2OpenAt)||0;
+    const ok = nums.total === 0 && locked && dbgApprox(lockAt, actionAt + 3600e3, 120000);
+    return {
+      pass: ok,
+      expectTxt: "首页不可见(大字=0)&锁满+1小时",
+      actualTxt: "大字="+nums.total+",locked="+locked+",解锁差="+Math.round((lockAt-actionAt)/60000)+"分"
+    };
+  }
+  if(n === 45){
+    const steps = _dbgRuntime.stepSnapshots;
+    const s4 = steps[3] || {};
+    const idxs = dbgSceneIdsFor(45);
+    const duesAfter5 = idxs.map(i=>words[i].nextReviewAt);
+    const t5 = pre.at;
+    const mid4NoDue = !!s4.mid4NoDue;
+    const allSame = duesAfter5.every(d=>d && d === duesAfter5[0]);
+    const near1h = allSame && dbgApprox(duesAfter5[0], t5 + INTERVALS[0], 120000);
+    const pass = mid4NoDue && allSame && near1h;
+    return {
+      pass,
+      expectTxt: "前4张答完无到期;第5张后5词同时+1小时",
+      actualTxt: "第4张后无到期="+mid4NoDue+"; 第5张后同值="+allSame+"("+dbgFmtDueTxt(duesAfter5[0], t5, t0)+")"
+    };
+  }
+  if(n === 46){
+    const ck = _dbgRuntime.earlyCheck || {};
+    const ok = !!ck.inPoolOnlyL2 && !!ck.outEmpty;
+    return {
+      pass: ok,
+      expectTxt: "窗口内仅2个L2(无检验);窗口外为空",
+      actualTxt: "窗口内="+ck.inCount+"词(含检验="+ck.hasInsp+");窗口外="+ck.outCount+"词"
+    };
+  }
+  if(n === 47){
+    const hb = _dbgRuntime.scene47Before || {};
+    const afterNums = dbgGetHudCounts().nums;
+    const CELLS = 20;
+    const dC = Math.max(1, hb.denomC||2), dF = Math.max(1, hb.denomF||3), dD = Math.max(1, hb.denomD||4);
+    const c1 = Math.round(afterNums.carry/dC*CELLS);
+    const c2 = Math.round(afterNums.fresh/dF*CELLS);
+    const c3 = Math.round(afterNums.dueCur/dD*CELLS);
+    const ok = hb.carry===2 && hb.fresh===3 && hb.dueCur===4 && hb.total===9
+      && afterNums.carry===1 && afterNums.fresh===3 && afterNums.dueCur===4 && afterNums.total===8
+      && c1===10 && c2===20 && c3===20;
+    return {
+      pass: ok,
+      expectTxt: "点前2/3/4(大字9)→点后1/3/4(大字8)&20格[10,20,20]",
+      actualTxt: "点前"+hb.carry+"/"+hb.fresh+"/"+hb.dueCur+"(大字"+hb.total+")→点后"+afterNums.carry+"/"+afterNums.fresh+"/"+afterNums.dueCur+"(大字"+afterNums.total+")&格["+c1+","+c2+","+c3+"]"
+    };
+  }
+  if(n === 48){
+    const idxs = dbgSceneIdsFor(48);
+    const w1 = words[idxs[0]], w2 = words[idxs[1]];
+    const pool = getTodayPool();
+    const tp = todayProgress();
+    const ok = !!(w1 && w1.okAt) && !!(w2 && !w2.okAt) && pool.done.length === 1 && tp.passed === 1;
+    return {
+      pass: ok,
+      expectTxt: "认识写okAt/回炉不写/done=1/顶栏=1",
+      actualTxt: "w1.okAt="+(w1&&w1.okAt?"有":"无")+",w2.okAt="+(w2&&w2.okAt?"有":"无")+",done="+pool.done.length+",顶栏passed="+tp.passed
+    };
+  }
+  return {pass:false, expectTxt:"未定义", actualTxt:"未知"};
+}
+function dbgAfterCardAction(w){
+  const pre = _dbgRuntime.pendingBefore;
+  _dbgRuntime.pendingBefore = null;
+  if(!pre) return;
+  const meta = dbgReadMeta();
+  const n = pre.scene;
+  if(n === 44){
+    _dbgRuntime.pendingDonePre = pre;
+    return;
+  }
+  const sc = DBG_SCENES.find(x=>x.n===n);
+  if(!sc) return;
+
+  const t0 = todayStart();
+  const stepSnap = {
+    act: pre.act,
+    word: pre.word,
+    before: pre.snap,
+    after: dbgSnapWord(w),
+    queueAfter: dbgQueueOf(w)
+  };
+  if(n === 43 && _dbgRuntime.stepSnapshots.length === 0){
+    const {g} = dbgGetHudCounts();
+    stepSnap.seg2Len = g ? g.seg2.length : -1;
+  }
+  if(n === 45 && _dbgRuntime.stepSnapshots.length === 3){
+    const idxs = dbgSceneIdsFor(45);
+    stepSnap.mid4NoDue = idxs.slice(0,4).every(i => !words[i].nextReviewAt);
+    stepSnap.mid4Dues = idxs.slice(0,4).map(i => words[i].nextReviewAt);
+  }
+  _dbgRuntime.stepSnapshots.push(stepSnap);
+
+  if(_dbgRuntime.stepSnapshots.length < sc.steps.length){
+    meta.stepIdx = _dbgRuntime.stepSnapshots.length;
+    dbgWriteMeta(meta);
+    dbgRefreshHud();
+    return;
+  }
+
+  const afterSnap = dbgSnapWord(w);
+  const queueAfter = dbgQueueOf(w);
+  const res = (n <= 35)
+    ? dbgEvalSingleScene(sc, pre, afterSnap, queueAfter, t0)
+    : dbgEvalSpecialScene(sc, pre, afterSnap, queueAfter, meta, t0);
+
+  const firstBefore = _dbgRuntime.stepSnapshots[0].before;
+  meta.records[String(n)] = {
+    n: sc.n,
+    g: sc.g,
+    name: sc.name,
+    word: pre.word,
+    wordId: pre.wordId,
+    action: sc.act,
+    queueBefore: pre.queueBefore,
+    queueAfter: queueAfter,
+    before: firstBefore,
+    after: afterSnap,
+    pass: !!res.pass,
+    expectText: res.expectTxt,
+    actualText: res.actualTxt,
+    summary: res.actualTxt,
+    at: Date.now()
+  };
+  _dbgRuntime.stepSnapshots = [];
+  dbgWriteMeta(meta);
+  dbgRefreshHud();
+}
+function dbgOnSessionDone(){
+  const pre = _dbgRuntime.pendingDonePre;
+  _dbgRuntime.pendingDonePre = null;
+  if(!pre || pre.scene !== 44) return;
+  const meta = dbgReadMeta();
+  const sc = DBG_SCENES.find(x=>x.n===44);
+  const w = findWord(pre.wordId);
+  const afterSnap = dbgSnapWord(w);
+  const res = dbgEvalSpecialScene(sc, pre, afterSnap, "无", meta, todayStart());
+  meta.records["44"] = {
+    n: 44, g: sc.g, name: sc.name, word: pre.word, wordId: pre.wordId,
+    action: sc.act, queueBefore: pre.queueBefore, queueAfter: "结算后锁定",
+    before: pre.snap, after: afterSnap,
+    pass: !!res.pass, expectText: res.expectTxt, actualText: res.actualTxt, summary: res.actualTxt,
+    at: Date.now()
+  };
+  dbgWriteMeta(meta);
+  dbgRefreshHud();
+}
+function dbgBuildReport(){
+  const meta = dbgReadMeta();
+  const recs = meta.records || {};
+  const d = new Date();
+  const pad = v => String(v).padStart(2,"0");
+  const modelTime = pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+  const lines = [
+    "=== 词记调试台 v4 · "+WN_BUILD+" ===",
+    "模型时间 "+modelTime+"（逻辑日 04:00 起算）· 共 48 条",
+    "格式：编号 场景/动作 → 档位 / 到期 / 检验 → ✓ 或 ✗期望…实际…",
+    ""
+  ];
+  let passCnt = 0;
+  const fails = [];
+  const missed = [];
+  let curG = 0;
+  DBG_SCENES.forEach(sc=>{
+    if(sc.g !== curG){
+      curG = sc.g;
+      lines.push(DBG_GROUP_TITLES[curG]);
+    }
+    const r = recs[String(sc.n)];
+    const num = pad(sc.n);
+    if(!r){
+      missed.push(num);
+      lines.push(num+" "+sc.name+" → [未测]");
+      return;
+    }
+    if(r.pass){
+      passCnt++;
+      lines.push(num+" "+sc.name+" → "+r.actualText+" ✓"
+        +" [前:"+r.before.level+"/"+r.queueBefore+"→后:"+r.after.level+"/"+r.queueAfter+"]");
+    }else{
+      const msg = "✗ "+num+" "+sc.name+"：期望 "+r.expectText+"，实际 "+r.actualText;
+      fails.push("  "+msg);
+      lines.push(num+" "+sc.name+" → "+r.actualText+" ✗ 期望 "+r.expectText
+        +" [前:"+r.before.level+"/"+r.queueBefore+"→后:"+r.after.level+"/"+r.queueAfter+"]");
+    }
+  });
+  lines.push("");
+  const tested = Object.keys(recs).length;
+  lines.push("汇总 "+passCnt+" / 48 通过（已点 "+tested+" 条）· "+fails.length+" 条不一致：");
+  if(fails.length){
+    fails.forEach(f=>lines.push(f));
+  }else{
+    lines.push("  （无不一致）");
+  }
+  lines.push("未点 "+missed.length+" 条："+(missed.length?missed.join("、"):"无"));
+  return lines.join("\n");
+}
+function dbgCopyReport(){
+  const txt = dbgBuildReport();
+  const showFallback = ()=>{
+    openModal("调试台验收报告（可全选复制）",
+      '<textarea readonly style="width:100%;height:52vh;font-family:monospace;font-size:11.5px;padding:8px;border:1px solid var(--paper-line);border-radius:8px;background:var(--paper);color:var(--ink);">'+escHtml(txt)+'</textarea>');
+  };
+  if(window.AndroidBridge && typeof window.AndroidBridge.copyText==="function"){
+    try{ if(window.AndroidBridge.copyText(txt)){ toast("已复制 48 条调试报告到剪贴板"); return; } }catch(e){}
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast("已复制 48 条调试报告")).catch(()=>{
+      try{ fallbackCopyText(txt); toast("已复制调试报告"); }catch(e2){ showFallback(); }
+    });
+    return;
+  }
+  try{ fallbackCopyText(txt); }catch(e){ showFallback(); }
+}
+function dbgOpenPickerModal(){
+  const meta = dbgReadMeta();
+  const recs = meta.records || {};
+  const cur = meta.scene || 1;
+  let html = '<div style="display:flex;gap:8px;margin-bottom:10px;">'
+    +'<button class="btn primary" style="flex:1;" onclick="dbgCopyReport()">复制报告</button>'
+    +'<button class="btn" onclick="dbgClearRecords()">清空记录</button>'
+    +'</div>';
+  let curG = 0;
+  DBG_SCENES.forEach(sc=>{
+    if(sc.g !== curG){
+      curG = sc.g;
+      html += '<div class="dbg-sc-grp">'+escHtml(DBG_GROUP_TITLES[curG])+'</div>';
+    }
+    const r = recs[String(sc.n)];
+    const stCls = r ? (r.pass ? "ok" : "fail") : "";
+    const stTxt = r ? (r.pass ? "✓ 通过" : "✗ 不一致") : "○ 未点";
+    html += '<div class="dbg-sc-item'+(sc.n===cur?' cur':'')+'" onclick="closeModal();dbgSetupScene('+sc.n+',false)">'
+      +'<span><b>'+String(sc.n).padStart(2,"0")+'</b> · '+escHtml(sc.name)+'</span>'
+      +'<span class="dbg-sc-st '+stCls+'">'+stTxt+'</span>'
+      +'</div>';
+  });
+  openModal("选择调试场景（共 48 条）", html);
+}
+function dbgClearRecords(){
+  const meta = dbgReadMeta();
+  meta.records = {};
+  dbgWriteMeta(meta);
+  closeModal();
+  dbgRefreshHud();
+  toast("已清空调试台实测记录");
+}
+function dbgBoot(){
+  if(!DbgMode) return;
+  document.body.classList.add("dbg-mode");
+  _dbgRuntime.stepSnapshots = [];
+  _dbgRuntime.pendingBefore = null;
+  _dbgRuntime.pendingDonePre = null;
+
+  const meta = dbgReadMeta();
+  const n = meta.scene || 1;
+  const t0 = todayStart();
+
+  /* 若在凌晨 0~4 点测跨 4 点场景，确保真实 rolloverL1Reset(t0) 能按规运行 */
+  if(n >= 36 && n <= 40 && String(settings.resetDay)!==String(t0)){
+    try{ rolloverL1Reset(t0); }catch(e){}
+  }
+
+  /* 场景 36~40 捕获真实跨 4 点结算结果 */
+  if(meta.pendingRollover && meta.pendingRollover.scene === n){
+    const ids = meta.pendingRollover.ids || [];
+    const roWords = ids.map(id=>{
+      const w = findWord(id);
+      const s = dbgSnapWord(w) || {};
+      s.queue = dbgQueueOf(w);
+      return s;
+    });
+    meta.rolloverResult = { scene: n, words: roWords };
+    meta.pendingRollover = null;
+    dbgWriteMeta(meta);
+  }
+
+  if(n === 46){
+    const poolIn = earlyReviewPool();
+    const idxs = dbgSceneIdsFor(46);
+    const hasInsp = poolIn.some(x=>String(x.id)===String(words[idxs[2]].id));
+    const inOnlyL2 = poolIn.length === 2 && !hasInsp && poolIn.every(x=>(x.stage|0)===1);
+    const savedAt = words[idxs[0]].lastResultAt;
+    const savedAt2 = words[idxs[1]].lastResultAt;
+    const outAt = Date.now() - 2*3600e3;
+    words[idxs[0]].lastResultAt = outAt;
+    words[idxs[1]].lastResultAt = outAt;
+    const poolOut = earlyReviewPool();
+    words[idxs[0]].lastResultAt = savedAt;
+    words[idxs[1]].lastResultAt = savedAt2;
+    _dbgRuntime.earlyCheck = {
+      inPoolOnlyL2: inOnlyL2,
+      outEmpty: poolOut.length === 0,
+      inCount: poolIn.length,
+      hasInsp,
+      outCount: poolOut.length
+    };
+  }
+
+  if(n === 47){
+    const {nums} = dbgGetHudCounts();
+    _dbgRuntime.scene47Before = {
+      carry: nums.carry, fresh: nums.fresh, dueCur: nums.dueCur, total: nums.total,
+      denomC: segDenomOf("carry", nums.carry, t0),
+      denomF: segDenomOf("fresh", nums.fresh, t0),
+      denomD: nums.dueDenom || nums.dueCur
+    };
+  }
+
+  if(location.hash === "#/home" || !location.hash){
+    if(n === 30 || n === 31){
+      const w30 = words[dbgSceneIdsFor(n)[0]];
+      mQueue = w30 ? [w30] : []; mCursor = 0; mForget = {}; mLearned = 0; mSessionTotal = mQueue.length;
+      mServed = new Set(mQueue.map(x=>String(x.id)));
+      mKeyOf = new Map(); mBatchBase = new Map(); mNoSettle = new Set();
+      mRepass = new Set(mQueue.map(x=>String(x.id)));
+      undoStack.length = 0; resetSessStat(); mSessionGen++;
+      try{ clearFlipStage(); }catch(e){}
+      mSessionActive = true; renderDeck(); syncUndoBtns();
+    }else if(n === 46){
+      startEarlySession();
+    }else{
+      startSession();
+      if((n === 3 || n === 4) && !mQueue.length){
+        const gf = sessionGroups(Date.now(), t0, null, words).g.fresh;
+        if(gf.length){
+          mQueue = gf.slice(); mCursor = 0; mForget = {}; mLearned = 0; mSessionTotal = mQueue.length;
+          mServed = new Set(mQueue.map(x=>String(x.id)));
+          mKeyOf = new Map(); mBatchBase = new Map(); mNoSettle = new Set(); mRepass = new Set();
+          undoStack.length = 0; resetSessStat(); mSessionGen++;
+          try{ clearFlipStage(); }catch(e){}
+          mSessionActive = true; renderDeck(); syncUndoBtns();
+        }
+      }
+    }
+  }
+  dbgRefreshHud();
+}
+
+/* ================= 初始化（v10.1 / BUILD 10.1） ================= */
 (function init(){
   if(!loadData()) seedData();
+  if(DbgMode){
+    settings.studyMode="word"; settings.book="top2w"; settings.exclude=[];
+    settings.onboarded=true; settings.reviewTip=false; settings.dailyNew=20;
+  }
   /* 应用用户自定义复习间隔（设置→复习间隔），未设置用默认表 */
   try{ applyIntervals(); }catch(e){}
   /* 音效音量对齐 */
@@ -15730,29 +16959,33 @@ window.__onViewportChanged = onViewportRelayout;
   window.addEventListener("resize", onViewportRelayout);
   window.addEventListener("orientationchange", onViewportRelayout);
   /* v10.0 合规约定：首次打开绝不主动弹窗请求通知/日历/电池权限，仅在设置页用户主动开启提醒时引导授权 */
-  /* 每日任务提醒：仅当用户已开启时与原生闹钟对齐 */
-  try{ if(settings.dailyRemind && settings.dailyRemind.on) syncDailyReminder(); }catch(e){}
-  /* 体检：有"到点却没响"的提醒 → 顺延自愈 */
-  let _missed=0;
-  try{
-    if(window.AndroidBridge && window.AndroidBridge.pruneStaleReminders){
-      _missed=window.AndroidBridge.pruneStaleReminders()|0;
-      if(_missed>0){ settings.remindMissedAt=Date.now(); saveData(); }
-    }
-  }catch(e){}
-  try{ resyncReminder(); }catch(e){}
-  if(_missed>0){
-    setTimeout(function(){
-      const st=settings.remindState;
-      if(st && st.triggerAt){
-        toast("⚠ 上次提醒没能按时响（App 被系统清理了），已顺延到 "+fmtRemindAt(st.triggerAt)+" 重发；建议把词记加入电池白名单");
-      }else{
-        toast("⚠ 上次提醒被打断（App 被系统清理了）。建议到 设置→电池→词记 设为不优化/允许后台");
+  if(!DbgMode){
+    /* 每日任务提醒：仅当用户已开启时与原生闹钟对齐 */
+    try{ if(settings.dailyRemind && settings.dailyRemind.on) syncDailyReminder(); }catch(e){}
+    /* 体检：有"到点却没响"的提醒 → 顺延自愈 */
+    let _missed=0;
+    try{
+      if(window.AndroidBridge && window.AndroidBridge.pruneStaleReminders){
+        _missed=window.AndroidBridge.pruneStaleReminders()|0;
+        if(_missed>0){ settings.remindMissedAt=Date.now(); saveData(); }
       }
-    }, 1200);
+    }catch(e){}
+    try{ resyncReminder(); }catch(e){}
+    if(_missed>0){
+      setTimeout(function(){
+        const st=settings.remindState;
+        if(st && st.triggerAt){
+          toast("⚠ 上次提醒没能按时响（App 被系统清理了），已顺延到 "+fmtRemindAt(st.triggerAt)+" 重发；建议把词记加入电池白名单");
+        }else{
+          toast("⚠ 上次提醒被打断（App 被系统清理了）。建议到 设置→电池→词记 设为不优化/允许后台");
+        }
+      }, 1200);
+    }
+    /* 首次无记录轻引导（不阻塞老用户与探针） */
+    try{ maybeShowOnboarding(); }catch(e){}
+  }else{
+    dbgBoot();
   }
-  /* 首次无记录轻引导（不阻塞老用户与探针） */
-  try{ maybeShowOnboarding(); }catch(e){}
   /* 初始化阶段产生的迁移/发词同步落盘，避免 600ms 延迟窗口丢状态或串写 */
   try{ flushSave(); }catch(e){}
 })();
@@ -15768,6 +17001,13 @@ window.__onViewportChanged = onViewportRelayout;
 </div>
 <!-- 首次现场气泡容器：内容由 showHelpTip() 填，永远只有一条，pointer-events:none -->
 <div id="wnTip" role="status" aria-live="polite"></div>
+<div id="dbgBar" aria-label="开发者调试控制栏">
+  <button type="button" id="dbgPrevBtn" onclick="dbgPrevScene()">‹ 上一条</button>
+  <button type="button" class="dbg-mid" id="dbgPickerBtn" onclick="dbgOpenPickerModal()">已测 0 / 48 ▾</button>
+  <button type="button" id="dbgNextBtn" onclick="dbgNextScene()">下一条 ›</button>
+  <button type="button" id="dbgCopyRepBtn" onclick="dbgCopyReport()">复制报告</button>
+  <button type="button" class="dbg-exit" id="dbgExitBtn" onclick="exitDbgConsole()">退出调试</button>
+</div>
 <style>
 #wnModal .sfx-item{padding:9px 12px;border:1.5px solid #E5DCC7;border-radius:9px;margin-bottom:6px;font-size:13.5px;color:#4A4238;cursor:pointer;background:#FDFCF6;}
 #wnModal .sfx-item:active{background:#F3EAD4;}
