@@ -14,10 +14,13 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
@@ -29,10 +32,13 @@ import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -43,11 +49,19 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity {
 
@@ -59,6 +73,8 @@ public class MainActivity extends Activity {
     private static final int REQ_CAL = 1004;     /* 日历权限（用来写备用提醒事件） */
     /** 本次运行内是否已经弹过日历权限窗：用来区分「第一次」和「被拒后不再询问」 */
     private boolean calAskedBefore = false;
+    private int insetTopDp = 0, insetBottomDp = 0, insetLeftDp = 0, insetRightDp = 0;
+    private long lastBackPressMs = 0L;
 
     /** 原生 TTS 桥接：window.AndroidTTS.speak(text, accent, gender) → 状态字符串
      *  以前是 void，setLanguage 的返回码和 speak 的失败全被 catch 吞掉，
@@ -183,7 +199,7 @@ public class MainActivity extends Activity {
     }
 
     private TTSBridge ttsBridge;
-    private String pendingText = null, pendingName = null;
+    private volatile String pendingText = null, pendingName = null;
 
     /** 原生保存桥接：window.AndroidBridge.saveText(json, filename) → 系统「下载/词记备份」 */
     @SuppressLint("StaticFieldLeak")
@@ -342,6 +358,55 @@ public class MainActivity extends Activity {
             }
             return "";
         }
+        /** 原生安全下载音频（白名单域名，仅限 Oxford/Youdao 词典音频），返回 base64 或空串 */
+        @JavascriptInterface
+        public String downloadAudioBase64(String word, String accent) {
+            if (word == null || word.trim().isEmpty()) return "";
+            String clean = word.trim();
+            String acc = "us".equalsIgnoreCase(accent) ? "us" : "gb";
+            String slug = clean.toLowerCase(Locale.US).replaceAll("\\s+", "_").replaceAll("[^a-z0-9_\\-]", "");
+            String[] candidates;
+            try {
+                String q = URLEncoder.encode(clean, "UTF-8");
+                candidates = new String[]{
+                        "https://ssl.gstatic.com/dictionary/static/sounds/oxford/" + slug + "--_" + acc + "_1.mp3",
+                        "https://dict.youdao.com/dictvoice?audio=" + q + "&type=" + ("us".equals(acc) ? "2" : "1")
+                };
+            } catch (Exception e) {
+                return "";
+            }
+            for (String rawUrl : candidates) {
+                HttpURLConnection conn = null;
+                try {
+                    URL u = new URL(rawUrl);
+                    String host = u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.US);
+                    if (!"ssl.gstatic.com".equals(host) && !"dict.youdao.com".equals(host)) continue;
+                    conn = (HttpURLConnection) u.openConnection();
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(8000);
+                    conn.setInstanceFollowRedirects(true);
+                    if (conn.getResponseCode() != 200) continue;
+                    try (InputStream in = conn.getInputStream();
+                         ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+                        byte[] buf = new byte[4096];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            bos.write(buf, 0, n);
+                            if (bos.size() > 2 * 1024 * 1024) break;
+                        }
+                        byte[] out = bos.toByteArray();
+                        if (out.length >= 500) {
+                            return android.util.Base64.encodeToString(out, android.util.Base64.NO_WRAP);
+                        }
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            }
+            return "";
+        }
+
         /** 统计本地音频包：window.AndroidBridge.audioPackStats(accent)
          *  返回 "已下载N个" */
         @JavascriptInterface
@@ -656,6 +721,7 @@ public class MainActivity extends Activity {
         /** 跑一次实验：mode = alarm / cal / both，delaySec 多少秒后该响 */
         @JavascriptInterface
         public String labRun(String mode, int delaySec, String plan) {
+            if (!BuildConfig.DEBUG) return "{\"ok\":false,\"disabled\":true}";
             try {
                 return ReminderLab.run(MainActivity.this,
                         mode == null || mode.isEmpty() ? "both" : mode, delaySec, plan);
@@ -667,6 +733,7 @@ public class MainActivity extends Activity {
         /** 复查最近一次实验：闹钟还在不在、响没响、日历事件还在不在 */
         @JavascriptInterface
         public String labReview() {
+            if (!BuildConfig.DEBUG) return "{\"ok\":false,\"disabled\":true}";
             try { return ReminderLab.review(MainActivity.this); }
             catch (Exception e) { return "{\"ok\":false,\"error\":\"" + e.getMessage() + "\"}"; }
         }
@@ -674,6 +741,7 @@ public class MainActivity extends Activity {
         /** 现场快照：权限 / 渠道 / 日历 / 闹钟台账 / 机型 */
         @JavascriptInterface
         public String labSnapshot() {
+            if (!BuildConfig.DEBUG) return "{\"ok\":false,\"disabled\":true}";
             try { return ReminderLab.snapshot(MainActivity.this); }
             catch (Exception e) { return "{\"ok\":false,\"error\":\"" + e.getMessage() + "\"}"; }
         }
@@ -681,19 +749,45 @@ public class MainActivity extends Activity {
         /** 撤掉实验留下的闹钟和日历事件（不动用户的真实提醒） */
         @JavascriptInterface
         public String labCleanup() {
+            if (!BuildConfig.DEBUG) return "{\"ok\":false,\"disabled\":true}";
             try { return ReminderLab.cleanup(MainActivity.this); }
             catch (Exception e) { return "{\"ok\":false,\"error\":\"" + e.getMessage() + "\"}"; }
         }
 
-        /** 复制到剪贴板：WebView 里 execCommand('copy') 不可靠，走原生 */
+        /** 复制到剪贴板：WebView 里 execCommand('copy') 不可靠，走原生（切主线程兼容各 ROM Looper 要求） */
         @JavascriptInterface
-        public boolean copyText(String s) {
+        public boolean copyText(final String s) {
+            final String text = s == null ? "" : s;
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                try {
+                    ClipboardManager cm =
+                            (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm == null) return false;
+                    cm.setPrimaryClip(ClipData.newPlainText("词记诊断", text));
+                    return true;
+                } catch (Exception e) {
+                    return false;
+                }
+            }
+            if (isFinishing() || isDestroyed()) return false;
+            final AtomicBoolean ok = new AtomicBoolean(false);
+            final CountDownLatch latch = new CountDownLatch(1);
             try {
-                ClipboardManager cm =
-                        (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm == null) return false;
-                cm.setPrimaryClip(ClipData.newPlainText("词记诊断", s == null ? "" : s));
-                return true;
+                runOnUiThread(() -> {
+                    try {
+                        ClipboardManager cm =
+                                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("词记诊断", text));
+                            ok.set(true);
+                        }
+                    } catch (Exception ignored) {
+                    } finally {
+                        latch.countDown();
+                    }
+                });
+                latch.await(1500, TimeUnit.MILLISECONDS);
+                return ok.get();
             } catch (Exception e) {
                 return false;
             }
@@ -991,19 +1085,32 @@ public class MainActivity extends Activity {
      * 里通知原生一起换。三个色值跟 App 自己的顶栏严格同色，接缝看不出来：
      *   light #F6F1E4 / dark #101318 / navy #0E1F33（实测 getComputedStyle 取得）。
      */
+    private boolean isNightModeActive() {
+        int ui = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return ui == Configuration.UI_MODE_NIGHT_YES;
+    }
+
     private class BarsBridge {
+        @JavascriptInterface
+        public boolean isSystemDark() {
+            return isNightModeActive();
+        }
+
         @JavascriptInterface
         public void setTheme(final String mode) {
             runOnUiThread(() -> {
                 try {
-                    /* 四套主题：light / ice / dark / navy。
-                       ice（浅蓝）是浅底主题 —— 状态栏取它自己的底 #E9F1FA，图标按浅色走深色图标。 */
-                    boolean ice = "ice".equalsIgnoreCase(mode);
-                    boolean light = "light".equalsIgnoreCase(mode) || ice;
+                    String m = mode == null ? "dark" : mode.toLowerCase(Locale.US);
+                    if ("auto".equals(m)) {
+                        m = isNightModeActive() ? "dark" : "light";
+                    }
+                    boolean ice = "ice".equals(m);
+                    boolean light = "light".equals(m) || "paper".equals(m) || ice;
                     boolean dark = !light;
-                    int bg = "light".equalsIgnoreCase(mode) ? 0xFFF6F1E4
+                    int bg = "paper".equals(m) ? 0xFFF3ECD8
+                             : "light".equals(m) ? 0xFFF6F1E4
                              : ice ? 0xFFE9F1FA
-                             : "navy".equalsIgnoreCase(mode) ? 0xFF0E1F33 : 0xFF101318;
+                             : "navy".equals(m) ? 0xFF0E1F33 : 0xFF101318;
                     Window w = getWindow();
                     w.setStatusBarColor(bg);
                     w.setNavigationBarColor(bg);
@@ -1045,15 +1152,18 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        /* v8.43 善后：v8.42 那版曾把自己设成「设备所有者」来拦强停，
-           代价是整机不能再卸载任何应用，已整体拆除。这里兜一次底 ——
-           如果手机里残留了那个身份，立刻退掉，别让人被钉住。
-           没残留时就是一次系统查询，什么都不做。 */
-        try { WordNoteDeviceAdmin.autoRelease(this); } catch (Throwable ignored) {}
+        /* 仅调试版开启 WebView 远程调试 */
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        ttsBridge = new TTSBridge(this);
+        mountWebView();
+    }
 
-        /* 允许 chrome://inspect 远程调试 WebView（需 USB 调试才能被访问） */
-        WebView.setWebContentsDebuggingEnabled(true);
-
+    @SuppressLint("SetJavaScriptEnabled")
+    private void mountWebView() {
+        if (web != null) {
+            try { web.destroy(); } catch (Exception ignored) {}
+            web = null;
+        }
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -1062,20 +1172,13 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
         if (Build.VERSION.SDK_INT >= 16) s.setAllowFileAccessFromFileURLs(true);
-        if (Build.VERSION.SDK_INT >= 21) s.setAllowUniversalAccessFromFileURLs(true);
+        /* 关闭跨域通用文件访问：在线音频下载已改走原生白名单桥 downloadAudioBase64 */
+        if (Build.VERSION.SDK_INT >= 21) s.setAllowUniversalAccessFromFileURLs(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        /* WebView 默认最小字号是 8px，会把 A4 手抄纸预览里用 vw 写的字号全部顶到 8px，
-           于是「英文列」看着装不下、长单词被折成两行（导出的 PDF 走 canvas，没这问题）。
-           这里放开下限，预览才会和真正打印出来的纸一致。 */
         s.setMinimumFontSize(1);
         s.setMinimumLogicalFontSize(1);
-        /* 字号固定，不跟系统「字体大小」走（2026-10-27 用户手机把字体调大后整页崩版）：
-           WebView 默认会把系统的 fontScale 乘到 textZoom 上，UI 里的 px 全被放大，
-           于是「外观」那种 13 字说明被挤成一列竖排、列表行挤成两行。
-           setTextZoom(100) 把倍率钉死为 1.0 —— 本 App 的排版是按 360dp 精调过的，
-           必须自己说了算，用户的系统字号只该影响别的 App。 */
         s.setTextZoom(100);
 
         /* 文件选择：上传词书 / 恢复备份 */
@@ -1127,7 +1230,6 @@ public class MainActivity extends Activity {
         });
 
         /* 原生 TTS + 备份保存 桥接 */
-        ttsBridge = new TTSBridge(this);
         web.addJavascriptInterface(ttsBridge, "AndroidTTS");
         web.addJavascriptInterface(bridge, "AndroidBridge");
         web.addJavascriptInterface(new BarsBridge(), "WNBars");
@@ -1136,10 +1238,79 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                pushSafeAreaToWeb();
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                /* 防止后台内存回收导致 WebView 白屏卡死：安全销毁并重建实例 */
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "界面已自动恢复", Toast.LENGTH_SHORT).show();
+                    mountWebView();
+                });
+                return true;
             }
         });
+
+        web.setOnApplyWindowInsetsListener((v, insets) -> {
+            float density = Math.max(1f, getResources().getDisplayMetrics().density);
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets ins = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                insetTopDp = Math.round(ins.top / density);
+                insetBottomDp = Math.round(ins.bottom / density);
+                insetLeftDp = Math.round(ins.left / density);
+                insetRightDp = Math.round(ins.right / density);
+            } else {
+                insetTopDp = Math.round(insets.getSystemWindowInsetTop() / density);
+                insetBottomDp = Math.round(insets.getSystemWindowInsetBottom() / density);
+                insetLeftDp = Math.round(insets.getSystemWindowInsetLeft() / density);
+                insetRightDp = Math.round(insets.getSystemWindowInsetRight() / density);
+            }
+            pushSafeAreaToWeb();
+            return insets;
+        });
+
         web.loadUrl("file:///android_asset/wordnote.html");
         setContentView(web);
+        if (Build.VERSION.SDK_INT >= 20) web.requestApplyInsets();
+    }
+
+    private void pushSafeAreaToWeb() {
+        if (web == null) return;
+        final String js = "try{var r=document.documentElement.style;"
+                + "r.setProperty('--sat','" + insetTopDp + "px');"
+                + "r.setProperty('--sab','" + insetBottomDp + "px');"
+                + "r.setProperty('--sal','" + insetLeftDp + "px');"
+                + "r.setProperty('--sar','" + insetRightDp + "px');"
+                + "}catch(e){}";
+        web.post(() -> {
+            try { web.evaluateJavascript(js, null); } catch (Exception ignored) {}
+        });
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (web == null) return;
+        if (Build.VERSION.SDK_INT >= 20) web.requestApplyInsets();
+        final boolean dark = isNightModeActive();
+        final String js = "try{"
+                + "window.__onSystemThemeChanged&&window.__onSystemThemeChanged(" + dark + ");"
+                + "window.__onViewportChanged&&window.__onViewportChanged();"
+                + "}catch(e){}";
+        web.post(() -> {
+            pushSafeAreaToWeb();
+            try { web.evaluateJavascript(js, null); } catch (Exception ignored) {}
+        });
+        /* 旋转/折叠屏展开动画结束后再补推一次安全区与重排（约 220ms），确保 WebView 拿到最终视口尺寸 */
+        web.postDelayed(() -> {
+            if (web == null) return;
+            pushSafeAreaToWeb();
+            try {
+                web.evaluateJavascript("try{window.__onViewportChanged&&window.__onViewportChanged();}catch(e){}", null);
+            } catch (Exception ignored) {}
+        }, 220);
     }
 
     /* 每次回到前台都通知一次网页（v8.35）。
@@ -1203,13 +1374,16 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQ_NOTIF && grantResults != null && grantResults.length > 0) {
             final boolean granted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
-            web.post(() -> {
-                try {
-                    web.evaluateJavascript(
-                            "try{window.__notifPermResult&&window.__notifPermResult(" + granted + ");}catch(e){}",
-                            null);
-                } catch (Exception ignored) {}
-            });
+            final WebView w = web;
+            if (w != null) {
+                w.post(() -> {
+                    try {
+                        w.evaluateJavascript(
+                                "try{window.__notifPermResult&&window.__notifPermResult(" + granted + ");}catch(e){}",
+                                null);
+                    } catch (Exception ignored) {}
+                });
+            }
         }
         if (requestCode == REQ_CAL) {
             final boolean granted = CalReminder.hasPerm(this);
@@ -1232,13 +1406,16 @@ public class MainActivity extends Activity {
                     }
                 } catch (Exception ignored) {}
             }
-            web.post(() -> {
-                try {
-                    web.evaluateJavascript(
-                            "try{window.__calPermResult&&window.__calPermResult(" + granted + ");}catch(e){}",
-                            null);
-                } catch (Exception ignored) {}
-            });
+            final WebView w = web;
+            if (w != null) {
+                w.post(() -> {
+                    try {
+                        w.evaluateJavascript(
+                                "try{window.__calPermResult&&window.__calPermResult(" + granted + ");}catch(e){}",
+                                null);
+                    } catch (Exception ignored) {}
+                });
+            }
         }
     }
     @Override
@@ -1282,8 +1459,24 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_BACK && web.canGoBack()) {
-            web.goBack();
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            final WebView w = web;
+            if (w == null) return super.onKeyDown(keyCode, event);
+            w.evaluateJavascript("(function(){return window.__onAndroidBack ? String(window.__onAndroidBack()) : 'default';})()", val -> {
+                if ("\"handled\"".equals(val) || "handled".equals(val)) return;
+                boolean wantExit = "\"exit\"".equals(val) || "exit".equals(val);
+                if (!wantExit && w.canGoBack()) {
+                    w.goBack();
+                    return;
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastBackPressMs < 2000) {
+                    finish();
+                } else {
+                    lastBackPressMs = now;
+                    Toast.makeText(MainActivity.this, "再按一次退出词记", Toast.LENGTH_SHORT).show();
+                }
+            });
             return true;
         }
         return super.onKeyDown(keyCode, event);
@@ -1292,6 +1485,16 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (ttsBridge != null) ttsBridge.shutdown();
+        if (web != null) {
+            try {
+                if (web.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) web.getParent()).removeView(web);
+                }
+                web.stopLoading();
+                web.destroy();
+            } catch (Exception ignored) {}
+            web = null;
+        }
         super.onDestroy();
     }
 }

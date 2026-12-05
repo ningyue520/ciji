@@ -8,47 +8,25 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- v8.36 日历备用提醒：国产 ROM 清后台会撤掉本包闹钟，日历 App 是厂商保护应用
-         清不到，所以同一时刻再往系统日历写一条事件兜底。两个权限都是运行时权限。 -->
+    <!-- 日历备用提醒（仅用户在设置中主动开启提醒时才请求运行时授权） -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:hardwareAccelerated="true"
         android:theme="@style/Theme.WordNote">
-
-        <!-- v8.43：设备所有者方案已整体拆除（代价是整机不能卸载应用，不可接受）。
-             这里保留声明**只为善后**：万一有旧版残留了 device owner 身份，
-             启动时 WordNoteDeviceAdmin.autoRelease 要能把它退掉，
-             否则那个身份再没有组件可撤销，手机将永远卸不掉应用。
-             本组件从不 activate，不会出现在系统「设备管理员」列表里。 -->
-        <receiver
-            android:name=".WordNoteDeviceAdmin"
-            android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
 
         <!-- 复习到点提醒 -->
         <receiver
             android:name=".ReminderReceiver"
             android:exported="false" />
 
-        <!-- 系统状态变化后重挂提醒（系统重启会清空全部闹钟）
-             ① 只写 BOOT_COMPLETED 是不够的：OPPO/vivo/小米的"快速开机"发 QUICKBOOT_POWERON，
-                不发 BOOT_COMPLETED，这些机器重启后闹钟会一条都不剩；
-             ② 覆盖安装（MY_PACKAGE_REPLACED）后部分 ROM 会清掉本包闹钟，词记更新频繁，必须重排；
-             ③ 改时间/换时区后，绝对时间戳会错位，每日提醒要按新时区重算。
-             exported=false 不影响接收系统广播（系统是特权发送方），还能挡掉第三方伪造。 -->
+        <!-- 系统状态变化后重挂提醒 -->
         <receiver
             android:name=".BootReceiver"
             android:exported="false">
@@ -62,16 +40,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- 日历提醒广播钩子（v8.41）
-             android.intent.action.EVENT_REMINDER 是 Android 8.0 后台执行限制的
-             **官方豁免项**（原文：日历 Provider 不知道谁是日历 App，所以这条广播
-             必须是隐式的），所以静态注册也能收到。但用户手动强停（force-stop）
-             会打 STOPPED 标志，本包所有广播都收不到，此路径未在真机验证过、
-             不能当作清后台后的保底。收到后如果发现闹钟那条腿断了，
-             就由词记自己补一条通知（现在一律点开回首页）。
-             exported 必须 true：广播来自日历 Provider（另一个进程）。
-             伪造风险可控 —— 代码会反查事件是否真在专属日历里、DESCRIPTION 里带
-             词记的 code，伪造最多让某条已存在的提醒提前弹一次。 -->
+        <!-- 日历提醒广播钩子 -->
         <receiver
             android:name=".CalAlarmReceiver"
             android:exported="true">
@@ -83,7 +52,6 @@
                 <action android:name="android.intent.action.EVENT_REMINDER" />
                 <data android:mimeType="vnd.android.cursor.item/calendar_alert_time" />
             </intent-filter>
-            <!-- 有些 ROM 发广播时带 data 但不带 type，这条兜底 -->
             <intent-filter android:priority="999">
                 <action android:name="android.intent.action.EVENT_REMINDER" />
             </intent-filter>
@@ -92,15 +60,12 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
-            android:configChanges="orientation|screenSize|keyboardHidden">
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboardHidden|density|fontScale">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- 日历事件里 CUSTOM_APP_URI 指向这里：认得这个字段的日历会在
-                 事件详情页显示「打开应用」。v8.44 起一律落在**首页**，
-                 不再直接跳复习卡 —— 用户要先看清情况再自己决定开始。 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

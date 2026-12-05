@@ -5,7 +5,15 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const EDGE = [
+  process.env.WN_BROWSER,
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe') : '',
+].find(p => p && fs.existsSync(p));
+if (!EDGE) { console.error('找不到可用的 Edge/Chrome 浏览器'); process.exit(1); }
 const FILE = process.argv[2];
 const W = parseInt(process.argv[3] || '420', 10);
 const H = parseInt(process.argv[4] || '900', 10);
@@ -89,10 +97,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     cap.clip = { x: cx, y: cy, width: cw, height: ch, scale: 1 };
     cap.captureBeyondViewport = false;
   }
-  const s = await send('Page.captureScreenshot', cap);
-  const p = path.join(__dirname, OUT);
-  fs.writeFileSync(p, Buffer.from(s.data, 'base64'));
-  console.log('已存', p, fs.statSync(p).size, 'bytes');
+  if (OUT && OUT !== '-' && OUT !== 'none') {
+    const s = await send('Page.captureScreenshot', cap);
+    const p = path.isAbsolute(OUT) ? OUT : path.join(__dirname, OUT);
+    fs.writeFileSync(p, Buffer.from(s.data, 'base64'));
+    console.log('已存', p, fs.statSync(p).size, 'bytes');
+  }
   ws.close(); proc.kill();
+  try { fs.rmSync(udd, { recursive: true, force: true }); } catch (e) {}
   process.exit(0);
 })();

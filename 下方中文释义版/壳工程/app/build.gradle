@@ -4,14 +4,23 @@ plugins {
 
 android {
     namespace 'com.wordnote.mobile'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.wordnote.mobile'
         minSdk 26
         targetSdk 34
-        versionCode 35
-        versionName '9.10'
+        versionCode 36
+        versionName '10.0'
+    }
+
+    buildFeatures {
+        buildConfig = true
+        resValues = true
+    }
+
+    androidResources {
+        noCompress += ['mp3', 'webp']
     }
 
     /* dev=调试版（独立应用 id，可与正式版并排安装） / prod=正式版 */
